@@ -2,11 +2,74 @@
 
 @layer base {
   :root {
+    color-scheme: light dark;
+
+    /* Light Theme Tokens */
+    --color-paper: #F6F6F7;
+    --color-card: #FFFFFF;
+    --color-ink: #1A1A1D;
+    --color-secondary-ink: #3D3D43;
+    --color-muted: #62626B;
+    --color-line: #1A1A1D;
+    --color-shadow: #C4C5CC;
+    --color-accent: #D7263D;
+    --color-accent-text: #C41E34;
+    --color-accent-hover: #A81C2E;
+    --color-accent-pale: #FBE4E6;
+    --color-neutral-tint: #F1F2F4;
+    --color-secondary-neutral-tint: #EDEDEF;
+
+    /* Semantic Status Tokens (Subordinate to Red Accent) */
+    --color-status-success: #1A1A1D;
+    --color-status-warning: #D7263D;
+    --color-status-error: #C41E34;
+  }
+
+  /* Dark Theme Tokens (when explicitly set or system dark default) */
+  [data-theme="dark"] {
     color-scheme: dark;
-    --background: #09090b;
-    --surface-elevated: #0f0f12;
-    --surface-card: #141418;
-    --border-hairline: #1f1f23;
+
+    --color-paper: #121214;
+    --color-card: #1B1B1E;
+    --color-ink: #F5F5F6;
+    --color-secondary-ink: #CFCFD4;
+    --color-muted: #9C9CA6;
+    --color-line: #4A4A52;
+    --color-shadow: #0A0A0C;
+    --color-accent: #E5394D;
+    --color-accent-text: #FF7A89;
+    --color-accent-hover: #C41E34;
+    --color-accent-pale: rgba(229, 57, 77, 0.18);
+    --color-neutral-tint: #1F1F24;
+    --color-secondary-neutral-tint: #26262D;
+
+    --color-status-success: #F5F5F6;
+    --color-status-warning: #FF7A89;
+    --color-status-error: #E5394D;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+
+      --color-paper: #121214;
+      --color-card: #1B1B1E;
+      --color-ink: #F5F5F6;
+      --color-secondary-ink: #CFCFD4;
+      --color-muted: #9C9CA6;
+      --color-line: #4A4A52;
+      --color-shadow: #0A0A0C;
+      --color-accent: #E5394D;
+      --color-accent-text: #FF7A89;
+      --color-accent-hover: #C41E34;
+      --color-accent-pale: rgba(229, 57, 77, 0.18);
+      --color-neutral-tint: #1F1F24;
+      --color-secondary-neutral-tint: #26262D;
+
+      --color-status-success: #F5F5F6;
+      --color-status-warning: #FF7A89;
+      --color-status-error: #E5394D;
+    }
   }
 
   html,
@@ -14,9 +77,9 @@
     margin: 0;
     padding: 0;
     min-height: 100vh;
-    background-color: #09090b;
-    color: #fafafa;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -26,11 +89,22 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background-color: #09090b;
-    color: #fafafa;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
   }
 
-  /* Custom subtle dark scrollbar */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  /* Focus styling */
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  /* Custom subtle theme scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -41,17 +115,198 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #27272a;
+    background: var(--color-line);
     border-radius: 3px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #3f3f46;
+    background: var(--color-muted);
   }
 }
 
-@keyframes shimmer {
-  100% {
-    transform: translateX(100%);
+/* ==========================================================
+   Design System Utility Classes (Phase 3 Foundation)
+   ========================================================== */
+
+/* Typography */
+.font-heading {
+  font-family: 'Sora', sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.font-body {
+  font-family: 'Manrope', sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.meta-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--color-muted);
+}
+
+/* Surface Cards */
+.cf-card {
+  background-color: var(--color-card);
+  border: 1.5px solid var(--color-line);
+  border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--color-shadow);
+  padding: 22px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cf-card-compact {
+  background-color: var(--color-card);
+  border: 1.5px solid var(--color-line);
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 var(--color-shadow);
+  padding: 14px;
+}
+
+.cf-card-elevated:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--color-shadow);
+}
+
+/* Selected item styling */
+.cf-selected {
+  background-color: var(--color-accent-pale) !important;
+  border-color: var(--color-accent) !important;
+  box-shadow: 3px 3px 0 var(--color-accent) !important;
+  transform: translate(-2px, -2px);
+}
+
+/* Pill Buttons */
+.cf-btn-primary {
+  min-height: 44px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-line);
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 2px 2px 0 var(--color-shadow);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cf-btn-primary:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--color-shadow);
+}
+
+.cf-btn-primary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 transparent;
+}
+
+.cf-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cf-btn-secondary {
+  min-height: 44px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-line);
+  background-color: var(--color-card);
+  color: var(--color-ink);
+  font-weight: 600;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 2px 2px 0 var(--color-shadow);
+  cursor: pointer;
+  background-image: linear-gradient(to right, var(--color-accent), var(--color-accent));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.35s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cf-btn-secondary:hover:not(:disabled) {
+  background-size: 100% 100%;
+  color: #FFFFFF;
+  border-color: var(--color-accent);
+}
+
+.cf-btn-secondary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 transparent;
+}
+
+.cf-btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Form Inputs */
+.cf-input {
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid var(--color-line);
+  background-color: var(--color-card);
+  color: var(--color-ink);
+  padding: 0 16px;
+  width: 100%;
+  font-size: 14px;
+  font-family: 'Manrope', sans-serif;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cf-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-accent-pale);
+}
+
+.cf-input:disabled {
+  opacity: 0.6;
+  background-color: var(--color-neutral-tint);
+  cursor: not-allowed;
+}
+
+/* Badges */
+.cf-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-line);
+  background-color: var(--color-neutral-tint);
+  color: var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cf-badge-accent {
+  background-color: var(--color-accent-pale);
+  border-color: var(--color-accent);
+  color: var(--color-accent-text);
+  font-weight: 600;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

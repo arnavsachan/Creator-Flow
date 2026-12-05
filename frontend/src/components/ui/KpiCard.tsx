@@ -30,7 +30,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({
     return (
       <div
         className={cn(
-          'p-4 rounded-lg bg-[#141418] border border-white/[0.06] space-y-3',
+          'cf-card p-5 space-y-3 flex flex-col justify-between',
           className
         )}
       >
@@ -67,10 +67,10 @@ export const KpiCard: React.FC<KpiCardProps> = ({
 
   const strokeColor =
     trend === 'up'
-      ? '#34d399' // emerald-400
+      ? 'var(--color-accent)'
       : trend === 'down'
-      ? '#fb7185' // rose-400
-      : '#71717a'; // zinc-500
+      ? 'var(--color-muted)'
+      : 'var(--color-line)';
 
   const displayValue = value === null || value === undefined ? 'Not available' : value;
   const isUnavailable = displayValue === 'Not available';
@@ -78,17 +78,17 @@ export const KpiCard: React.FC<KpiCardProps> = ({
   return (
     <div
       className={cn(
-        'p-4 rounded-lg bg-[#141418] border border-white/[0.06] hover:border-zinc-700/80 transition-all duration-150 flex flex-col justify-between group',
+        'cf-card p-5 hover:translate-y-[-2px] transition-transform flex flex-col justify-between group',
         className
       )}
     >
       {/* Top Header */}
       <div className="flex items-center justify-between gap-2 mb-2">
-        <span className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+        <span className="text-xs font-mono font-semibold uppercase tracking-[0.09em] text-[var(--color-muted)]">
           {title}
         </span>
         {icon && (
-          <div className="text-zinc-500 group-hover:text-zinc-400 transition-colors [&>svg]:w-3.5 [&>svg]:h-3.5">
+          <div className="text-[var(--color-muted)] group-hover:text-[var(--color-ink)] transition-colors [&>svg]:w-4 [&>svg]:h-4">
             {icon}
           </div>
         )}
@@ -98,40 +98,40 @@ export const KpiCard: React.FC<KpiCardProps> = ({
       <div className="space-y-1">
         <div
           className={cn(
-            'tracking-tight font-semibold tabular-nums',
-            isUnavailable ? 'text-lg font-normal text-zinc-400' : 'text-2xl text-zinc-50'
+            'tracking-tight font-mono font-bold tabular-nums',
+            isUnavailable ? 'text-lg font-normal text-[var(--color-muted)]' : 'text-2xl text-[var(--color-ink)]'
           )}
         >
           {displayValue}
         </div>
 
         {/* Delta Badge & Comparison */}
-        <div className="flex items-center gap-1.5 flex-wrap text-xs pt-0.5">
+        <div className="flex items-center gap-1.5 flex-wrap text-xs pt-1">
           {change != null && (
             <span
               className={cn(
-                'inline-flex items-center gap-0.5 text-[11px] font-medium px-1.5 py-0.5 rounded border font-mono tabular-nums',
-                trend === 'up' && 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
-                trend === 'down' && 'text-rose-400 bg-rose-500/10 border-rose-500/20',
-                trend === 'neutral' && 'text-zinc-400 bg-zinc-800/80 border-zinc-700/50'
+                'inline-flex items-center gap-0.5 text-[11px] font-semibold px-2 py-0.5 rounded-full border border-[var(--color-line)] font-mono tabular-nums',
+                trend === 'up' && 'text-[var(--color-accent-text)] bg-[var(--color-pale-red)]',
+                trend === 'down' && 'text-[var(--color-muted)] bg-[var(--color-neutral-tint)]',
+                trend === 'neutral' && 'text-[var(--color-ink)] bg-[var(--color-neutral-tint)]'
               )}
             >
-              {trend === 'up' && <ArrowUpRight className="w-3 h-3" />}
-              {trend === 'down' && <ArrowDownRight className="w-3 h-3" />}
-              {trend === 'neutral' && <Minus className="w-3 h-3" />}
+              {trend === 'up' && <ArrowUpRight className="w-3 h-3 stroke-[2.2]" />}
+              {trend === 'down' && <ArrowDownRight className="w-3 h-3 stroke-[2.2]" />}
+              {trend === 'neutral' && <Minus className="w-3 h-3 stroke-[2.2]" />}
               {change}
             </span>
           )}
           {changePeriod && (
-            <span className="text-zinc-500 text-[11px] truncate">{changePeriod}</span>
+            <span className="text-[var(--color-muted)] text-[11px] font-mono truncate">{changePeriod}</span>
           )}
         </div>
       </div>
 
       {/* Subtle Bottom Sparkline */}
       {hasSparkline && (
-        <div className="pt-3 mt-2 border-t border-white/[0.04] flex items-center justify-between">
-          <span className="text-[10px] font-mono text-zinc-600 uppercase">28d Trend</span>
+        <div className="pt-3 mt-3 border-t border-dashed border-[var(--color-line)] flex items-center justify-between">
+          <span className="text-[10px] font-mono text-[var(--color-muted)] uppercase tracking-wider">28d Trend</span>
           <svg
             viewBox={`0 0 ${width} ${height}`}
             className="w-24 h-4 overflow-visible"
@@ -140,11 +140,10 @@ export const KpiCard: React.FC<KpiCardProps> = ({
             <polyline
               fill="none"
               stroke={strokeColor}
-              strokeWidth="1.5"
+              strokeWidth="2.2"
               strokeLinecap="round"
               strokeLinejoin="round"
               points={points}
-              opacity="0.8"
             />
           </svg>
         </div>

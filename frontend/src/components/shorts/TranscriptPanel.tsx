@@ -189,17 +189,17 @@ export const TranscriptPanel: React.FC<TranscriptPanelProps> = ({
   }, [jobId, startPolling, clearPolling, initialTranscript, onTranscriptLoaded]);
 
   return (
-    <div className="p-4 rounded-lg bg-[#141418] border border-white/[0.06] space-y-3">
+    <div className="cf-card p-4 space-y-3">
       {/* Header Bar */}
-      <div className="flex items-center justify-between pb-2 border-b border-zinc-800 text-xs">
-        <div className="flex items-center gap-2 font-medium text-zinc-200">
-          <FileText className="w-4 h-4 text-emerald-400 shrink-0" />
-          <span className="font-semibold uppercase tracking-wider text-[11px] text-zinc-300">
+      <div className="flex items-center justify-between pb-2 border-b border-[var(--border-line)] text-xs">
+        <div className="flex items-center gap-2 font-medium text-[var(--text-ink)]">
+          <FileText className="w-4 h-4 text-[var(--accent-red)] shrink-0" />
+          <span className="font-bold uppercase tracking-wider text-[11px] text-[var(--text-ink)] font-mono">
             Transcript
           </span>
         </div>
         {panelState === 'done' && (
-          <span className="text-[11px] font-mono text-zinc-500">
+          <span className="text-[11px] font-mono text-[var(--text-muted)] font-semibold">
             {transcript?.segments.length || 0} segments
           </span>
         )}
@@ -207,18 +207,18 @@ export const TranscriptPanel: React.FC<TranscriptPanelProps> = ({
 
       {/* State: Initial Loading Skeleton */}
       {panelState === 'loading' && (
-        <div className="py-6 flex items-center justify-center text-zinc-500 text-xs gap-2">
-          <Loader2 className="w-4 h-4 animate-spin text-zinc-500" />
+        <div className="py-6 flex items-center justify-center text-[var(--text-muted)] text-xs gap-2">
+          <Loader2 className="w-4 h-4 animate-spin text-[var(--accent-red)]" />
           <span>Loading transcript status...</span>
         </div>
       )}
 
       {/* State: Unavailable (optional package not installed) */}
       {panelState === 'unavailable' && (
-        <div className="p-4 rounded-md bg-zinc-900/50 border border-zinc-800 text-center space-y-2">
-          <AlertCircle className="w-5 h-5 text-zinc-500 mx-auto" />
-          <p className="text-xs text-zinc-300 font-medium">Local Transcription Unavailable</p>
-          <p className="text-[11px] text-zinc-400 max-w-sm mx-auto leading-relaxed">
+        <div className="p-4 rounded-xl bg-[var(--paper-neutral-tint)] border border-[var(--border-line)] text-center space-y-2">
+          <AlertCircle className="w-5 h-5 text-[var(--text-muted)] mx-auto" />
+          <p className="text-xs text-[var(--text-ink)] font-bold">Local Transcription Unavailable</p>
+          <p className="text-[11px] text-[var(--text-muted)] max-w-sm mx-auto leading-relaxed">
             The optional local speech transcription package (faster-whisper) is not installed on this machine.
           </p>
         </div>
@@ -226,16 +226,16 @@ export const TranscriptPanel: React.FC<TranscriptPanelProps> = ({
 
       {/* State: None (Not Generated) */}
       {panelState === 'none' && (
-        <div className="p-5 rounded-md bg-zinc-900/30 border border-dashed border-zinc-800 text-center space-y-3">
+        <div className="p-5 rounded-xl bg-[var(--paper-neutral-tint)] border border-dashed border-[var(--border-line)] text-center space-y-3">
           <button
             type="button"
             onClick={handleGenerate}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium transition-colors cursor-pointer shadow-sm focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
+            className="cf-btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold cursor-pointer shadow-sm"
           >
             <FileText className="w-3.5 h-3.5" />
             <span>Generate transcript</span>
           </button>
-          <p className="text-[11px] text-zinc-500">
+          <p className="text-[11px] text-[var(--text-muted)]">
             Runs locally on this computer and may take a few minutes.
           </p>
         </div>
@@ -243,11 +243,11 @@ export const TranscriptPanel: React.FC<TranscriptPanelProps> = ({
 
       {/* State: Running */}
       {panelState === 'running' && (
-        <div className="p-6 rounded-md bg-zinc-900/40 border border-zinc-800/60 text-center space-y-3">
-          <Loader2 className="w-5 h-5 text-emerald-400 animate-spin mx-auto" />
+        <div className="p-6 rounded-xl bg-[var(--paper-neutral-tint)] border border-[var(--border-line)] text-center space-y-3">
+          <Loader2 className="w-5 h-5 text-[var(--accent-red)] animate-spin mx-auto" />
           <div className="space-y-1">
-            <p className="text-xs font-medium text-zinc-200">Transcribing audio locally...</p>
-            <p className="text-[11px] text-zinc-500 max-w-sm mx-auto leading-relaxed">
+            <p className="text-xs font-bold text-[var(--text-ink)]">Transcribing audio locally...</p>
+            <p className="text-[11px] text-[var(--text-muted)] max-w-sm mx-auto leading-relaxed">
               Processing speech on this machine. This may take a couple of minutes depending on video duration.
             </p>
           </div>
@@ -256,15 +256,15 @@ export const TranscriptPanel: React.FC<TranscriptPanelProps> = ({
 
       {/* State: Failed */}
       {panelState === 'failed' && (
-        <div className="p-4 rounded-md bg-rose-500/10 border border-rose-500/20 text-center space-y-2.5">
-          <AlertCircle className="w-5 h-5 text-rose-400 mx-auto" />
-          <p className="text-xs text-rose-300 leading-relaxed font-medium">
+        <div className="p-4 rounded-xl bg-[var(--accent-pale-red)] border border-[var(--accent-red)]/30 text-center space-y-2.5">
+          <AlertCircle className="w-5 h-5 text-[var(--accent-text-red)] mx-auto" />
+          <p className="text-xs text-[var(--accent-text-red)] leading-relaxed font-semibold">
             {errorMessage || 'Transcription failed.'}
           </p>
           <button
             type="button"
             onClick={handleGenerate}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-medium border border-zinc-700 transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:outline-none"
+            className="cf-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Retry</span>
@@ -277,14 +277,14 @@ export const TranscriptPanel: React.FC<TranscriptPanelProps> = ({
         <div className="space-y-3">
           {/* Truncated note if video exceeded cap */}
           {transcript.truncated && (
-            <div className="text-[11px] text-amber-400/90 bg-amber-500/10 border border-amber-500/20 rounded px-2.5 py-1.5 flex items-center gap-1.5">
+            <div className="text-[11px] text-[var(--accent-text-red)] bg-[var(--accent-pale-red)] border border-[var(--accent-red)]/30 rounded-xl px-2.5 py-1.5 flex items-center gap-1.5 font-medium">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>Video exceeds 10 minutes. Transcript covers the first 10 minutes.</span>
             </div>
           )}
 
           {/* Scrollable Segment List */}
-          <div className="max-h-72 overflow-y-auto space-y-1.5 pr-1 divide-y divide-zinc-800/40">
+          <div className="max-h-72 overflow-y-auto space-y-1.5 pr-1 divide-y divide-[var(--border-line)]">
             {transcript.segments.length > 0 ? (
               transcript.segments.map((seg, idx) => (
                 <button
@@ -294,19 +294,19 @@ export const TranscriptPanel: React.FC<TranscriptPanelProps> = ({
                     onSelectSegment(seg.start, seg.end);
                     onSeek(seg.start);
                   }}
-                  className="w-full text-left p-2 rounded-md hover:bg-zinc-800/60 transition-colors cursor-pointer group flex items-start gap-2.5 focus-visible:ring-1 focus-visible:ring-emerald-400 focus-visible:outline-none"
+                  className="w-full text-left p-2 rounded-xl hover:bg-[var(--accent-pale-red)]/50 transition-colors cursor-pointer group flex items-start gap-2.5 focus-visible:ring-1 focus-visible:ring-[var(--accent-red)] focus-visible:outline-none"
                   title="Click to jump player and set trimmer"
                 >
-                  <span className="shrink-0 text-[11px] font-mono font-medium text-emerald-400 group-hover:text-emerald-300 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">
+                  <span className="shrink-0 text-[11px] font-mono font-bold text-[var(--accent-text-red)] bg-[var(--accent-pale-red)] px-2 py-0.5 rounded-full border border-[var(--accent-red)]/30">
                     {formatDuration(seg.start)} - {formatDuration(seg.end)}
                   </span>
-                  <span className="text-xs text-zinc-300 group-hover:text-zinc-100 leading-relaxed break-words flex-1">
+                  <span className="text-xs text-[var(--text-ink)] leading-relaxed break-words flex-1 font-medium">
                     {seg.text}
                   </span>
                 </button>
               ))
             ) : (
-              <p className="text-xs text-zinc-500 py-3 text-center">
+              <p className="text-xs text-[var(--text-muted)] py-3 text-center">
                 No speech detected in this video.
               </p>
             )}

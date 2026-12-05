@@ -59,21 +59,44 @@ describe('ScriptStudioPage Component Tests', () => {
       </AppModeProvider>
     );
 
-  it('renders initial Script Studio layout with editable script text', async () => {
+  it('renders initial Script Studio layout with editable script text and empty default fields', async () => {
     renderComponent();
 
     expect(screen.getByText(/Script Studio & Hook Retention Engine/i)).toBeInTheDocument();
-    expect(screen.getByText(/Gemini 3.8 Flash/i)).toBeInTheDocument();
+
+    const topicInput = screen.getByPlaceholderText(/e\.g\. Scaling SQLite for AI Agents/i) as HTMLInputElement;
+    const titleInput = screen.getByPlaceholderText(/e\.g\. System Design Interview Blueprint/i) as HTMLInputElement;
+    const audienceInput = screen.getByPlaceholderText(/e\.g\. Software Engineers, FAANG Candidates/i) as HTMLInputElement;
+
+    // Verify initial clean empty state
+    expect(topicInput.value).toBe('');
+    expect(titleInput.value).toBe('');
+    expect(audienceInput.value).toBe('');
 
     const textarea = screen.getByPlaceholderText(
       /Type or paste your video script with \[timecode\] headers\.\.\./i
     ) as HTMLTextAreaElement;
     expect(textarea).toBeInTheDocument();
     expect(textarea.readOnly).toBe(false);
+    expect(textarea.value).toBe('');
 
     // Editing the script text
     fireEvent.change(textarea, { target: { value: 'New custom script draft' } });
     expect(textarea.value).toBe('New custom script draft');
+  });
+
+  it('validates required topic before generating hooks or script', async () => {
+    renderComponent();
+
+    const generateHooksBtn = screen.getByRole('button', { name: /Generate 3 Hook Variations/i });
+    fireEvent.click(generateHooksBtn);
+    expect(screen.getByText(/Please enter a topic before generating hooks/i)).toBeInTheDocument();
+    expect(scriptService.generateHooks).not.toHaveBeenCalled();
+
+    const generateScriptBtn = screen.getByRole('button', { name: /Generate Full Script/i });
+    fireEvent.click(generateScriptBtn);
+    expect(screen.getByText(/Please enter a topic before generating a script/i)).toBeInTheDocument();
+    expect(scriptService.generateScript).not.toHaveBeenCalled();
   });
 
   it('generates hook variations successfully and allows selecting a hook', async () => {
@@ -101,6 +124,9 @@ describe('ScriptStudioPage Component Tests', () => {
 
     const topicInput = screen.getByPlaceholderText(/e\.g\. Scaling SQLite for AI Agents/i);
     fireEvent.change(topicInput, { target: { value: 'Scaling Distributed Queues' } });
+
+    const audienceInput = screen.getByPlaceholderText(/e\.g\. Software Engineers, FAANG Candidates/i);
+    fireEvent.change(audienceInput, { target: { value: 'Software Engineers & Tech Leads' } });
 
     const generateHooksBtn = screen.getByRole('button', { name: /Generate 3 Hook Variations/i });
     fireEvent.click(generateHooksBtn);
@@ -154,6 +180,9 @@ describe('ScriptStudioPage Component Tests', () => {
 
     renderComponent();
 
+    const topicInput = screen.getByPlaceholderText(/e\.g\. Scaling SQLite for AI Agents/i);
+    fireEvent.change(topicInput, { target: { value: 'Distributed Queues' } });
+
     const generateScriptBtn = screen.getByRole('button', { name: /Generate Full Script/i });
     fireEvent.click(generateScriptBtn);
 
@@ -175,6 +204,9 @@ describe('ScriptStudioPage Component Tests', () => {
     );
 
     renderComponent();
+
+    const topicInput = screen.getByPlaceholderText(/e\.g\. Scaling SQLite for AI Agents/i);
+    fireEvent.change(topicInput, { target: { value: 'Error Topic' } });
 
     const generateHooksBtn = screen.getByRole('button', { name: /Generate 3 Hook Variations/i });
     fireEvent.click(generateHooksBtn);
@@ -202,6 +234,12 @@ describe('ScriptStudioPage Component Tests', () => {
 
     renderComponent();
 
+    // Type a script so it passes the empty validation
+    const textarea = screen.getByPlaceholderText(
+      /Type or paste your video script with \[timecode\] headers\.\.\./i
+    ) as HTMLTextAreaElement;
+    fireEvent.change(textarea, { target: { value: 'Draft script content to save' } });
+
     // Click Save Script
     const saveBtn = screen.getByRole('button', { name: /Save Script/i });
     fireEvent.click(saveBtn);
@@ -224,10 +262,10 @@ describe('ScriptStudioPage Component Tests', () => {
     fireEvent.click(screen.getByText(/Architecting Cache Systems/i));
 
     await waitFor(() => {
-      const textarea = screen.getByPlaceholderText(
+      const textareaAfterLoad = screen.getByPlaceholderText(
         /Type or paste your video script with \[timecode\] headers\.\.\./i
       ) as HTMLTextAreaElement;
-      expect(textarea.value).toContain('Stop using Redis for every cache problem');
+      expect(textareaAfterLoad.value).toContain('Stop using Redis for every cache problem');
     });
   });
 
@@ -259,10 +297,15 @@ describe('ScriptStudioPage Component Tests', () => {
 
     renderComponent();
 
+    const textarea = screen.getByPlaceholderText(
+      /Type or paste your video script with \[timecode\] headers\.\.\./i
+    ) as HTMLTextAreaElement;
+    fireEvent.change(textarea, { target: { value: 'Script text to copy' } });
+
     const copyBtn = screen.getByRole('button', { name: /Copy Script/i });
     fireEvent.click(copyBtn);
 
-    expect(navigator.clipboard.writeText).toHaveBeenCalled();
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith('Script text to copy');
     await waitFor(() => {
       expect(screen.getByText(/Copied/i)).toBeInTheDocument();
     });

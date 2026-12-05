@@ -265,21 +265,21 @@ export const DashboardPage: React.FC = () => {
       dataKey: 'views',
       formatter: (v: number) => `${(v / 1000).toFixed(1)}k`,
       fullFormatter: (v: number) => `${v.toLocaleString()} views`,
-      stroke: '#6366F1',
+      stroke: 'var(--color-accent)',
     },
     watchTime: {
       label: 'Watch Time (hrs)',
       dataKey: 'watchTime',
       formatter: (v: number) => `${v}h`,
       fullFormatter: (v: number) => `${v.toLocaleString()} hours`,
-      stroke: '#38BDF8',
+      stroke: 'var(--color-ink)',
     },
     subscribers: {
       label: 'Net Subscribers',
       dataKey: 'subscribers',
       formatter: (v: number) => `+${v}`,
       fullFormatter: (v: number) => `+${v.toLocaleString()} subs`,
-      stroke: '#34D399',
+      stroke: 'var(--color-muted)',
     },
   };
 
@@ -483,19 +483,19 @@ export const DashboardPage: React.FC = () => {
       {(dataState === 'UNAVAILABLE' || apiError?.kind === 'unavailable') && (
         <div
           data-testid="unavailable-banner"
-          className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 text-xs text-rose-300 flex items-center justify-between gap-3"
+          className="p-3.5 rounded-xl bg-[var(--color-pale-red)] border border-[var(--color-line)] text-xs text-[var(--color-ink)] flex items-center justify-between gap-3 shadow-[var(--shadow-btn)]"
         >
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
-            <span>Creator telemetry service unavailable. Showing offline snapshot.</span>
+            <AlertCircle className="w-4 h-4 shrink-0 text-[var(--color-accent)]" />
+            <span className="font-medium">Creator telemetry service unavailable. Showing offline snapshot.</span>
           </div>
           <button
             onClick={handleManualRetry}
             disabled={loading}
             type="button"
             className={cn(
-              'inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-rose-500/20 text-rose-200 font-medium transition-colors',
-              loading ? 'opacity-60 cursor-not-allowed' : 'hover:bg-rose-500/30 cursor-pointer'
+              'cf-btn-primary !min-h-[36px] !h-9 text-xs px-3',
+              loading && 'opacity-60 cursor-not-allowed'
             )}
           >
             <RefreshCw className={cn('w-3 h-3', loading && 'animate-spin')} />
@@ -508,19 +508,19 @@ export const DashboardPage: React.FC = () => {
       {dataState === 'STALE' && (
         <div
           data-testid="stale-banner"
-          className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs text-amber-300 flex items-center justify-between gap-3"
+          className="p-3.5 rounded-xl bg-[var(--color-neutral-tint)] border border-[var(--color-line)] text-xs text-[var(--color-ink)] flex items-center justify-between gap-3 shadow-[var(--shadow-btn)]"
         >
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0 text-amber-400" />
-            <span>Upstream sync delayed. Displaying cached channel snapshot.</span>
+            <AlertCircle className="w-4 h-4 shrink-0 text-[var(--color-accent)]" />
+            <span className="font-medium">Upstream sync delayed. Displaying cached channel snapshot.</span>
           </div>
           <button
             onClick={handleSyncNow}
             disabled={loading}
             type="button"
             className={cn(
-              'inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-500/20 text-amber-200 font-medium transition-colors',
-              loading ? 'opacity-60 cursor-not-allowed' : 'hover:bg-amber-500/30 cursor-pointer'
+              'cf-btn-secondary !min-h-[36px] !h-9 text-xs px-3',
+              loading && 'opacity-60 cursor-not-allowed'
             )}
           >
             <RefreshCw className={cn('w-3 h-3', loading && 'animate-spin')} />
@@ -533,21 +533,19 @@ export const DashboardPage: React.FC = () => {
       {apiError && dataState !== 'UNAVAILABLE' && apiError.kind !== 'unavailable' && (
         <div
           data-testid="api-error-banner"
-          className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs text-amber-300 flex items-center justify-between gap-3"
+          className="p-3.5 rounded-xl bg-[var(--color-pale-red)] border border-[var(--color-line)] text-xs text-[var(--color-ink)] flex items-center justify-between gap-3 shadow-[var(--shadow-btn)]"
         >
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0 text-amber-400" />
-            <span>{apiError.message}</span>
+            <AlertCircle className="w-4 h-4 shrink-0 text-[var(--color-accent)]" />
+            <span className="font-medium">{apiError.message}</span>
           </div>
           <button
             onClick={handleManualRetry}
             disabled={loading}
             type="button"
             className={cn(
-              'inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-500/20 text-amber-200 font-medium transition-colors',
-              loading
-                ? 'opacity-60 cursor-not-allowed'
-                : 'hover:bg-amber-500/30 cursor-pointer'
+              'cf-btn-secondary !min-h-[36px] !h-9 text-xs px-3',
+              loading && 'opacity-60 cursor-not-allowed'
             )}
           >
             <RefreshCw className={cn('w-3 h-3', loading && 'animate-spin')} />
@@ -601,16 +599,16 @@ export const DashboardPage: React.FC = () => {
       </section>
 
       {/* ROW 2: Primary Performance Chart (8 cols) + Evidence-Based Triage (4 cols) */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Left: Recharts Primary Metric Chart */}
-        <div className="lg:col-span-8 p-5 rounded-lg bg-[#141418] border border-white/[0.06] flex flex-col justify-between">
+        <div className="lg:col-span-8 cf-card p-6 flex flex-col justify-between">
           {/* Chart Header & Metric Switcher Tabs */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
             <div>
-              <div className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+              <div className="text-xs font-mono font-semibold uppercase tracking-[0.09em] text-[var(--color-muted)]">
                 Channel Growth Velocity
               </div>
-              <div className="text-sm text-zinc-300 font-medium mt-0.5">
+              <div className="text-sm text-[var(--color-ink)] font-heading font-bold mt-0.5">
                 {isDemo
                   ? `Aggregate ${dateRange} performance trajectory`
                   : chartData.length === 1
@@ -622,7 +620,7 @@ export const DashboardPage: React.FC = () => {
             {/* Range Selector & Segmented Metric Tabs */}
             <div className="flex flex-wrap items-center gap-2">
               <div
-                className="flex items-center bg-[#09090B] border border-zinc-800 rounded-md p-0.5 text-xs font-mono"
+                className="flex items-center bg-[var(--color-neutral-tint)] border border-[var(--color-line)] rounded-full p-1 text-xs font-mono"
                 data-testid="dashboard-date-range-selector"
               >
                 {(['7d', '28d', '90d', '365d'] as const).map((range) => (
@@ -632,10 +630,10 @@ export const DashboardPage: React.FC = () => {
                     type="button"
                     data-testid={`date-range-option-${range}`}
                     className={cn(
-                      'px-2 py-1 rounded text-[11px] transition-colors cursor-pointer',
+                      'px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer',
                       dateRange === range
-                        ? 'bg-zinc-800 text-zinc-100 font-medium shadow-sm'
-                        : 'text-zinc-500 hover:text-zinc-300'
+                        ? 'bg-[var(--color-accent)] text-zinc-100 shadow-sm'
+                        : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]'
                     )}
                   >
                     {range}
@@ -643,17 +641,17 @@ export const DashboardPage: React.FC = () => {
                 ))}
               </div>
 
-              <div className="flex items-center bg-[#09090B] border border-zinc-800 rounded-md p-0.5 text-xs">
+              <div className="flex items-center bg-[var(--color-neutral-tint)] border border-[var(--color-line)] rounded-full p-1 text-xs">
                 {(['views', 'watchTime', 'subscribers'] as const).map((tab) => (
                   <button
                     key={tab}
                     onClick={() => setMetricTab(tab)}
                     type="button"
                     className={cn(
-                      'px-2.5 py-1 rounded text-xs font-medium transition-colors cursor-pointer',
+                      'px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer',
                       metricTab === tab
-                        ? 'bg-zinc-800 text-zinc-100 shadow-sm'
-                        : 'text-zinc-500 hover:text-zinc-300'
+                        ? 'bg-[var(--color-accent)] text-white shadow-sm'
+                        : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]'
                     )}
                   >
                     {metricConfigs[tab].label}
@@ -666,29 +664,29 @@ export const DashboardPage: React.FC = () => {
           {/* Interactive Recharts Canvas / Empty State / Insufficient History State */}
           <div className="h-72 w-full">
             {chartData.length === 0 ? (
-              <div className="h-full w-full flex flex-col items-center justify-center text-zinc-500 font-mono text-xs border border-dashed border-zinc-800 rounded-md">
+              <div className="h-full w-full flex flex-col items-center justify-center text-[var(--color-muted)] font-mono text-xs border border-dashed border-[var(--color-line)] rounded-xl">
                 No velocity chart telemetry recorded for this channel.
               </div>
             ) : chartData.length === 1 && !isDemo ? (
               <div
-                className="h-full w-full flex flex-col items-center justify-center p-6 bg-zinc-900/30 border border-zinc-800/80 rounded-md text-center space-y-3"
+                className="h-full w-full flex flex-col items-center justify-center p-6 bg-[var(--color-neutral-tint)]/60 border border-[var(--color-line)] rounded-xl text-center space-y-3"
                 data-testid="insufficient-history-state"
               >
-                <div className="w-10 h-10 rounded-full bg-zinc-800 border border-zinc-700/60 flex items-center justify-center mx-auto text-zinc-400">
-                  <Clock className="w-5 h-5 text-indigo-400" />
+                <div className="w-10 h-10 rounded-full bg-[var(--color-pale-red)] border border-[var(--color-line)] flex items-center justify-center mx-auto text-[var(--color-accent)]">
+                  <Clock className="w-5 h-5" />
                 </div>
                 <div className="space-y-1.5 max-w-md">
-                  <div className="text-xs font-semibold text-zinc-200">
+                  <div className="text-xs font-heading font-bold text-[var(--color-ink)]">
                     Insufficient History for Growth Trajectory
                   </div>
-                  <p className="text-[11px] text-zinc-300 leading-relaxed font-sans">
+                  <p className="text-[11px] text-[var(--color-muted)] leading-relaxed font-sans">
                     Current baseline recorded:{' '}
-                    <strong className="text-zinc-100 font-mono">
+                    <strong className="text-[var(--color-ink)] font-mono">
                       {overviewData?.kpis.totalViews.formattedValue ?? chartData[0].views.toLocaleString()} views
                     </strong>
                     {chartData[0].date ? ` (${chartData[0].date})` : ''}
                     {lastSyncedAt ? (
-                      <span className="text-zinc-400 block text-[10px] font-mono mt-0.5">
+                      <span className="text-[var(--color-muted)] block text-[10px] font-mono mt-0.5">
                         Recorded:{' '}
                         {new Date(lastSyncedAt).toLocaleString(undefined, {
                           dateStyle: 'short',
@@ -697,7 +695,7 @@ export const DashboardPage: React.FC = () => {
                       </span>
                     ) : null}
                   </p>
-                  <p className="text-[11px] text-zinc-500 leading-relaxed font-sans">
+                  <p className="text-[11px] text-[var(--color-muted)] leading-relaxed font-sans">
                     Multi-day growth trajectories and velocity curves expand automatically after subsequent daily sync snapshots are recorded.
                   </p>
                 </div>
@@ -705,7 +703,7 @@ export const DashboardPage: React.FC = () => {
                   type="button"
                   onClick={handleSyncNow}
                   disabled={loading}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-medium border border-zinc-700/80 transition-colors cursor-pointer disabled:opacity-50"
+                  className="cf-btn-secondary !min-h-[36px] !h-9 text-xs px-3"
                   data-testid="sync-now-insufficient-history"
                 >
                   <RefreshCw className={cn('w-3.5 h-3.5', loading && 'animate-spin')} />
@@ -720,20 +718,20 @@ export const DashboardPage: React.FC = () => {
                 >
                   <defs>
                     <linearGradient id="metricGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor={currentMetric.stroke} stopOpacity={0.12} />
+                      <stop offset="5%" stopColor={currentMetric.stroke} stopOpacity={0.16} />
                       <stop offset="95%" stopColor={currentMetric.stroke} stopOpacity={0.0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#27272A" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--color-line)" strokeOpacity={0.15} vertical={false} />
                   <XAxis
                     dataKey="date"
-                    stroke="#71717A"
+                    stroke="var(--color-muted)"
                     fontSize={11}
                     tickLine={false}
-                    axisLine={{ stroke: '#27272A' }}
+                    axisLine={{ stroke: 'var(--color-line)', opacity: 0.3 }}
                   />
                   <YAxis
-                    stroke="#71717A"
+                    stroke="var(--color-muted)"
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
@@ -744,9 +742,9 @@ export const DashboardPage: React.FC = () => {
                       if (active && payload && payload.length) {
                         const val = payload[0].value as number;
                         return (
-                          <div className="bg-[#141418] border border-zinc-800 p-2.5 rounded-md shadow-xl text-xs space-y-1">
-                            <div className="text-zinc-400 font-mono text-[11px]">{label}</div>
-                            <div className="text-zinc-100 font-semibold tabular-nums text-sm">
+                          <div className="cf-card p-3 shadow-xl text-xs space-y-1">
+                            <div className="text-[var(--color-muted)] font-mono text-[11px]">{label}</div>
+                            <div className="text-[var(--color-ink)] font-mono font-bold tabular-nums text-sm">
                               {currentMetric.fullFormatter(val)}
                             </div>
                           </div>
@@ -759,11 +757,11 @@ export const DashboardPage: React.FC = () => {
                     type="monotone"
                     dataKey={currentMetric.dataKey}
                     stroke={currentMetric.stroke}
-                    strokeWidth={1.5}
+                    strokeWidth={2.2}
                     fillOpacity={1}
                     fill="url(#metricGradient)"
-                    dot={{ r: 4, fill: currentMetric.stroke }}
-                    activeDot={{ r: 6 }}
+                    dot={{ r: 3, fill: currentMetric.stroke }}
+                    activeDot={{ r: 5 }}
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -772,17 +770,17 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* Right: Evidence-Based Triage Panel (4 cols) */}
-        <div className="lg:col-span-4 p-5 rounded-lg bg-[#141418] border border-white/[0.06] flex flex-col justify-between space-y-4">
+        <div className="lg:col-span-4 cf-card p-6 flex flex-col justify-between space-y-4">
           <div>
             <div className="flex items-center justify-between mb-1">
-              <span className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+              <span className="text-xs font-mono font-semibold uppercase tracking-[0.09em] text-[var(--color-muted)]">
                 Actionable Insights
               </span>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-800/80 text-zinc-400 border border-zinc-700/60">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--color-pale-red)] text-[var(--color-accent-text)] border border-[var(--color-line)] font-bold">
                 Evidence-Backed
               </span>
             </div>
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-[var(--color-muted)]">
               Diagnostic anomalies identified from telemetry models
             </p>
           </div>
@@ -792,94 +790,94 @@ export const DashboardPage: React.FC = () => {
               actionableInsights.map((insight) => (
                 <div
                   key={insight.id}
-                  className="p-3 rounded-md bg-[#09090B] border border-zinc-800/80 space-y-1.5 hover:border-zinc-700 transition-colors"
+                  className="p-3.5 rounded-xl bg-[var(--color-neutral-tint)] border border-[var(--color-line)] space-y-2 hover:border-[var(--color-accent)] transition-colors"
                 >
-                  <div className="flex items-center justify-between text-xs font-medium text-zinc-200">
+                  <div className="flex items-center justify-between text-xs font-semibold text-[var(--color-ink)]">
                     <span className="flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                      <Sparkles className="w-3.5 h-3.5 text-[var(--color-accent)]" />
                       {insight.title}
                     </span>
-                    <span className="text-[10px] text-emerald-400 font-mono">
+                    <span className="text-[10px] text-[var(--color-accent-text)] font-mono font-bold">
                       {insight.badgeLabel}
                     </span>
                   </div>
-                  <p className="text-[11px] font-mono text-zinc-400">{insight.description}</p>
+                  <p className="text-[11px] font-mono text-[var(--color-muted)]">{insight.description}</p>
                   <Link
                     to={insight.actionUrl}
-                    className="inline-flex items-center gap-1 text-[11px] text-zinc-300 hover:text-white font-medium pt-1"
+                    className="inline-flex items-center gap-1 text-[11px] text-[var(--color-ink)] hover:text-[var(--color-accent)] font-semibold pt-1 transition-colors"
                   >
                     <span>{insight.actionText}</span>
-                    <ArrowRight className="w-3 h-3 text-zinc-500" />
+                    <ArrowRight className="w-3 h-3 text-[var(--color-muted)]" />
                   </Link>
                 </div>
               ))
             ) : isDemo ? (
               <>
                 {/* Diagnostic Item 1 */}
-                <div className="p-3 rounded-md bg-[#09090B] border border-zinc-800/80 space-y-1.5 hover:border-zinc-700 transition-colors">
-                  <div className="flex items-center justify-between text-xs font-medium text-zinc-200">
+                <div className="p-3.5 rounded-xl bg-[var(--color-neutral-tint)] border border-[var(--color-line)] space-y-2 hover:border-[var(--color-accent)] transition-colors">
+                  <div className="flex items-center justify-between text-xs font-semibold text-[var(--color-ink)]">
                     <span className="flex items-center gap-1.5">
-                      <Flame className="w-3.5 h-3.5 text-amber-400" />
+                      <Flame className="w-3.5 h-3.5 text-[var(--color-accent)]" />
                       High Retention Outlier
                     </span>
-                    <span className="text-[10px] text-emerald-400 font-mono">+38% Hook</span>
+                    <span className="text-[10px] text-[var(--color-accent-text)] font-mono font-bold">+38% Hook</span>
                   </div>
-                  <p className="text-[11px] font-mono text-zinc-400">
+                  <p className="text-[11px] font-mono text-[var(--color-muted)]">
                     'AI Agents Fail in Prod' held 72% at 0:30 vs 44% baseline.
                   </p>
                   <Link
                     to="/shorts-generator"
-                    className="inline-flex items-center gap-1 text-[11px] text-zinc-300 hover:text-white font-medium pt-1"
+                    className="inline-flex items-center gap-1 text-[11px] text-[var(--color-ink)] hover:text-[var(--color-accent)] font-semibold pt-1 transition-colors"
                   >
                     <span>Clip into High-CTR Short</span>
-                    <ArrowRight className="w-3 h-3 text-zinc-500" />
+                    <ArrowRight className="w-3 h-3 text-[var(--color-muted)]" />
                   </Link>
                 </div>
 
                 {/* Diagnostic Item 2 */}
-                <div className="p-3 rounded-md bg-[#09090B] border border-zinc-800/80 space-y-1.5 hover:border-zinc-700 transition-colors">
-                  <div className="flex items-center justify-between text-xs font-medium text-zinc-200">
+                <div className="p-3.5 rounded-xl bg-[var(--color-neutral-tint)] border border-[var(--color-line)] space-y-2 hover:border-[var(--color-accent)] transition-colors">
+                  <div className="flex items-center justify-between text-xs font-semibold text-[var(--color-ink)]">
                     <span className="flex items-center gap-1.5">
-                      <Image className="w-3.5 h-3.5 text-indigo-400" />
+                      <Image className="w-3.5 h-3.5 text-[var(--color-muted)]" />
                       Thumbnail CTR Decay
                     </span>
-                    <span className="text-[10px] text-rose-400 font-mono">-2.4% CTR</span>
+                    <span className="text-[10px] text-[var(--color-accent-text)] font-mono font-bold">-2.4% CTR</span>
                   </div>
-                  <p className="text-[11px] font-mono text-zinc-400">
+                  <p className="text-[11px] font-mono text-[var(--color-muted)]">
                     Impressions up 220% on 'Vector Search' but CTR dropped to 4.8%.
                   </p>
                   <Link
                     to="/thumbnail-analyzer"
-                    className="inline-flex items-center gap-1 text-[11px] text-zinc-300 hover:text-white font-medium pt-1"
+                    className="inline-flex items-center gap-1 text-[11px] text-[var(--color-ink)] hover:text-[var(--color-accent)] font-semibold pt-1 transition-colors"
                   >
                     <span>Audit Thumbnail Contrast</span>
-                    <ArrowRight className="w-3 h-3 text-zinc-500" />
+                    <ArrowRight className="w-3 h-3 text-[var(--color-muted)]" />
                   </Link>
                 </div>
 
                 {/* Diagnostic Item 3 */}
-                <div className="p-3 rounded-md bg-[#09090B] border border-zinc-800/80 space-y-1.5 hover:border-zinc-700 transition-colors">
-                  <div className="flex items-center justify-between text-xs font-medium text-zinc-200">
+                <div className="p-3.5 rounded-xl bg-[var(--color-neutral-tint)] border border-[var(--color-line)] space-y-2 hover:border-[var(--color-accent)] transition-colors">
+                  <div className="flex items-center justify-between text-xs font-semibold text-[var(--color-ink)]">
                     <span className="flex items-center gap-1.5">
-                      <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
+                      <TrendingUp className="w-3.5 h-3.5 text-[var(--color-accent)]" />
                       Unexploited Keyword Gap
                     </span>
-                    <span className="text-[10px] text-indigo-400 font-mono">High Demand</span>
+                    <span className="text-[10px] text-[var(--color-ink)] font-mono font-bold">High Demand</span>
                   </div>
-                  <p className="text-[11px] font-mono text-zinc-400">
+                  <p className="text-[11px] font-mono text-[var(--color-muted)]">
                     Competitors gaining search share on 'Local LLM Agent RAG'.
                   </p>
                   <Link
                     to="/script-generator"
-                    className="inline-flex items-center gap-1 text-[11px] text-zinc-300 hover:text-white font-medium pt-1"
+                    className="inline-flex items-center gap-1 text-[11px] text-[var(--color-ink)] hover:text-[var(--color-accent)] font-semibold pt-1 transition-colors"
                   >
                     <span>Generate Hook in Script Studio</span>
-                    <ArrowRight className="w-3 h-3 text-zinc-500" />
+                    <ArrowRight className="w-3 h-3 text-[var(--color-muted)]" />
                   </Link>
                 </div>
               </>
             ) : (
-              <div className="p-4 text-center text-zinc-500 font-mono text-xs">
+              <div className="p-4 text-center text-[var(--color-muted)] font-mono text-xs">
                 No diagnostic anomalies identified for this channel.
               </div>
             )}
@@ -888,21 +886,21 @@ export const DashboardPage: React.FC = () => {
       </section>
 
       {/* ROW 3: Recent Video Performance Table (7 cols) + Content Pipeline & Quick Launchers (5 cols) */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Left: Recent Video Table (7 cols) */}
-        <div className="lg:col-span-7 p-5 rounded-lg bg-[#141418] border border-white/[0.06] flex flex-col justify-between">
+        <div className="lg:col-span-7 cf-card p-6 flex flex-col justify-between">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <div className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+              <div className="text-xs font-mono font-semibold uppercase tracking-[0.09em] text-[var(--color-muted)]">
                 Recent Video Performance
               </div>
-              <div className="text-xs text-zinc-500 mt-0.5">
+              <div className="text-xs text-[var(--color-muted)] mt-0.5">
                 Top recent uploads ranked by velocity and click-through
               </div>
             </div>
             <Link
               to="/analytics"
-              className="text-xs font-medium text-zinc-400 hover:text-zinc-200 transition-colors"
+              className="text-xs font-semibold text-[var(--color-accent-text)] hover:underline decoration-[var(--color-accent)] transition-colors"
             >
               View all videos
             </Link>
@@ -911,68 +909,68 @@ export const DashboardPage: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-zinc-800/80 text-[11px] font-medium text-zinc-500 uppercase tracking-wider">
-                  <th className="pb-2.5 font-medium">Video</th>
-                  <th className="pb-2.5 font-medium text-right">Views</th>
-                  <th className="pb-2.5 font-medium text-right">AVD</th>
-                  <th className="pb-2.5 font-medium text-right">CTR</th>
-                  <th className="pb-2.5 font-medium text-right">Actions</th>
+                <tr className="border-b border-[var(--color-line)] text-[11px] font-mono font-semibold text-[var(--color-muted)] uppercase tracking-wider">
+                  <th className="pb-3 font-semibold">Video</th>
+                  <th className="pb-3 font-semibold text-right">Views</th>
+                  <th className="pb-3 font-semibold text-right">AVD</th>
+                  <th className="pb-3 font-semibold text-right">CTR</th>
+                  <th className="pb-3 font-semibold text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/40">
+              <tbody className="divide-y divide-dashed divide-[var(--color-line)]/50">
                 {recentVideos.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="py-8 text-center text-zinc-500 font-mono text-xs">
+                    <td colSpan={5} className="py-8 text-center text-[var(--color-muted)] font-mono text-xs">
                       No recent video uploads recorded for this channel.
                     </td>
                   </tr>
                 ) : (
                   recentVideos.map((vid) => (
-                    <tr key={vid.id} className="hover:bg-zinc-900/40 transition-colors group">
+                    <tr key={vid.id} className="hover:bg-[var(--color-neutral-tint)]/60 transition-colors group">
                       {/* Video with thumbnail */}
-                      <td className="py-3 pr-3">
+                      <td className="py-3.5 pr-3">
                         <div className="flex items-center gap-3">
                           {vid.thumbnailUrl ? (
                             <img
                               src={vid.thumbnailUrl}
                               alt={vid.title}
-                              className="w-14 h-8 shrink-0 rounded object-cover border border-zinc-700/50"
+                              className="w-14 h-8 shrink-0 rounded-lg object-cover border border-[var(--color-line)]"
                             />
                           ) : (
-                            <div className="w-14 h-8 shrink-0 rounded bg-zinc-800 border border-zinc-700/50 flex items-center justify-center text-[9px] font-mono text-zinc-500">
+                            <div className="w-14 h-8 shrink-0 rounded-lg bg-[var(--color-neutral-tint)] border border-[var(--color-line)] flex items-center justify-center text-[9px] font-mono text-[var(--color-muted)]">
                               16:9
                             </div>
                           )}
                           <div className="min-w-0 max-w-[240px]">
                             <div
-                              className="text-zinc-200 font-medium truncate group-hover:text-white transition-colors"
+                              className="text-[var(--color-ink)] font-semibold truncate group-hover:text-[var(--color-accent)] transition-colors"
                               title={vid.title}
                             >
                               {vid.title}
                             </div>
-                            <div className="text-[11px] text-zinc-500">{vid.published}</div>
+                            <div className="text-[11px] text-[var(--color-muted)] font-mono">{vid.published}</div>
                           </div>
                         </div>
                       </td>
 
                       {/* Views */}
-                      <td className="py-3 text-right font-mono text-zinc-200 tabular-nums">
+                      <td className="py-3.5 text-right font-mono font-bold text-[var(--color-ink)] tabular-nums">
                         {vid.formattedViews ?? vid.views.toLocaleString('en-US')}
                       </td>
 
                       {/* AVD */}
-                      <td className="py-3 text-right font-mono text-zinc-400 tabular-nums">
+                      <td className="py-3.5 text-right font-mono text-[var(--color-muted)] tabular-nums">
                         {vid.avd}
                       </td>
 
                       {/* CTR */}
-                      <td className="py-3 text-right">
+                      <td className="py-3.5 text-right">
                         <span
                           className={cn(
-                            'inline-flex font-mono text-[11px] px-1.5 py-0.5 rounded border tabular-nums',
+                            'inline-flex font-mono text-[11px] font-bold px-2 py-0.5 rounded-full border border-[var(--color-line)] tabular-nums',
                             vid.ctrStatus === 'high'
-                              ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
-                              : 'text-zinc-400 bg-zinc-800/80 border-zinc-700/60'
+                              ? 'text-[var(--color-accent-text)] bg-[var(--color-pale-red)]'
+                              : 'text-[var(--color-muted)] bg-[var(--color-neutral-tint)]'
                           )}
                         >
                           {vid.ctr}
@@ -980,28 +978,28 @@ export const DashboardPage: React.FC = () => {
                       </td>
 
                       {/* Action Menu */}
-                      <td className="py-3 text-right relative">
+                      <td className="py-3.5 text-right relative">
                         <button
                           onClick={() =>
                             setActiveMenuId(activeMenuId === vid.id ? null : vid.id)
                           }
                           type="button"
-                          className="p-1 rounded hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-full hover:bg-[var(--color-neutral-tint)] text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
                         >
-                          <MoreVertical className="w-3.5 h-3.5" />
+                          <MoreVertical className="w-4 h-4" />
                         </button>
 
                         {activeMenuId === vid.id && (
-                          <div className="absolute right-0 top-8 z-20 w-44 rounded-md bg-[#18181B] border border-zinc-800 shadow-xl py-1 text-left text-xs">
+                          <div className="absolute right-0 top-9 z-20 w-48 rounded-xl cf-card p-1 text-left text-xs shadow-xl">
                             <button
                               onClick={() => {
                                 setActiveMenuId(null);
                                 navigate('/thumbnail-analyzer');
                               }}
                               type="button"
-                              className="w-full px-3 py-1.5 text-zinc-300 hover:text-white hover:bg-zinc-800 flex items-center gap-2 cursor-pointer"
+                              className="w-full px-3 py-2 text-[var(--color-ink)] hover:bg-[var(--color-neutral-tint)] rounded-lg flex items-center gap-2 cursor-pointer font-medium"
                             >
-                              <Image className="w-3.5 h-3.5 text-zinc-400" />
+                              <Image className="w-3.5 h-3.5 text-[var(--color-muted)]" />
                               <span>Analyze Thumbnail</span>
                             </button>
                             <button
@@ -1010,9 +1008,9 @@ export const DashboardPage: React.FC = () => {
                                 navigate('/script-generator');
                               }}
                               type="button"
-                              className="w-full px-3 py-1.5 text-zinc-300 hover:text-white hover:bg-zinc-800 flex items-center gap-2 cursor-pointer"
+                              className="w-full px-3 py-2 text-[var(--color-ink)] hover:bg-[var(--color-neutral-tint)] rounded-lg flex items-center gap-2 cursor-pointer font-medium"
                             >
-                              <FileText className="w-3.5 h-3.5 text-zinc-400" />
+                              <FileText className="w-3.5 h-3.5 text-[var(--color-muted)]" />
                               <span>Generate Follow-up</span>
                             </button>
                           </div>
@@ -1027,19 +1025,19 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* Right: Pipeline Summary & Quick Tool Launchers (5 cols) */}
-        <div className="lg:col-span-5 space-y-4">
+        <div className="lg:col-span-5 space-y-5">
           {/* Content Pipeline Summary */}
-          <div className="p-5 rounded-lg bg-[#141418] border border-white/[0.06] space-y-3">
+          <div className="cf-card p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+                <div className="text-xs font-mono font-semibold uppercase tracking-[0.09em] text-[var(--color-muted)]">
                   Content Pipeline
                 </div>
-                <div className="text-xs text-zinc-500">Upcoming production schedule</div>
+                <div className="text-xs text-[var(--color-muted)]">Upcoming production schedule</div>
               </div>
               <Link
                 to="/content-planner"
-                className="text-xs font-medium text-zinc-400 hover:text-zinc-200 transition-colors"
+                className="text-xs font-semibold text-[var(--color-accent-text)] hover:underline decoration-[var(--color-accent)] transition-colors"
               >
                 Calendar
               </Link>
@@ -1047,30 +1045,30 @@ export const DashboardPage: React.FC = () => {
 
             <div className="space-y-2">
               {pipelineItems.length === 0 ? (
-                <div className="p-4 text-center text-zinc-500 font-mono text-xs">
+                <div className="p-4 text-center text-[var(--color-muted)] font-mono text-xs">
                   No upcoming content scheduled.
                 </div>
               ) : (
                 pipelineItems.map((item, idx) => (
                   <div
                     key={idx}
-                    className="p-2.5 rounded-md bg-[#09090B] border border-zinc-800/80 flex items-center justify-between gap-3 text-xs"
+                    className="p-3 rounded-xl bg-[var(--color-neutral-tint)] border border-[var(--color-line)] flex items-center justify-between gap-3 text-xs"
                   >
                     <div className="min-w-0">
-                      <div className="text-zinc-200 font-medium truncate">{item.title}</div>
-                      <div className="text-[11px] text-zinc-500">{item.scheduledDate}</div>
+                      <div className="text-[var(--color-ink)] font-semibold truncate">{item.title}</div>
+                      <div className="text-[11px] font-mono text-[var(--color-muted)]">{item.scheduledDate}</div>
                     </div>
                     <span
                       className={cn(
-                        'shrink-0 text-[10px] font-mono px-2 py-0.5 rounded border uppercase',
+                        'shrink-0 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border border-[var(--color-line)] uppercase',
                         item.stage === 'Ready' &&
-                          'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+                          'text-[var(--color-accent-text)] bg-[var(--color-pale-red)]',
                         item.stage === 'Editing' &&
-                          'text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
+                          'text-[var(--color-ink)] bg-[var(--color-card)]',
                         item.stage === 'Scripting' &&
-                          'text-amber-400 bg-amber-500/10 border-amber-500/20',
+                          'text-[var(--color-accent)] bg-[var(--color-pale-red)]',
                         item.stage === 'Idea' &&
-                          'text-zinc-400 bg-zinc-800/80 border-zinc-700/60'
+                          'text-[var(--color-muted)] bg-[var(--color-card)]'
                       )}
                     >
                       {item.stage}
@@ -1082,39 +1080,39 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* Studio Quick Actions */}
-          <div className="p-5 rounded-lg bg-[#141418] border border-white/[0.06] space-y-3">
-            <div className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+          <div className="cf-card p-6 space-y-4">
+            <div className="text-xs font-mono font-semibold uppercase tracking-[0.09em] text-[var(--color-muted)]">
               Studio Quick Launchers
             </div>
 
-            <div className="grid grid-cols-2 gap-2 text-xs">
+            <div className="grid grid-cols-2 gap-3 text-xs">
               <Link
                 to="/thumbnail-analyzer"
-                className="p-3 rounded-md bg-[#09090B] border border-zinc-800 hover:border-zinc-700 transition-colors flex items-center gap-2 text-zinc-200 group"
+                className="p-3.5 rounded-xl bg-[var(--color-neutral-tint)] border border-[var(--color-line)] hover:border-[var(--color-accent)] hover:translate-y-[-1px] transition-all flex items-center gap-2.5 text-[var(--color-ink)] font-semibold group shadow-[var(--shadow-btn)]"
               >
-                <Image className="w-4 h-4 text-zinc-500 group-hover:text-zinc-300" />
-                <span className="truncate font-medium">Thumbnail Audit</span>
+                <Image className="w-4 h-4 text-[var(--color-muted)] group-hover:text-[var(--color-accent)] transition-colors" />
+                <span className="truncate">Thumbnail Audit</span>
               </Link>
               <Link
                 to="/video-ideas"
-                className="p-3 rounded-md bg-[#09090B] border border-zinc-800 hover:border-zinc-700 transition-colors flex items-center gap-2 text-zinc-200 group"
+                className="p-3.5 rounded-xl bg-[var(--color-neutral-tint)] border border-[var(--color-line)] hover:border-[var(--color-accent)] hover:translate-y-[-1px] transition-all flex items-center gap-2.5 text-[var(--color-ink)] font-semibold group shadow-[var(--shadow-btn)]"
               >
-                <Sparkles className="w-4 h-4 text-zinc-500 group-hover:text-zinc-300" />
-                <span className="truncate font-medium">Idea Research</span>
+                <Sparkles className="w-4 h-4 text-[var(--color-muted)] group-hover:text-[var(--color-accent)] transition-colors" />
+                <span className="truncate">Idea Research</span>
               </Link>
               <Link
                 to="/competitors"
-                className="p-3 rounded-md bg-[#09090B] border border-zinc-800 hover:border-zinc-700 transition-colors flex items-center gap-2 text-zinc-200 group"
+                className="p-3.5 rounded-xl bg-[var(--color-neutral-tint)] border border-[var(--color-line)] hover:border-[var(--color-accent)] hover:translate-y-[-1px] transition-all flex items-center gap-2.5 text-[var(--color-ink)] font-semibold group shadow-[var(--shadow-btn)]"
               >
-                <TrendingUp className="w-4 h-4 text-zinc-500 group-hover:text-zinc-300" />
-                <span className="truncate font-medium">Competitors</span>
+                <TrendingUp className="w-4 h-4 text-[var(--color-muted)] group-hover:text-[var(--color-accent)] transition-colors" />
+                <span className="truncate">Competitors</span>
               </Link>
               <Link
                 to="/shorts-generator"
-                className="p-3 rounded-md bg-[#09090B] border border-zinc-800 hover:border-zinc-700 transition-colors flex items-center gap-2 text-zinc-200 group"
+                className="p-3.5 rounded-xl bg-[var(--color-neutral-tint)] border border-[var(--color-line)] hover:border-[var(--color-accent)] hover:translate-y-[-1px] transition-all flex items-center gap-2.5 text-[var(--color-ink)] font-semibold group shadow-[var(--shadow-btn)]"
               >
-                <Scissors className="w-4 h-4 text-zinc-500 group-hover:text-zinc-300" />
-                <span className="truncate font-medium">Shorts Clipper</span>
+                <Scissors className="w-4 h-4 text-[var(--color-muted)] group-hover:text-[var(--color-accent)] transition-colors" />
+                <span className="truncate">Shorts Clipper</span>
               </Link>
             </div>
           </div>

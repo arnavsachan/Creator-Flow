@@ -2,7 +2,6 @@ import React from 'react';
 import { useLocation } from 'react-router-dom';
 import { ChevronDown, RefreshCw, Tv } from 'lucide-react';
 import { useAppMode } from '../../context/AppModeContext';
-import type { DataState } from '../../types/dataStates';
 import { cn } from '../../utils/cn';
 
 interface TopbarProps {
@@ -13,16 +12,10 @@ interface TopbarProps {
 export const Topbar: React.FC<TopbarProps> = ({ onRefresh, isSyncing = false }) => {
   const location = useLocation();
   const {
-    dataState,
-    setDataState,
     selectedChannelId,
     setSelectedChannelId,
     connectedChannel,
-    dateRange,
-    setDateRange,
   } = useAppMode();
-
-  const states: DataState[] = ['DEMO', 'LIVE', 'STALE', 'UNAVAILABLE'];
 
   // Map route to breadcrumb label
   const getPageTitle = (path: string): string => {
@@ -57,114 +50,85 @@ export const Topbar: React.FC<TopbarProps> = ({ onRefresh, isSyncing = false }) 
   };
 
   return (
-    <header className="h-14 px-6 border-b border-zinc-800/80 bg-[#09090B]/90 backdrop-blur-sm flex items-center justify-between gap-4 sticky top-0 z-30 select-none">
+    <header className="h-16 px-6 border-b-[1.5px] border-[var(--color-line)] bg-[var(--color-card)] flex items-center justify-between gap-4 sticky top-0 z-30 select-none">
       {/* Left: Breadcrumbs & Channel Selector */}
       <div className="flex items-center gap-3">
-        <span className="text-xs text-zinc-500 font-medium hidden sm:inline">Workspace</span>
-        <span className="text-zinc-600 hidden sm:inline">/</span>
-        <h1 className="text-xs font-semibold text-zinc-100 tracking-tight">
+        <span className="meta-label text-[10px] hidden sm:inline">Workspace</span>
+        <span className="text-[var(--color-muted)] hidden sm:inline">/</span>
+        <h1 className="font-heading font-bold text-xs tracking-tight text-[var(--color-ink)]">
           {getPageTitle(location.pathname)}
         </h1>
 
-        <div className="h-4 w-px bg-zinc-800 hidden md:block" />
+        <div className="h-4 w-px bg-[var(--color-line)] hidden md:block" />
 
         {/* Channel Switcher Pill */}
         <div className="relative flex items-center">
-          <div className="flex items-center gap-1.5 border border-zinc-800 bg-zinc-900 text-xs text-zinc-200 rounded-md px-2.5 py-1.5 hover:border-zinc-700 transition-colors">
-            <Tv className="w-3.5 h-3.5 text-zinc-400" />
+          <div className="flex items-center gap-2 border-[1.5px] border-[var(--color-line)] bg-[var(--color-paper)] text-xs text-[var(--color-ink)] rounded-[12px] px-3 py-1.5 shadow-[2px_2px_0_var(--color-shadow)] transition-all">
+            <Tv className="w-3.5 h-3.5 text-[var(--color-accent)]" />
             <select
               value={selectedChannelId}
               onChange={(e) => setSelectedChannelId(e.target.value)}
-              className="appearance-none bg-transparent text-xs text-zinc-200 focus:outline-none cursor-pointer pr-4 font-medium"
+              className="appearance-none bg-transparent text-xs text-[var(--color-ink)] focus:outline-none cursor-pointer pr-4 font-semibold"
             >
               {connectedChannel ? (
                 <>
                   <optgroup label="Connected Channel (Live)">
-                    <option value={connectedChannel.channelId} className="bg-zinc-900 text-emerald-400 font-medium">
+                    <option
+                      value={connectedChannel.channelId}
+                      className="bg-[var(--color-card)] text-[var(--color-accent-text)] font-medium"
+                    >
                       {connectedChannel.title} (Live)
                     </option>
                   </optgroup>
                   <optgroup label="Simulated Sandbox (Demo Profiles)">
-                    <option value="demo-channel-1" className="bg-zinc-900 text-zinc-400">
+                    <option
+                      value="demo-channel-1"
+                      className="bg-[var(--color-card)] text-[var(--color-secondary-ink)]"
+                    >
                       [Demo] Tech Pulse (Simulated)
                     </option>
-                    <option value="demo-channel-2" className="bg-zinc-900 text-zinc-400">
+                    <option
+                      value="demo-channel-2"
+                      className="bg-[var(--color-card)] text-[var(--color-secondary-ink)]"
+                    >
                       [Demo] Gaming Frontier (Simulated)
                     </option>
                   </optgroup>
                 </>
               ) : (
                 <optgroup label="Simulated Sandbox Profiles">
-                  <option value="demo-channel-1" className="bg-zinc-900 text-zinc-200">
+                  <option
+                    value="demo-channel-1"
+                    className="bg-[var(--color-card)] text-[var(--color-ink)]"
+                  >
                     [Demo] Tech Pulse (Simulated)
                   </option>
-                  <option value="demo-channel-2" className="bg-zinc-900 text-zinc-200">
+                  <option
+                    value="demo-channel-2"
+                    className="bg-[var(--color-card)] text-[var(--color-ink)]"
+                  >
                     [Demo] Gaming Frontier (Simulated)
                   </option>
                 </optgroup>
               )}
             </select>
-            <ChevronDown className="w-3 h-3 text-zinc-500 absolute right-2 pointer-events-none" />
+            <ChevronDown className="w-3.5 h-3.5 text-[var(--color-muted)] absolute right-2.5 pointer-events-none" />
           </div>
         </div>
       </div>
 
-      {/* Right: Date Range, State Toolbar, and Sync */}
+      {/* Right: Actions */}
       <div className="flex items-center gap-3">
-        {/* Date Range Segmented Control */}
-        <div
-          data-testid="topbar-date-range-selector"
-          className="flex items-center bg-zinc-900 border border-zinc-800/80 rounded-md p-0.5 text-xs font-mono"
-        >
-          {(['7d', '28d', '90d', '365d'] as const).map((range) => (
-            <button
-              key={range}
-              onClick={() => setDateRange(range)}
-              type="button"
-              data-testid={`topbar-date-range-${range}`}
-              className={cn(
-                'px-2 py-1 rounded text-[11px] transition-colors cursor-pointer',
-                dateRange === range
-                  ? 'bg-zinc-800 text-zinc-100 font-medium shadow-sm'
-                  : 'text-zinc-400 hover:text-zinc-200'
-              )}
-            >
-              {range}
-            </button>
-          ))}
-        </div>
-
-        <div className="h-4 w-px bg-zinc-800 hidden lg:block" />
-
-        {/* Compact 4-State Switcher (Developer Toolbar Toggle) */}
-        <div className="flex items-center bg-zinc-900 border border-zinc-800/80 rounded-md p-0.5 text-xs">
-          {states.map((st) => (
-            <button
-              key={st}
-              onClick={() => setDataState(st)}
-              type="button"
-              className={cn(
-                'px-2 py-0.5 rounded text-[10px] font-mono transition-colors cursor-pointer',
-                dataState === st
-                  ? 'bg-zinc-800 text-zinc-100 font-medium'
-                  : 'text-zinc-500 hover:text-zinc-300'
-              )}
-            >
-              {st}
-            </button>
-          ))}
-        </div>
-
         {/* Sync Button */}
         {onRefresh && (
           <button
             onClick={onRefresh}
             type="button"
             disabled={isSyncing}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-zinc-100 hover:bg-zinc-200 text-zinc-950 text-xs font-medium transition-colors cursor-pointer disabled:opacity-50"
+            className="cf-btn-primary min-h-[36px] py-1 px-3 text-xs font-mono flex items-center gap-1.5"
             title="Sync telemetry data"
           >
-            <RefreshCw className={cn('w-3 h-3', isSyncing && 'animate-spin')} />
+            <RefreshCw className={cn('w-3.5 h-3.5', isSyncing && 'animate-spin')} />
             <span className="hidden sm:inline">Sync</span>
           </button>
         )}

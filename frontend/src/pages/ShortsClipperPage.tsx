@@ -369,19 +369,19 @@ export const ShortsClipperPage: React.FC = () => {
       <div className="max-w-[1400px] mx-auto space-y-6">
         <ShortsHeader mode={clipperMode} onModeChange={setClipperMode} />
 
-        <div className="rounded-lg border border-amber-500/20 bg-amber-500/5 p-8 text-center max-w-lg mx-auto space-y-3">
-          <div className="w-10 h-10 rounded-md bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mx-auto">
+        <div className="cf-card p-8 text-center max-w-lg mx-auto space-y-3">
+          <div className="w-10 h-10 rounded-xl bg-[var(--accent-pale-red)] border border-[var(--accent-red)]/30 flex items-center justify-center text-[var(--accent-text-red)] mx-auto">
             <AlertCircle className="w-5 h-5" />
           </div>
-          <h2 className="font-semibold text-zinc-100 text-sm">Feature Disabled in this Environment</h2>
-          <p className="text-xs text-zinc-400 leading-relaxed">
+          <h2 className="font-bold text-[var(--text-ink)] text-sm">Feature Disabled in this Environment</h2>
+          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
             The Shorts Clipper engine is restricted to authorized testing environments until creator
             authentication is enabled.
           </p>
           <button
             type="button"
             onClick={reloadJobs}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-medium border border-zinc-700 transition-colors cursor-pointer mt-2 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:outline-none"
+            className="cf-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold mt-2 cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Check Availability</span>
@@ -395,7 +395,7 @@ export const ShortsClipperPage: React.FC = () => {
   if (isLoading) {
     return (
       <div className="max-w-[1400px] mx-auto space-y-6">
-        <div className="pb-4 border-b border-zinc-800">
+        <div className="pb-4 border-b border-[var(--border-line)]">
           <LoadingSkeleton variant="text" className="w-64 h-6 mb-2" />
           <LoadingSkeleton variant="text" className="w-96 h-4" />
         </div>
@@ -524,12 +524,12 @@ export const ShortsClipperPage: React.FC = () => {
         )
       ) : (
         /* Empty State when no jobs uploaded */
-        <div className="p-12 rounded-lg bg-[#141418] border border-white/[0.06] text-center space-y-2">
-          <div className="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-500 mx-auto">
+        <div className="cf-card p-12 text-center space-y-3">
+          <div className="w-12 h-12 rounded-full bg-[var(--paper-neutral-tint)] border border-[var(--border-line)] flex items-center justify-center text-[var(--accent-red)] mx-auto shadow-xs">
             <RefreshCw className="w-5 h-5" />
           </div>
-          <h2 className="text-sm font-medium text-zinc-200">No Videos Uploaded Yet</h2>
-          <p className="text-xs text-zinc-400 max-w-sm mx-auto">
+          <h2 className="text-base font-bold text-[var(--text-ink)]">No Videos Uploaded Yet</h2>
+          <p className="text-xs text-[var(--text-muted)] max-w-sm mx-auto leading-relaxed">
             Upload a long-form video above to begin selecting manual timestamp ranges and rendering vertical clips.
           </p>
         </div>

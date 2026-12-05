@@ -21,25 +21,25 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
     <div
       role="alert"
       className={cn(
-        'rounded-lg border border-zinc-800 bg-[#0F0F12] text-center flex flex-col items-center justify-center p-6 text-zinc-300',
+        'cf-card text-center flex flex-col items-center justify-center p-6 text-[var(--color-ink)]',
         compact ? 'p-4 gap-2' : 'p-8 gap-3 max-w-lg mx-auto',
         className
       )}
     >
-      <div className="w-9 h-9 rounded-md bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400">
-        <AlertCircle className="w-4 h-4" />
+      <div className="w-10 h-10 rounded-full bg-[var(--color-pale-red)] border border-[var(--color-line)] flex items-center justify-center text-[var(--color-accent)]">
+        <AlertCircle className="w-5 h-5" />
       </div>
 
       <div className="space-y-1">
-        <h3 className="font-medium text-zinc-100 text-sm tracking-tight">{title}</h3>
-        <p className="text-xs text-zinc-400 leading-relaxed">{message}</p>
+        <h3 className="font-heading font-bold text-[var(--color-ink)] text-sm tracking-tight">{title}</h3>
+        <p className="text-xs text-[var(--color-muted)] leading-relaxed">{message}</p>
       </div>
 
       {onRetry && (
         <button
           onClick={onRetry}
           type="button"
-          className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-medium border border-zinc-700/80 transition-colors cursor-pointer"
+          className="mt-2 cf-btn-secondary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>Retry Connection</span>

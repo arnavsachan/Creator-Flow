@@ -3,20 +3,16 @@ import { Outlet } from 'react-router-dom';
 import { useAppMode } from '../../context/AppModeContext';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
-import { DataStateBanner } from '../states/DataStateBanner';
 import { dashboardSync } from '../../services/dashboardSync';
 
 export const AppLayout: React.FC = () => {
-  const { dataState, syncTelemetry, connectedChannel } = useAppMode();
+  const { syncTelemetry, connectedChannel } = useAppMode();
   const [isSyncing, setIsSyncing] = useState<boolean>(dashboardSync.getIsSyncing());
-  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(dashboardSync.getLastSyncedAt());
 
   useEffect(() => {
     const unsubSyncing = dashboardSync.subscribeIsSyncing(setIsSyncing);
-    const unsubSyncedAt = dashboardSync.subscribeLastSyncedAt(setLastSyncedAt);
     return () => {
       unsubSyncing();
-      unsubSyncedAt();
     };
   }, []);
 
@@ -33,24 +29,17 @@ export const AppLayout: React.FC = () => {
   };
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#09090B] text-zinc-50 antialiased font-sans">
-      {/* Fixed Left Navigation */}
+    <div className="flex flex-col min-[860px]:flex-row h-screen w-screen overflow-hidden bg-[var(--color-paper)] text-[var(--color-ink)] antialiased font-sans">
+      {/* Sidebar Navigation */}
       <Sidebar />
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
-        {/* Top Slim State Banner (h-8) */}
-        <DataStateBanner
-          state={dataState}
-          lastSyncedAt={lastSyncedAt}
-          onRefresh={handleSync}
-        />
-
-        {/* Global Topbar Header (h-14) */}
+        {/* Global Topbar Header */}
         <Topbar onRefresh={handleSync} isSyncing={isSyncing} />
 
-        {/* Scrollable Viewport */}
-        <main className="flex-1 overflow-y-auto overflow-x-hidden bg-[#09090B] p-6">
+        {/* Scrollable Main Viewport */}
+        <main className="flex-1 overflow-y-auto overflow-x-hidden bg-[var(--color-paper)] p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>
       </div>

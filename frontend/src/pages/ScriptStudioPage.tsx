@@ -11,7 +11,6 @@ import {
   Play,
   RotateCcw,
   Save,
-  Sparkles,
   Wand2,
   Zap,
 } from 'lucide-react';
@@ -29,21 +28,6 @@ import type {
   RetentionAuditResponse,
   SavedScript,
 } from '../types/script';
-
-const DEFAULT_SCRIPT = `[0:00 - 0:05] HOOK:
-"Almost every engineer who failed a system design interview made the exact same mistake at minute 12 — they started drawing architecture boxes before asking a single clarifying question."
-
-[0:05 - 0:25] RETENTION LOCK:
-"In this video, I'm breaking down the actual grading rubrics used by staff engineers at FAANG, and the 4-step framework that turns an interview from an exam into a collaborative design session."
-
-[0:25 - 1:45] CORE POINT 1 — The Clarification Trap:
-"When an interviewer asks you to 'design Twitter', they don't care if you know what Redis is. What they are actually testing is whether you can eliminate ambiguity under time pressure. Start with traffic volume and latency SLAs."
-
-[1:45 - 3:00] CORE POINT 2 — The Single Point of Failure:
-"Never draw a single database icon without immediately explaining your replication and failover strategy. Let's trace how write-ahead logs save you from catastrophic state loss."
-
-[3:00 - 3:30] CALL TO ACTION & RETENTION BRIDGE:
-"If you want the complete interactive system design checklist with 15 real interview transcripts, check the pinned resource in the description below."`;
 
 export interface ScriptStudioPageProps {
   initialIdea?: {
@@ -91,18 +75,18 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
 
   // Generation Controls State
   const [topic, setTopic] = useState(
-    incoming?.topic || incoming?.title || 'System Design Interview Blueprint'
+    incoming?.topic || incoming?.title || ''
   );
   const [targetDuration, setTargetDuration] = useState(
     incoming?.format === 'shorts' ? '0m 45s' : '8m 00s'
   );
   const [tone, setTone] = useState(incoming?.tone || 'Authoritative');
   const [audiencePersona, setAudiencePersona] = useState(
-    incoming?.audiencePersona || 'Software Engineers & Tech Leads'
+    incoming?.audiencePersona || ''
   );
   const [hookType, setHookType] = useState<HookArchetype>('negative');
   const [scriptTitle, setScriptTitle] = useState(
-    incoming?.title || 'System Design Interview Blueprint'
+    incoming?.title || ''
   );
 
   // Editor and Content State
@@ -110,7 +94,7 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
     if (incoming?.hook) {
       return `[0:00 - 0:05] HOOK:\n"${incoming.hook}"\n\n[0:05 - 0:25] RETENTION LOCK:\n"In this video, I'm breaking down the actual strategies for ${incoming.topic || incoming.title || 'this topic'}."\n\n[0:25 - 1:45] CORE POINT 1:\n"..."\n\n[1:45 - 2:30] CALL TO ACTION:\n"Check out the resources in the description below."`;
     }
-    return DEFAULT_SCRIPT;
+    return '';
   });
   const [generatedHooks, setGeneratedHooks] = useState<HookVariation[]>([]);
   const [selectedHookText, setSelectedHookText] = useState<string>(incoming?.hook || '');
@@ -311,42 +295,38 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
   return (
     <div className="max-w-[1400px] mx-auto space-y-6">
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-line)]">
         <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-lg font-semibold text-zinc-100 tracking-tight">
+          <div className="flex items-center gap-2.5">
+            <h2 className="text-xl font-bold font-sora text-[var(--text-ink)] tracking-tight">
               Script Studio & Hook Retention Engine
             </h2>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-              <Sparkles className="w-3 h-3" />
-              <span>Gemini 3.8 Flash</span>
-            </span>
           </div>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <p className="text-xs text-[var(--text-muted)] mt-1">
             AI-powered 5-second hook variations, structural pacing markers, and teleprompter mode.
           </p>
         </div>
 
         {/* Action Controls */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
           {/* Saved Scripts Button */}
           <button
             onClick={() => setShowSavedDrawer(!showSavedDrawer)}
             type="button"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer"
+            className="cf-btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
           >
-            <FolderOpen className="w-3.5 h-3.5 text-zinc-400" />
+            <FolderOpen className="w-3.5 h-3.5 text-[var(--accent-red)]" />
             <span>Saved ({savedScripts.length})</span>
-            <ChevronDown className="w-3 h-3 text-zinc-500" />
+            <ChevronDown className="w-3 h-3 text-[var(--text-muted)]" />
           </button>
 
           {/* Teleprompter Toggle */}
           <button
             onClick={() => setIsTeleprompterOpen(true)}
             type="button"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer"
+            className="cf-btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
           >
-            <Maximize2 className="w-3.5 h-3.5 text-indigo-400" />
+            <Maximize2 className="w-3.5 h-3.5 text-[var(--accent-red)]" />
             <span>Teleprompter</span>
           </button>
 
@@ -355,10 +335,10 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
             onClick={handleSaveScript}
             disabled={isSaving}
             type="button"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer disabled:opacity-50"
+            className="cf-btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
           >
             {saveSuccess ? (
-              <Check className="w-3.5 h-3.5 text-emerald-400" />
+              <Check className="w-3.5 h-3.5 text-[var(--accent-red)]" />
             ) : (
               <Save className="w-3.5 h-3.5" />
             )}
@@ -369,12 +349,12 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
           <button
             onClick={handleCopy}
             type="button"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md bg-zinc-100 text-zinc-950 hover:bg-zinc-200 transition-colors cursor-pointer font-semibold"
+            className="cf-btn-primary flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold"
           >
             {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-600" />
+              <Check className="w-3.5 h-3.5 text-white" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="w-3.5 h-3.5 text-white" />
             )}
             <span>{copied ? 'Copied' : 'Copy Script'}</span>
           </button>
@@ -383,16 +363,16 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
 
       {/* Error Alert Banner */}
       {errorMessage && (
-        <div className="p-3.5 rounded-lg bg-red-950/40 border border-red-800/60 text-red-300 text-xs flex items-start gap-2.5">
-          <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
-          <div className="flex-1">
-            <span className="font-semibold">Configuration / API Error: </span>
+        <div className="cf-card p-3.5 border-[var(--accent-red)]/50 bg-[var(--accent-pale)] text-[var(--accent-text)] text-xs flex items-start gap-2.5">
+          <AlertCircle className="w-4 h-4 text-[var(--accent-red)] shrink-0 mt-0.5" />
+          <div className="flex-1 font-mono">
+            <span className="font-bold font-sora">Configuration / API Error: </span>
             {errorMessage}
           </div>
           <button
             onClick={() => setErrorMessage(null)}
             type="button"
-            className="text-red-400 hover:text-red-200 text-xs font-mono"
+            className="text-[var(--accent-text)] hover:underline text-xs font-mono font-bold cursor-pointer"
           >
             Dismiss
           </button>
@@ -401,21 +381,21 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
 
       {/* Saved Scripts Drawer */}
       {showSavedDrawer && (
-        <div className="p-4 rounded-lg bg-[#141418] border border-white/[0.06] space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+        <div className="cf-card p-5 space-y-4">
+          <div className="flex items-center justify-between border-b border-[var(--border-line)] pb-3">
+            <span className="text-xs font-bold uppercase tracking-wider font-mono text-[var(--text-secondary-ink)]">
               Saved Scripts Library
             </span>
             <button
               onClick={() => setShowSavedDrawer(false)}
               type="button"
-              className="text-xs text-zinc-500 hover:text-zinc-300"
+              className="text-xs text-[var(--text-muted)] hover:text-[var(--text-ink)] font-mono font-medium"
             >
               Close
             </button>
           </div>
           {savedScripts.length === 0 ? (
-            <div className="text-xs text-zinc-500 py-3 text-center">
+            <div className="text-xs text-[var(--text-muted)] py-4 text-center font-mono">
               No saved scripts found. Generate a script and click &apos;Save Script&apos; to build your library.
             </div>
           ) : (
@@ -424,12 +404,12 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
                 <div
                   key={s.id}
                   onClick={() => handleLoadScript(s)}
-                  className="p-3 rounded-md bg-[#09090B] border border-zinc-800 hover:border-zinc-700 cursor-pointer transition-colors space-y-1.5"
+                  className="cf-card p-3.5 cursor-pointer hover:border-[var(--accent-red)] transition-all space-y-1.5"
                 >
-                  <div className="text-xs font-semibold text-zinc-200 truncate">{s.title}</div>
-                  <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                  <div className="text-xs font-bold text-[var(--text-ink)] truncate font-sora">{s.title}</div>
+                  <div className="flex items-center justify-between text-[10px] font-mono text-[var(--text-muted)]">
                     <span>{s.targetDuration}</span>
-                    <span className="text-emerald-400">{s.hookType} hook</span>
+                    <span className="text-[var(--accent-text)] font-semibold">{s.hookType} hook</span>
                   </div>
                 </div>
               ))}
@@ -439,16 +419,15 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
       )}
 
       {/* Input Parameters Form (Topic, Duration, Tone, Persona) */}
-      <div className="p-5 rounded-lg bg-[#141418] border border-white/[0.06] space-y-4">
-        <div className="text-xs font-medium uppercase tracking-wider text-zinc-400 flex items-center justify-between">
+      <div className="cf-card p-5 space-y-4">
+        <div className="text-xs font-bold uppercase tracking-wider font-mono text-[var(--text-secondary-ink)] flex items-center justify-between border-b border-[var(--border-line)] pb-2.5">
           <span>AI Creative Prompt & Parameters</span>
-          <span className="text-[11px] font-mono text-zinc-500">Google Gemini Structured Mode</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Topic */}
           <div className="space-y-1.5 sm:col-span-2">
-            <label htmlFor={topicInputId} className="text-xs font-medium text-zinc-300">
+            <label htmlFor={topicInputId} className="text-xs font-bold text-[var(--text-secondary-ink)]">
               Video Topic or Core Premise
             </label>
             <input
@@ -457,13 +436,13 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
               placeholder="e.g. Scaling SQLite for AI Agents"
-              className="w-full bg-[#09090B] border border-zinc-800 rounded-md px-3 py-2 text-xs font-medium text-zinc-100 focus:outline-none focus:border-zinc-600"
+              className="cf-input w-full px-3 py-2 text-xs font-medium"
             />
           </div>
 
           {/* Script Title */}
           <div className="space-y-1.5 sm:col-span-2">
-            <label htmlFor={titleInputId} className="text-xs font-medium text-zinc-300">
+            <label htmlFor={titleInputId} className="text-xs font-bold text-[var(--text-secondary-ink)]">
               Script Title
             </label>
             <input
@@ -472,20 +451,20 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
               value={scriptTitle}
               onChange={(e) => setScriptTitle(e.target.value)}
               placeholder="e.g. System Design Interview Blueprint"
-              className="w-full bg-[#09090B] border border-zinc-800 rounded-md px-3 py-2 text-xs font-medium text-zinc-100 focus:outline-none focus:border-zinc-600"
+              className="cf-input w-full px-3 py-2 text-xs font-medium"
             />
           </div>
 
           {/* Target Duration */}
           <div className="space-y-1.5">
-            <label htmlFor={durationSelectId} className="text-xs font-medium text-zinc-300">
+            <label htmlFor={durationSelectId} className="text-xs font-bold text-[var(--text-secondary-ink)]">
               Target Duration
             </label>
             <select
               id={durationSelectId}
               value={targetDuration}
               onChange={(e) => setTargetDuration(e.target.value)}
-              className="w-full bg-[#09090B] border border-zinc-800 rounded-md px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-zinc-600 cursor-pointer"
+              className="cf-input w-full px-3 py-2 text-xs text-[var(--text-ink)] cursor-pointer"
             >
               <option value="60s">60s (Short / Reel)</option>
               <option value="3m 00s">3m 00s (Quick Breakdown)</option>
@@ -498,14 +477,14 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
 
           {/* Tone */}
           <div className="space-y-1.5">
-            <label htmlFor={toneSelectId} className="text-xs font-medium text-zinc-300">
+            <label htmlFor={toneSelectId} className="text-xs font-bold text-[var(--text-secondary-ink)]">
               Tone & Persona
             </label>
             <select
               id={toneSelectId}
               value={tone}
               onChange={(e) => setTone(e.target.value)}
-              className="w-full bg-[#09090B] border border-zinc-800 rounded-md px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-zinc-600 cursor-pointer"
+              className="cf-input w-full px-3 py-2 text-xs text-[var(--text-ink)] cursor-pointer"
             >
               <option value="Authoritative">Authoritative (Staff Engineer / Expert)</option>
               <option value="Conversational">Conversational (Peer-to-Peer)</option>
@@ -517,7 +496,7 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
 
           {/* Audience Persona */}
           <div className="space-y-1.5 sm:col-span-2">
-            <label htmlFor={personaInputId} className="text-xs font-medium text-zinc-300">
+            <label htmlFor={personaInputId} className="text-xs font-bold text-[var(--text-secondary-ink)]">
               Audience Persona
             </label>
             <input
@@ -526,7 +505,7 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
               value={audiencePersona}
               onChange={(e) => setAudiencePersona(e.target.value)}
               placeholder="e.g. Software Engineers, FAANG Candidates"
-              className="w-full bg-[#09090B] border border-zinc-800 rounded-md px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-zinc-600"
+              className="cf-input w-full px-3 py-2 text-xs"
             />
           </div>
         </div>
@@ -537,9 +516,9 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
             onClick={handleGenerateHooks}
             disabled={isGeneratingHooks || isGeneratingScript}
             type="button"
-            className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 transition-colors cursor-pointer disabled:opacity-50"
+            className="cf-btn-secondary flex items-center gap-2 px-4 py-2 text-xs font-bold disabled:opacity-50"
           >
-            <Zap className="w-3.5 h-3.5 text-amber-400" />
+            <Zap className="w-3.5 h-3.5 text-[var(--accent-red)]" />
             <span>{isGeneratingHooks ? 'Brainstorming Hooks...' : 'Generate 3 Hook Variations'}</span>
           </button>
 
@@ -547,22 +526,22 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
             onClick={handleGenerateScript}
             disabled={isGeneratingScript || isGeneratingHooks}
             type="button"
-            className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-md bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/20 transition-colors cursor-pointer disabled:opacity-50"
+            className="cf-btn-primary flex items-center gap-2 px-4 py-2 text-xs font-bold disabled:opacity-50"
           >
-            <Wand2 className="w-3.5 h-3.5" />
-            <span>{isGeneratingScript ? 'Writing Script with Gemini...' : 'Generate Full Script'}</span>
+            <Wand2 className="w-3.5 h-3.5 text-white" />
+            <span>{isGeneratingScript ? 'Writing Script...' : 'Generate Full Script'}</span>
           </button>
         </div>
       </div>
 
       {/* Hook Archetype Selector & Variations */}
       {generatedHooks.length > 0 && (
-        <div className="p-5 rounded-lg bg-[#141418] border border-white/[0.06] space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+        <div className="cf-card p-5 space-y-4">
+          <div className="flex items-center justify-between border-b border-[var(--border-line)] pb-2.5">
+            <div className="text-xs font-bold uppercase tracking-wider font-mono text-[var(--text-secondary-ink)]">
               Select Hook Variation for Script
             </div>
-            <span className="text-[10px] font-mono text-zinc-500">
+            <span className="text-[10px] font-mono text-[var(--text-muted)]">
               Click a card to insert as opening hook
             </span>
           </div>
@@ -577,24 +556,24 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
                     setSelectedHookText(h.hookText);
                     setHookType(h.archetype);
                   }}
-                  className={`p-4 rounded-md border transition-all cursor-pointer space-y-2 ${
+                  className={`cf-card p-4 transition-all cursor-pointer space-y-2 ${
                     isSelected
-                      ? 'bg-zinc-800/70 border-indigo-500/80 shadow-md shadow-indigo-500/10'
-                      : 'bg-[#09090B] border-zinc-800 hover:border-zinc-700'
+                      ? 'cf-selected'
+                      : 'hover:border-[var(--accent-red)]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-300">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-ink)]">
                       {h.archetype} Hook
                     </span>
-                    <span className="text-[10px] font-mono font-semibold text-emerald-400 px-1.5 py-0.5 rounded bg-emerald-500/10">
+                    <span className="text-[10px] font-mono font-bold text-[var(--accent-text)] px-1.5 py-0.5 rounded-full bg-[var(--surface-paper)] border border-[var(--border-line)]">
                       Est. {h.estimatedRetentionScore}%
                     </span>
                   </div>
-                  <p className="text-xs text-zinc-200 leading-relaxed italic">
+                  <p className="text-xs text-[var(--text-ink)] leading-relaxed italic">
                     &quot;{h.hookText}&quot;
                   </p>
-                  <p className="text-[11px] text-zinc-400 pt-1 border-t border-zinc-800/80">
+                  <p className="text-[11px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-line)]/50">
                     {h.rationale}
                   </p>
                 </div>
@@ -607,20 +586,20 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
       {/* Main Workspace: Left Editor (8 cols) & Right Retention Diagnostic (4 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Left: Script Editor (8 cols) */}
-        <div className="lg:col-span-8 p-5 rounded-lg bg-[#141418] border border-white/[0.06] space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+        <div className="cf-card lg:col-span-8 p-5 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-line)] pb-2.5">
+            <div className="text-xs font-bold uppercase tracking-wider font-mono text-[var(--text-secondary-ink)]">
               Active Script Editor
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700">
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[var(--surface-paper)] text-[var(--text-secondary-ink)] border border-[var(--border-line)]">
                 {words} words · {formattedCalculatedDuration}
               </span>
               <button
                 onClick={() => handleAuditRetention()}
                 disabled={isAuditing}
                 type="button"
-                className="text-[11px] font-medium px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition-colors cursor-pointer"
+                className="cf-btn-secondary text-[11px] font-bold px-2.5 py-1"
               >
                 {isAuditing ? 'Auditing...' : 'Audit Retention'}
               </button>
@@ -632,54 +611,52 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
             value={scriptText}
             onChange={(e) => setScriptText(e.target.value)}
             placeholder="Type or paste your video script with [timecode] headers..."
-            className="w-full bg-[#09090B] border border-zinc-800 rounded-md p-4 text-xs font-mono text-zinc-200 leading-relaxed focus:outline-none focus:border-zinc-700 resize-y"
+            className="cf-input w-full p-4 text-xs font-mono leading-relaxed resize-y"
           />
         </div>
 
         {/* Right: Hook Diagnostic & Retention Indicators (4 cols) */}
-        <div className="lg:col-span-4 p-5 rounded-lg bg-[#141418] border border-white/[0.06] space-y-4">
-          <div>
-            <div className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+        <div className="cf-card lg:col-span-4 p-5 space-y-4">
+          <div className="border-b border-[var(--border-line)] pb-2.5">
+            <div className="text-xs font-bold uppercase tracking-wider font-mono text-[var(--text-secondary-ink)]">
               Hook Retention Diagnostic
             </div>
-            <div className="text-xs text-zinc-500">First 30 seconds retention curve probability</div>
+            <div className="text-xs text-[var(--text-muted)]">First 30 seconds retention curve probability</div>
           </div>
 
           {/* Retention Score Gauge */}
-          <div className="p-3.5 rounded-md bg-[#09090B] border border-zinc-800 space-y-2">
+          <div className="cf-card p-3.5 space-y-2">
             <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-zinc-400">Predicted 0:30 Retention</span>
-              <span className="text-emerald-400 font-semibold">
+              <span className="text-[var(--text-muted)] font-medium">Predicted 0:30 Retention</span>
+              <span className="text-[var(--accent-text)] font-bold">
                 {auditData ? `${auditData.estimatedRetentionScore}%` : '76.4%'} (
                 {auditData ? auditData.retentionTier : 'Top 5%'})
               </span>
             </div>
-            <div className="w-full h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+            <div className="w-full h-2 rounded-full bg-[var(--surface-paper)] border border-[var(--border-line)] overflow-hidden">
               <div
-                className="h-full bg-emerald-400 rounded-full transition-all duration-500"
+                className="h-full bg-[var(--accent-red)] rounded-full transition-all duration-500"
                 style={{
                   width: `${auditData ? auditData.estimatedRetentionScore : 76.4}%`,
                 }}
               />
             </div>
-            <div className="text-[10px] text-zinc-500 pt-1">
+            <div className="text-[10px] text-[var(--text-muted)] pt-1 font-mono">
               {auditData ? auditData.first30sAnalysis : '5-second hook tension detected.'}
             </div>
           </div>
 
           {/* Hook Formula Archetype Buttons */}
           <div className="space-y-2">
-            <div className="text-xs font-medium text-zinc-400">Hook Formula Archetype</div>
+            <div className="text-xs font-bold text-[var(--text-secondary-ink)] font-mono">Hook Formula Archetype</div>
             <div className="grid grid-cols-3 gap-1.5">
               {(['negative', 'curiosity', 'story'] as const).map((h) => (
                 <button
                   key={h}
                   onClick={() => setHookType(h)}
                   type="button"
-                  className={`px-2 py-1.5 rounded text-[11px] font-medium uppercase border transition-colors cursor-pointer ${
-                    hookType === h
-                      ? 'bg-zinc-800 text-zinc-100 border-zinc-700'
-                      : 'bg-[#09090B] text-zinc-500 border-zinc-800 hover:text-zinc-300'
+                  className={`cf-btn-secondary px-2 py-1.5 text-[11px] font-bold uppercase ${
+                    hookType === h ? 'cf-selected' : ''
                   }`}
                 >
                   {h}
@@ -690,14 +667,14 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
 
           {/* Retention Diagnostic Breakdown */}
           {auditData && (
-            <div className="space-y-3 pt-2 border-t border-zinc-800/80">
+            <div className="space-y-3 pt-2 border-t border-[var(--border-line)]">
               {auditData.strengths.length > 0 && (
                 <div className="space-y-1">
-                  <div className="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">
-                    <Check className="w-3 h-3" />
+                  <div className="text-[11px] font-bold text-[var(--text-ink)] flex items-center gap-1">
+                    <Check className="w-3.5 h-3.5 text-[var(--accent-red)]" />
                     <span>Structural Strengths</span>
                   </div>
-                  <ul className="text-[11px] text-zinc-300 space-y-1 list-disc list-inside">
+                  <ul className="text-[11px] text-[var(--text-secondary-ink)] space-y-1 list-disc list-inside">
                     {auditData.strengths.map((s, idx) => (
                       <li key={idx}>{s}</li>
                     ))}
@@ -707,11 +684,11 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
 
               {auditData.dropOffRisks.length > 0 && (
                 <div className="space-y-1">
-                  <div className="text-[11px] font-semibold text-amber-400 flex items-center gap-1">
-                    <AlertCircle className="w-3 h-3" />
+                  <div className="text-[11px] font-bold text-[var(--accent-text)] flex items-center gap-1">
+                    <AlertCircle className="w-3.5 h-3.5 text-[var(--accent-red)]" />
                     <span>Drop-Off Risks</span>
                   </div>
-                  <ul className="text-[11px] text-zinc-400 space-y-1 list-disc list-inside">
+                  <ul className="text-[11px] text-[var(--text-muted)] space-y-1 list-disc list-inside">
                     {auditData.dropOffRisks.map((r, idx) => (
                       <li key={idx}>{r}</li>
                     ))}
@@ -722,8 +699,8 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
           )}
 
           {/* AI Estimate Disclaimer (Mandatory) */}
-          <div className="p-3 rounded-md bg-zinc-900/60 border border-zinc-800 text-[10px] text-zinc-400 leading-relaxed">
-            <span className="font-semibold text-zinc-300">Notice: </span>
+          <div className="cf-card p-3 text-[10px] text-[var(--text-muted)] font-mono leading-relaxed">
+            <span className="font-bold text-[var(--text-ink)]">Notice: </span>
             Predicted retention is an AI structural estimate based on spoken delivery pacing and psychological hook patterns, not empirically measured YouTube Analytics telemetry.
           </div>
         </div>
@@ -731,25 +708,25 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
 
       {/* Teleprompter Modal */}
       {isTeleprompterOpen && (
-        <div className="fixed inset-0 z-50 bg-[#09090B]/95 backdrop-blur-md flex flex-col p-6 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 bg-[var(--surface-paper)]/95 backdrop-blur-md flex flex-col p-6 animate-in fade-in duration-200">
           {/* Teleprompter Header Controls */}
-          <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
+          <div className="cf-card flex items-center justify-between p-4 mb-4">
             <div className="flex items-center gap-3">
               <span
                 data-testid="teleprompter-modal-title"
-                className="text-sm font-semibold text-zinc-200"
+                className="text-sm font-bold text-[var(--text-ink)] font-sora"
               >
                 Teleprompter Active View
               </span>
-              <span className="text-xs font-mono text-zinc-500">
+              <span className="text-xs font-mono text-[var(--text-muted)]">
                 {words} words · {formattedCalculatedDuration}
               </span>
             </div>
 
             <div className="flex items-center gap-3">
               {/* Speed Buttons */}
-              <div className="flex items-center bg-zinc-900 border border-zinc-800 rounded-md p-1 text-xs">
-                <span className="text-zinc-500 px-2 text-[10px] uppercase font-mono">Speed</span>
+              <div className="flex items-center cf-card p-1 text-xs">
+                <span className="text-[var(--text-muted)] px-2 text-[10px] uppercase font-mono font-bold">Speed</span>
                 {[1, 2, 3].map((spd) => (
                   <button
                     key={spd}
@@ -757,8 +734,8 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
                     type="button"
                     className={`px-2 py-0.5 rounded text-[11px] font-mono cursor-pointer ${
                       scrollSpeed === spd
-                        ? 'bg-zinc-800 text-zinc-100 font-semibold'
-                        : 'text-zinc-400 hover:text-white'
+                        ? 'bg-[var(--accent-red)] text-white font-bold'
+                        : 'text-[var(--text-muted)] hover:text-[var(--text-ink)]'
                     }`}
                   >
                     {spd}x
@@ -767,8 +744,8 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
               </div>
 
               {/* Font Size */}
-              <div className="flex items-center bg-zinc-900 border border-zinc-800 rounded-md p-1 text-xs">
-                <span className="text-zinc-500 px-2 text-[10px] uppercase font-mono">Size</span>
+              <div className="flex items-center cf-card p-1 text-xs">
+                <span className="text-[var(--text-muted)] px-2 text-[10px] uppercase font-mono font-bold">Size</span>
                 {(['md', 'lg', 'xl'] as const).map((sz) => (
                   <button
                     key={sz}
@@ -776,8 +753,8 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
                     type="button"
                     className={`px-2 py-0.5 rounded text-[11px] uppercase font-mono cursor-pointer ${
                       fontSize === sz
-                        ? 'bg-zinc-800 text-zinc-100 font-semibold'
-                        : 'text-zinc-400 hover:text-white'
+                        ? 'bg-[var(--accent-red)] text-white font-bold'
+                        : 'text-[var(--text-muted)] hover:text-[var(--text-ink)]'
                     }`}
                   >
                     {sz}
@@ -791,7 +768,7 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
                   if (teleprompterRef.current) teleprompterRef.current.scrollTop = 0;
                 }}
                 type="button"
-                className="p-1.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white cursor-pointer"
+                className="cf-btn-secondary p-2"
                 title="Reset to Top"
               >
                 <RotateCcw className="w-4 h-4" />
@@ -801,9 +778,9 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
               <button
                 onClick={() => setIsScrolling(!isScrolling)}
                 type="button"
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer"
+                className="cf-btn-primary flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold"
               >
-                {isScrolling ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                {isScrolling ? <Pause className="w-3.5 h-3.5 text-white" /> : <Play className="w-3.5 h-3.5 text-white" />}
                 <span>{isScrolling ? 'Pause' : 'Start Scroll'}</span>
               </button>
 
@@ -814,7 +791,7 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
                   setIsTeleprompterOpen(false);
                 }}
                 type="button"
-                className="p-1.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white cursor-pointer"
+                className="cf-btn-secondary p-2"
                 title="Close Teleprompter"
               >
                 <Minimize2 className="w-4 h-4" />
@@ -825,10 +802,10 @@ export const ScriptStudioPage: React.FC<ScriptStudioPageProps> = ({ initialIdea 
           {/* Teleprompter Scroll Viewport */}
           <div
             ref={teleprompterRef}
-            className="flex-1 overflow-y-auto max-w-4xl mx-auto w-full py-16 px-6 space-y-6 text-zinc-100 select-none leading-loose font-sans"
+            className="flex-1 overflow-y-auto max-w-4xl mx-auto w-full py-16 px-6 space-y-6 text-[var(--text-ink)] select-none leading-loose font-sans"
           >
             <div
-              className={`whitespace-pre-line tracking-wide ${
+              className={`whitespace-pre-line tracking-wide font-medium ${
                 fontSize === 'md' ? 'text-lg' : fontSize === 'lg' ? 'text-2xl' : 'text-3xl'
               }`}
             >
