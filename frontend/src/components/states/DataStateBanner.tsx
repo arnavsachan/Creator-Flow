@@ -69,8 +69,7 @@ export const DataStateBanner: React.FC<DataStateBannerProps> = ({
       role="status"
       aria-live="polite"
       className={cn(
-        'h-8 px-4 w-full bg-[#09090B] border-b border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-400 select-none transition-colors',
-        details.borderClass,
+        'h-8 px-4 w-full bg-[var(--color-card)] border-b border-[var(--color-line)] flex items-center justify-between text-[11px] text-[var(--color-muted)] select-none transition-colors font-mono',
         className
       )}
     >
@@ -89,21 +88,21 @@ export const DataStateBanner: React.FC<DataStateBannerProps> = ({
 
         <span
           className={cn(
-            'px-1.5 py-0.5 rounded text-[10px] font-mono font-medium uppercase border',
+            'px-1.5 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border',
             details.badgeClass
           )}
         >
           {details.badgeText}
         </span>
 
-        <span className="truncate text-zinc-300 hidden sm:inline">
+        <span className="truncate text-[var(--color-ink-secondary)] hidden sm:inline text-[11px]">
           {details.desc}
         </span>
       </div>
 
-      <div className="flex items-center gap-3 shrink-0 text-zinc-500">
+      <div className="flex items-center gap-3 shrink-0 text-[var(--color-muted)]">
         {state !== 'UNAVAILABLE' && (
-          <span className="hidden md:inline font-mono">
+          <span className="hidden md:inline font-mono text-[11px]">
             {lastSyncedAt ? `Synced ${lastSyncedAt}` : 'Not synced yet / unknown'}
           </span>
         )}
@@ -112,7 +111,7 @@ export const DataStateBanner: React.FC<DataStateBannerProps> = ({
           <button
             onClick={onRefresh}
             type="button"
-            className="text-[10px] font-medium text-rose-300 hover:text-rose-200 underline decoration-rose-500/50 underline-offset-2 cursor-pointer"
+            className="text-[11px] font-mono font-bold text-[var(--color-accent-text)] hover:underline decoration-[var(--color-accent)] underline-offset-2 cursor-pointer"
           >
             Reconnect Stream
           </button>
@@ -121,7 +120,7 @@ export const DataStateBanner: React.FC<DataStateBannerProps> = ({
             <button
               onClick={onRefresh}
               type="button"
-              className="flex items-center gap-1 text-[11px] text-zinc-400 hover:text-zinc-200 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 text-[11px] font-mono text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
               title="Trigger manual sync"
             >
               <RotateCw className="w-3 h-3" />

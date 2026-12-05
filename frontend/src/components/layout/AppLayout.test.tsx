@@ -3,18 +3,31 @@ import { render, screen, act } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { AppModeProvider } from '../../context/AppModeContext';
 import { AppLayout } from './AppLayout';
+import { DataStateBanner } from '../states/DataStateBanner';
 import { dashboardSync } from '../../services/dashboardSync';
 
-describe('AppLayout and DataStateBanner', () => {
-  it('renders "Not synced yet / unknown" initially with no fabricated timestamp like "Just now"', () => {
-    dashboardSync.setLastSyncedAt(null);
-
+describe('AppLayout Layout', () => {
+  it('renders topbar and main viewport without the redundant global data state banner', () => {
     render(
       <MemoryRouter>
         <AppModeProvider initialDataState="LIVE" initialChannelId="uc-live-001">
           <AppLayout />
         </AppModeProvider>
       </MemoryRouter>
+    );
+
+    // Global connection strip must NOT be present in AppLayout
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.queryByText('Connected to active channel metrics via YouTube API')).not.toBeInTheDocument();
+  });
+});
+
+describe('DataStateBanner Component', () => {
+  it('renders "Not synced yet / unknown" initially with no fabricated timestamp like "Just now"', () => {
+    dashboardSync.setLastSyncedAt(null);
+
+    render(
+      <DataStateBanner state="LIVE" lastSyncedAt={null} />
     );
 
     // Must not show fabricated 'Just now'
@@ -24,19 +37,9 @@ describe('AppLayout and DataStateBanner', () => {
   });
 
   it('displays real last_synced_at when notified by sync coordinator', () => {
-    dashboardSync.setLastSyncedAt(null);
-
     render(
-      <MemoryRouter>
-        <AppModeProvider initialDataState="LIVE" initialChannelId="uc-live-001">
-          <AppLayout />
-        </AppModeProvider>
-      </MemoryRouter>
+      <DataStateBanner state="LIVE" lastSyncedAt="2026-10-19T03:00:00Z" />
     );
-
-    act(() => {
-      dashboardSync.setLastSyncedAt('2026-10-19T03:00:00Z');
-    });
 
     expect(screen.getByText('Synced 2026-10-19T03:00:00Z')).toBeInTheDocument();
   });
@@ -44,14 +47,9 @@ describe('AppLayout and DataStateBanner', () => {
   it('triggers real sync without fake 800ms timer and without switching to DEMO when UNAVAILABLE', () => {
     dashboardSync.setLastSyncedAt(null);
     const syncSpy = vi.fn();
-    const unsub = dashboardSync.subscribeSyncTrigger(syncSpy);
 
     render(
-      <MemoryRouter>
-        <AppModeProvider initialDataState="UNAVAILABLE" initialChannelId="uc-live-001">
-          <AppLayout />
-        </AppModeProvider>
-      </MemoryRouter>
+      <DataStateBanner state="UNAVAILABLE" lastSyncedAt={null} onRefresh={syncSpy} />
     );
 
     // Reconnect stream button in banner
@@ -67,7 +65,5 @@ describe('AppLayout and DataStateBanner', () => {
     const banner = screen.getByRole('status');
     expect(banner).toHaveTextContent('OFFLINE');
     expect(banner).not.toHaveTextContent('DEMO');
-
-    unsub();
   });
 });

@@ -344,88 +344,88 @@ export const HighlightsPanel: React.FC<HighlightsPanelProps> = ({
   };
 
   return (
-    <div className="p-4 rounded-lg bg-[#141418] border border-white/[0.06] space-y-4">
+    <div className="cf-card p-4 space-y-4">
       {/* Panel Header */}
-      <div className="flex items-center justify-between pb-2 border-b border-zinc-800">
+      <div className="flex items-center justify-between pb-2 border-b border-[var(--border-line)]">
         <div>
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-zinc-300" />
-            <h3 className="text-xs font-semibold text-zinc-100">AI suggested clips</h3>
+            <Sparkles className="w-4 h-4 text-[var(--accent-red)]" />
+            <h3 className="text-xs font-bold text-[var(--text-ink)] uppercase tracking-wider font-mono">AI suggested clips</h3>
           </div>
         </div>
       </div>
 
       {/* State 1: Needs transcript first */}
       {panelState === 'needs_transcript' ? (
-        <div className="p-4 rounded-md bg-zinc-900/60 border border-zinc-800 text-center space-y-2">
-          <p className="text-xs text-zinc-400">
+        <div className="p-4 rounded-xl bg-[var(--paper-neutral-tint)] border border-[var(--border-line)] text-center space-y-2">
+          <p className="text-xs text-[var(--text-muted)]">
             Generate a transcript above to enable AI clip suggestions.
           </p>
           <button
             type="button"
             disabled
-            className="px-3 py-1.5 rounded-md text-xs font-medium bg-zinc-800 text-zinc-500 cursor-not-allowed"
+            className="px-4 py-2 rounded-full text-xs font-semibold bg-[var(--card-bg)] border border-[var(--border-line)] text-[var(--text-muted)] cursor-not-allowed"
           >
             Find best clips
           </button>
         </div>
       ) : panelState === 'loading' ? (
         /* State 2: Initial loading */
-        <div className="flex items-center justify-center p-6 text-zinc-400 space-x-2">
-          <Loader2 className="w-4 h-4 animate-spin text-zinc-300" />
+        <div className="flex items-center justify-center p-6 text-[var(--text-muted)] space-x-2">
+          <Loader2 className="w-4 h-4 animate-spin text-[var(--accent-red)]" />
           <span className="text-xs">Checking highlights status...</span>
         </div>
       ) : panelState === 'not_configured' ? (
         /* State 3: 503 AI_NOT_CONFIGURED */
-        <div className="p-3 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-200 text-xs flex items-center gap-2">
+        <div className="p-3 rounded-xl bg-[var(--accent-pale-red)] border border-[var(--accent-red)]/30 text-[var(--accent-text-red)] text-xs flex items-center gap-2 font-medium">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>AI is not configured on this server.</span>
         </div>
       ) : panelState === 'idle' ? (
         /* State 4: Idle state ready to analyze */
-        <div className="p-4 rounded-md bg-zinc-900/50 border border-zinc-800 text-center space-y-3">
-          <p className="text-xs text-zinc-300">
+        <div className="p-4 rounded-xl bg-[var(--paper-neutral-tint)] border border-[var(--border-line)] text-center space-y-3">
+          <p className="text-xs text-[var(--text-secondary-ink)]">
             Analyze the video transcript with AI to identify high-engagement highlights for shorts.
           </p>
           <button
             type="button"
             onClick={handleStartAnalysis}
-            className="px-4 py-2 rounded-md text-xs font-medium bg-zinc-100 text-zinc-900 hover:bg-white transition-colors cursor-pointer inline-flex items-center gap-2 shadow-xs"
+            className="cf-btn-primary px-4 py-2 text-xs font-semibold cursor-pointer inline-flex items-center gap-2 shadow-sm"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            Find best clips
+            <span>Find best clips</span>
           </button>
         </div>
       ) : panelState === 'running' ? (
         /* State 5: Running with spinner */
         <div className="flex flex-col items-center justify-center p-6 space-y-2 text-center">
-          <Loader2 className="w-5 h-5 animate-spin text-zinc-300" />
-          <p className="text-xs font-medium text-zinc-200">Analyzing transcript for best moments...</p>
-          <p className="text-[11px] text-zinc-400">Selecting self-contained thoughts between 15s and 60s.</p>
+          <Loader2 className="w-5 h-5 animate-spin text-[var(--accent-red)]" />
+          <p className="text-xs font-bold text-[var(--text-ink)]">Analyzing transcript for best moments...</p>
+          <p className="text-[11px] text-[var(--text-muted)]">Selecting self-contained thoughts between 15s and 60s.</p>
         </div>
       ) : panelState === 'failed' ? (
         /* State 6: Failed state with retry */
-        <div className="p-3 rounded-md bg-rose-500/10 border border-rose-500/20 text-rose-200 text-xs space-y-2">
-          <div className="flex items-center gap-2">
+        <div className="p-3 rounded-xl bg-[var(--accent-pale-red)] border border-[var(--accent-red)]/30 text-[var(--accent-text-red)] text-xs space-y-2">
+          <div className="flex items-center gap-2 font-semibold">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{errorMessage || 'Failed to analyze highlights.'}</span>
           </div>
           <button
             type="button"
             onClick={handleStartAnalysis}
-            className="px-3 py-1 rounded-md text-xs font-medium bg-rose-500/20 hover:bg-rose-500/30 text-rose-100 transition-colors cursor-pointer"
+            className="cf-btn-secondary px-3 py-1 text-xs font-semibold cursor-pointer"
           >
             Retry
           </button>
         </div>
       ) : panelState === 'empty' ? (
         /* State 7: Done with 0 suggestions */
-        <div className="p-4 rounded-md bg-zinc-900/50 border border-zinc-800 text-center space-y-2">
-          <p className="text-xs text-zinc-400">No highlights found in this transcript.</p>
+        <div className="p-4 rounded-xl bg-[var(--paper-neutral-tint)] border border-[var(--border-line)] text-center space-y-2">
+          <p className="text-xs text-[var(--text-muted)]">No highlights found in this transcript.</p>
           <button
             type="button"
             onClick={handleStartAnalysis}
-            className="px-3 py-1 rounded-md text-xs font-medium bg-zinc-800 text-zinc-200 hover:bg-zinc-700 transition-colors cursor-pointer"
+            className="cf-btn-secondary px-3 py-1 text-xs font-semibold cursor-pointer"
           >
             Retry
           </button>
@@ -433,14 +433,14 @@ export const HighlightsPanel: React.FC<HighlightsPanelProps> = ({
       ) : (
         /* State 8: Done with cards */
         <div className="space-y-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
-            <span>
+          <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+            <span className="font-mono">
               Found {highlights?.suggestions.length || 0} suggestion(s)
             </span>
             <button
               type="button"
               onClick={handleSelectAll}
-              className="text-[11px] text-zinc-300 hover:text-white underline cursor-pointer"
+              className="text-[11px] font-mono text-[var(--accent-text-red)] hover:underline cursor-pointer font-semibold"
             >
               {selectedIds.size === (highlights?.suggestions.length || 0)
                 ? 'Deselect all'
@@ -457,10 +457,10 @@ export const HighlightsPanel: React.FC<HighlightsPanelProps> = ({
               return (
                 <div
                   key={suggestion.id}
-                  className={`p-3 rounded-lg border transition-all ${
+                  className={`p-3 rounded-xl border transition-all ${
                     isSelected
-                      ? 'bg-zinc-900/90 border-zinc-600 shadow-xs'
-                      : 'bg-zinc-900/40 border-zinc-800/80 hover:border-zinc-700'
+                      ? 'bg-[var(--accent-pale-red)] border-2 border-[var(--accent-red)] text-[var(--text-ink)] shadow-xs'
+                      : 'bg-[var(--paper-neutral-tint)] border border-[var(--border-line)] hover:border-[var(--text-muted)]'
                   }`}
                 >
                   <div className="flex items-start gap-3">
@@ -469,24 +469,24 @@ export const HighlightsPanel: React.FC<HighlightsPanelProps> = ({
                       aria-label={`Select clip: ${suggestion.title}`}
                       checked={isSelected}
                       onChange={() => handleToggleSelect(suggestion.id)}
-                      className="mt-0.5 h-3.5 w-3.5 rounded border-zinc-700 bg-zinc-800 text-white focus:ring-0 cursor-pointer"
+                      className="mt-0.5 h-4 w-4 rounded border-[var(--border-line)] accent-[var(--accent-red)] cursor-pointer"
                     />
 
                     <div className="flex-1 min-w-0 space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-semibold text-zinc-100 truncate">
+                        <span className="text-xs font-bold text-[var(--text-ink)] truncate">
                           {suggestion.title}
                         </span>
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 shrink-0 border border-zinc-700/60">
+                        <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-[var(--card-bg)] text-[var(--text-ink)] shrink-0 border border-[var(--border-line)]">
                           {formatDuration(duration)}
                         </span>
                       </div>
 
-                      <div className="text-[11px] font-mono text-zinc-400">
+                      <div className="text-[11px] font-mono text-[var(--text-muted)]">
                         {formatDuration(suggestion.start)} - {formatDuration(suggestion.end)}
                       </div>
 
-                      <p className="text-[11px] text-zinc-400 truncate leading-relaxed" title={suggestion.reason}>
+                      <p className="text-[11px] text-[var(--text-secondary-ink)] truncate leading-relaxed" title={suggestion.reason}>
                         {suggestion.reason}
                       </p>
 
@@ -494,7 +494,7 @@ export const HighlightsPanel: React.FC<HighlightsPanelProps> = ({
                         <button
                           type="button"
                           onClick={() => onSeek(suggestion.start)}
-                          className="px-2.5 py-1 rounded text-[11px] font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white border border-zinc-700/60 transition-colors cursor-pointer"
+                          className="cf-btn-secondary !h-7 !py-0 px-2.5 text-[11px] font-semibold cursor-pointer"
                         >
                           Preview
                         </button>
@@ -502,7 +502,7 @@ export const HighlightsPanel: React.FC<HighlightsPanelProps> = ({
                           <button
                             type="button"
                             onClick={() => onApplyTrimmer(suggestion.start, suggestion.end)}
-                            className="px-2.5 py-1 rounded text-[11px] font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white border border-zinc-700/60 transition-colors cursor-pointer"
+                            className="cf-btn-secondary !h-7 !py-0 px-2.5 text-[11px] font-semibold cursor-pointer"
                           >
                             Use in trimmer
                           </button>
@@ -516,20 +516,20 @@ export const HighlightsPanel: React.FC<HighlightsPanelProps> = ({
           </div>
 
           {/* Sticky Action Footer */}
-          <div className="sticky bottom-0 bg-[#141418] pt-3 border-t border-zinc-800 space-y-3 z-10 shadow-lg">
+          <div className="sticky bottom-0 bg-[var(--card-bg)] pt-3 border-t border-[var(--border-line)] space-y-3 z-10 shadow-lg">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-1.5">
-                <span className="text-xs text-zinc-400">Aspect:</span>
-                <div className="inline-flex rounded-md bg-zinc-900 border border-zinc-800 p-0.5" role="group">
+                <span className="text-xs text-[var(--text-muted)] font-medium">Aspect:</span>
+                <div className="inline-flex rounded-xl bg-[var(--paper-neutral-tint)] border border-[var(--border-line)] p-0.5" role="group">
                   {ASPECT_OPTIONS.map((opt) => (
                     <button
                       key={opt.value}
                       type="button"
                       onClick={() => setAspect(opt.value)}
-                      className={`px-2 py-1 text-[11px] font-medium rounded transition-colors cursor-pointer ${
+                      className={`px-2 py-1 text-[11px] font-medium rounded-lg transition-colors cursor-pointer ${
                         aspect === opt.value
-                          ? 'bg-zinc-800 text-zinc-100 border border-zinc-700 shadow-xs'
-                          : 'text-zinc-400 hover:text-zinc-200'
+                          ? 'bg-[var(--accent-pale-red)] text-[var(--accent-text-red)] border border-[var(--accent-red)] font-semibold shadow-xs'
+                          : 'text-[var(--text-muted)] hover:text-[var(--text-ink)]'
                       }`}
                     >
                       {opt.label}
@@ -542,11 +542,11 @@ export const HighlightsPanel: React.FC<HighlightsPanelProps> = ({
                 type="button"
                 disabled={selectedIds.size === 0 || isGeneratingClips}
                 onClick={handleGenerateClips}
-                className="px-3.5 py-1.5 rounded-md text-xs font-medium bg-zinc-100 text-zinc-900 hover:bg-white disabled:bg-zinc-800 disabled:text-zinc-500 disabled:cursor-not-allowed transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-xs"
+                className="cf-btn-primary px-3.5 py-1.5 text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isGeneratingClips ? (
                   <>
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-white" />
                     <span>Queuing clips...</span>
                   </>
                 ) : (
@@ -561,10 +561,10 @@ export const HighlightsPanel: React.FC<HighlightsPanelProps> = ({
             {/* Inline Feedback */}
             {generateFeedback && (
               <div
-                className={`p-2 rounded text-xs flex items-center gap-2 ${
+                className={`p-2 rounded-xl text-xs flex items-center gap-2 font-medium ${
                   generateFeedback.isError
-                    ? 'bg-rose-500/10 border border-rose-500/20 text-rose-200'
-                    : 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-200'
+                    ? 'bg-[var(--accent-pale-red)] border border-[var(--accent-red)]/30 text-[var(--accent-text-red)]'
+                    : 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400'
                 }`}
               >
                 {generateFeedback.isError ? (

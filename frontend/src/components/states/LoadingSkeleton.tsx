@@ -34,10 +34,7 @@ export const LoadingSkeleton: React.FC<LoadingSkeletonProps> = ({
         <div
           key={index}
           className={cn(
-            'relative overflow-hidden bg-zinc-900/60 border border-zinc-800/60',
-            'before:absolute before:inset-0 before:-translate-x-full',
-            'before:animate-[shimmer_2s_infinite]',
-            'before:bg-gradient-to-r before:from-transparent before:via-zinc-800/30 before:to-transparent',
+            'relative overflow-hidden bg-[var(--color-neutral-tint)] border border-[var(--color-line)]/20 animate-pulse',
             getVariantClasses(),
             className
           )}

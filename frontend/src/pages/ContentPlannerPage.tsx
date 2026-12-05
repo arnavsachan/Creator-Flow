@@ -37,33 +37,33 @@ const STAGE_CONFIG: Record<
 > = {
   Idea: {
     label: 'Idea / Backlog',
-    color: 'text-zinc-400',
-    badgeBg: 'bg-zinc-800/80 text-zinc-300',
-    border: 'border-zinc-800',
+    color: 'text-[var(--text-muted)]',
+    badgeBg: 'bg-[var(--paper-neutral-tint)] text-[var(--text-secondary-ink)] border border-[var(--border-line)]',
+    border: 'border-[var(--border-line)]',
   },
   Scripting: {
     label: 'Scripting & Research',
-    color: 'text-amber-400',
-    badgeBg: 'bg-amber-950/60 text-amber-300',
-    border: 'border-amber-800/60',
+    color: 'text-[var(--accent-text-red)]',
+    badgeBg: 'bg-[var(--accent-pale-red)] text-[var(--accent-text-red)] border border-[var(--accent-red)]/30',
+    border: 'border-[var(--accent-red)]/30',
   },
   Editing: {
     label: 'Post-Production',
-    color: 'text-indigo-400',
-    badgeBg: 'bg-indigo-950/60 text-indigo-300',
-    border: 'border-indigo-800/60',
+    color: 'text-[var(--text-ink)]',
+    badgeBg: 'bg-[var(--card-bg)] text-[var(--text-ink)] border border-[var(--border-line)]',
+    border: 'border-[var(--border-line)]',
   },
   Ready: {
     label: 'Ready for Upload',
-    color: 'text-emerald-400',
-    badgeBg: 'bg-emerald-950/60 text-emerald-300',
-    border: 'border-emerald-800/60',
+    color: 'text-emerald-600 dark:text-emerald-400',
+    badgeBg: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30',
+    border: 'border-emerald-500/30',
   },
   Published: {
     label: 'Confirmed Published',
-    color: 'text-rose-400',
-    badgeBg: 'bg-rose-950/60 text-rose-300',
-    border: 'border-rose-800/60',
+    color: 'text-[var(--accent-text-red)]',
+    badgeBg: 'bg-[var(--accent-pale-red)] text-[var(--accent-text-red)] border border-[var(--accent-red)]/30',
+    border: 'border-[var(--accent-red)]/30',
   },
 };
 
@@ -409,20 +409,25 @@ export const ContentPlannerPage: React.FC = () => {
   return (
     <div className="max-w-[1400px] mx-auto space-y-6">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-line)]">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h2 className="text-lg font-semibold text-zinc-100 tracking-tight flex items-center gap-2">
-              <CalendarIcon className="w-5 h-5 text-zinc-300" />
+            <span className="text-[11px] font-mono uppercase tracking-[0.09em] text-[var(--accent-text-red)] font-semibold block mb-0.5">
+              PUBLISHING WORKFLOW
+            </span>
+          </div>
+          <div className="flex items-center gap-3 flex-wrap">
+            <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-ink)] tracking-tight flex items-center gap-2">
+              <CalendarIcon className="w-6 h-6 text-[var(--accent-red)]" />
               <span>Content Calendar & Release Pipeline</span>
-            </h2>
+            </h1>
             {selectedChannelId && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-zinc-800 text-zinc-300 border border-zinc-700/80">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--paper-neutral-tint)] text-[var(--text-ink)] border border-[var(--border-line)]">
                 Channel: {connectedChannel?.title || selectedChannelId}
               </span>
             )}
           </div>
-          <p className="text-xs text-zinc-400 mt-1">
+          <p className="text-xs text-[var(--text-muted)] mt-1 max-w-2xl leading-relaxed">
             Plan, organize, and track production stages and upload schedules for your channel content.
           </p>
         </div>
@@ -430,15 +435,15 @@ export const ContentPlannerPage: React.FC = () => {
         {/* View Switcher & Action */}
         <div className="flex items-center gap-2 flex-wrap">
           {/* View Mode Buttons */}
-          <div className="flex items-center bg-[#141418] border border-zinc-800 rounded-md p-0.5 text-xs">
+          <div className="flex items-center bg-[var(--paper-neutral-tint)] border border-[var(--border-line)] rounded-xl p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setViewMode('month')}
               data-testid="view-month-btn"
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded text-xs transition-colors cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer ${
                 viewMode === 'month'
-                  ? 'bg-zinc-800 text-zinc-100 font-medium'
-                  : 'text-zinc-500 hover:text-zinc-300'
+                  ? 'bg-[var(--card-bg)] text-[var(--text-ink)] font-bold shadow-xs'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-ink)]'
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
@@ -448,10 +453,10 @@ export const ContentPlannerPage: React.FC = () => {
               type="button"
               onClick={() => setViewMode('week')}
               data-testid="view-week-btn"
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded text-xs transition-colors cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer ${
                 viewMode === 'week'
-                  ? 'bg-zinc-800 text-zinc-100 font-medium'
-                  : 'text-zinc-500 hover:text-zinc-300'
+                  ? 'bg-[var(--card-bg)] text-[var(--text-ink)] font-bold shadow-xs'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-ink)]'
               }`}
             >
               <Clock className="w-3.5 h-3.5" />
@@ -461,10 +466,10 @@ export const ContentPlannerPage: React.FC = () => {
               type="button"
               onClick={() => setViewMode('kanban')}
               data-testid="view-kanban-btn"
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded text-xs transition-colors cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer ${
                 viewMode === 'kanban'
-                  ? 'bg-zinc-800 text-zinc-100 font-medium'
-                  : 'text-zinc-500 hover:text-zinc-300'
+                  ? 'bg-[var(--card-bg)] text-[var(--text-ink)] font-bold shadow-xs'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-ink)]'
               }`}
             >
               <Kanban className="w-3.5 h-3.5" />
@@ -477,7 +482,7 @@ export const ContentPlannerPage: React.FC = () => {
             type="button"
             onClick={() => openCreateModal()}
             data-testid="new-plan-button"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-zinc-100 hover:bg-zinc-200 text-zinc-950 text-xs font-medium transition-colors cursor-pointer"
+            className="cf-btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold cursor-pointer shadow-sm"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>New Planned Item</span>
@@ -486,14 +491,14 @@ export const ContentPlannerPage: React.FC = () => {
       </div>
 
       {/* Control Bar: Date Navigator, Stage Filters & Published Toggle */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-[#141418] p-3 rounded-lg border border-white/[0.06]">
+      <div className="cf-card p-3 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         {/* Date Navigator */}
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={handlePrev}
             data-testid="cal-prev-btn"
-            className="p-1.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors"
+            className="cf-btn-secondary !h-8 !w-8 !p-0 flex items-center justify-center cursor-pointer"
             title="Previous"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -502,7 +507,7 @@ export const ContentPlannerPage: React.FC = () => {
             type="button"
             onClick={handleToday}
             data-testid="cal-today-btn"
-            className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 hover:text-zinc-100 font-medium cursor-pointer transition-colors"
+            className="cf-btn-secondary !h-8 !py-0 px-3 text-xs font-semibold cursor-pointer"
           >
             Today
           </button>
@@ -510,13 +515,13 @@ export const ContentPlannerPage: React.FC = () => {
             type="button"
             onClick={handleNext}
             data-testid="cal-next-btn"
-            className="p-1.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors"
+            className="cf-btn-secondary !h-8 !w-8 !p-0 flex items-center justify-center cursor-pointer"
             title="Next"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
 
-          <span className="text-xs font-semibold text-zinc-100 ml-2 font-mono">
+          <span className="text-xs font-bold text-[var(--text-ink)] ml-2 font-mono">
             {viewMode === 'week' ? weekTitle : monthTitle}
           </span>
         </div>
@@ -524,13 +529,13 @@ export const ContentPlannerPage: React.FC = () => {
         {/* Filters and Counters */}
         <div className="flex items-center gap-3 flex-wrap">
           {/* Stage Filter */}
-          <div className="flex items-center gap-1 text-xs text-zinc-400">
-            <ListFilter className="w-3.5 h-3.5 text-zinc-500" />
+          <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+            <ListFilter className="w-3.5 h-3.5 text-[var(--accent-red)]" />
             <select
               value={selectedStageFilter}
               onChange={(e) => setSelectedStageFilter(e.target.value)}
               data-testid="stage-filter-select"
-              className="bg-zinc-900 border border-zinc-800 rounded-md px-2 py-1 text-xs text-zinc-200 focus:outline-none cursor-pointer"
+              className="cf-input !h-8 !py-0 text-xs cursor-pointer font-medium"
             >
               <option value="all">All Stages ({items.length})</option>
               <option value="Idea">Idea ({stageCounts['Idea'] || 0})</option>
@@ -542,13 +547,13 @@ export const ContentPlannerPage: React.FC = () => {
           </div>
 
           {/* Toggle Published YouTube Videos */}
-          <label className="flex items-center gap-1.5 text-xs text-zinc-400 cursor-pointer select-none">
+          <label className="flex items-center gap-1.5 text-xs text-[var(--text-muted)] cursor-pointer select-none font-medium">
             <input
               type="checkbox"
               checked={includePublishedVideos}
               onChange={(e) => setIncludePublishedVideos(e.target.checked)}
               data-testid="include-published-checkbox"
-              className="rounded bg-zinc-900 border-zinc-800 text-indigo-500 focus:ring-0 cursor-pointer"
+              className="rounded border-[var(--border-line)] accent-[var(--accent-red)] cursor-pointer h-4 w-4"
             />
             <span>Show Published Videos</span>
           </label>
@@ -558,7 +563,7 @@ export const ContentPlannerPage: React.FC = () => {
             type="button"
             onClick={() => setRefreshKey((k) => k + 1)}
             disabled={loading}
-            className="p-1.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors disabled:opacity-50"
+            className="cf-btn-secondary !h-8 !w-8 !p-0 flex items-center justify-center cursor-pointer disabled:opacity-50"
             title="Refresh calendar"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -569,10 +574,10 @@ export const ContentPlannerPage: React.FC = () => {
       {/* Main View Area */}
       {loading && items.length === 0 ? (
         <div
-          className="p-20 rounded-lg bg-[#141418] border border-white/[0.06] flex flex-col items-center justify-center gap-3 text-zinc-400 text-xs"
+          className="cf-card p-20 flex flex-col items-center justify-center gap-3 text-[var(--text-muted)] text-xs"
           data-testid="calendar-loading"
         >
-          <Loader2 className="w-6 h-6 animate-spin text-zinc-300" />
+          <Loader2 className="w-6 h-6 animate-spin text-[var(--accent-red)]" />
           <span>Loading scheduled calendar and published videos...</span>
         </div>
       ) : apiError && items.length === 0 ? (
@@ -591,14 +596,14 @@ export const ContentPlannerPage: React.FC = () => {
             const cfg = STAGE_CONFIG[stage];
             return (
               <div key={stage} className="space-y-3">
-                <div className="flex items-center justify-between text-xs font-medium px-1">
+                <div className="flex items-center justify-between text-xs font-bold px-1 font-mono uppercase tracking-wider">
                   <span className={cfg.color}>{cfg.label}</span>
-                  <span className="font-mono text-[10px] text-zinc-500">({stageItems.length})</span>
+                  <span className="text-[10px] text-[var(--text-muted)]">({stageItems.length})</span>
                 </div>
 
-                <div className="space-y-2 min-h-[160px] p-2 bg-[#0F0F12] border border-zinc-900 rounded-lg">
+                <div className="space-y-2 min-h-[160px] p-2.5 bg-[var(--paper-neutral-tint)] border border-[var(--border-line)] rounded-2xl">
                   {stageItems.length === 0 ? (
-                    <div className="p-4 text-center text-zinc-600 text-xs font-mono">
+                    <div className="p-4 text-center text-[var(--text-muted)] text-xs font-mono">
                       No items in {stage}
                     </div>
                   ) : (
@@ -607,24 +612,24 @@ export const ContentPlannerPage: React.FC = () => {
                         key={item.id}
                         onClick={() => openEditModal(item)}
                         data-testid={`card-${item.id}`}
-                        className="p-3.5 rounded-lg bg-[#141418] border border-white/[0.06] hover:border-zinc-700 transition-all cursor-pointer space-y-2 text-xs"
+                        className="cf-card p-3.5 hover:border-[var(--accent-red)] transition-all cursor-pointer space-y-2 text-xs"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400">
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--paper-neutral-tint)] border border-[var(--border-line)] text-[var(--text-ink)] font-bold">
                             {item.content_type}
                           </span>
-                          <span className="text-[11px] font-mono text-zinc-500">
+                          <span className="text-[11px] font-mono text-[var(--text-muted)]">
                             {new Date(item.date).toLocaleDateString('en-US', {
                               month: 'short',
                               day: 'numeric',
                             })}
                           </span>
                         </div>
-                        <div className="font-medium text-zinc-200 line-clamp-2 leading-snug">
+                        <div className="font-bold text-[var(--text-ink)] line-clamp-2 leading-snug">
                           {item.title}
                         </div>
                         {item.notes && (
-                          <p className="text-[11px] text-zinc-500 line-clamp-1 italic">
+                          <p className="text-[11px] text-[var(--text-secondary-ink)] line-clamp-1 italic">
                             {item.notes}
                           </p>
                         )}
@@ -649,19 +654,21 @@ export const ContentPlannerPage: React.FC = () => {
               return (
                 <div
                   key={d.dateStr}
-                  className={`min-h-[380px] p-2.5 rounded-lg bg-[#141418] border flex flex-col justify-between ${
-                    isToday ? 'border-indigo-500/50 bg-[#16161F]' : 'border-white/[0.06]'
+                  className={`min-h-[380px] p-2.5 rounded-xl border flex flex-col justify-between ${
+                    isToday
+                      ? 'border-2 border-[var(--accent-red)] bg-[var(--accent-pale-red)]/20'
+                      : 'cf-card'
                   }`}
                 >
                   <div>
                     {/* Day Header */}
-                    <div className="flex items-center justify-between pb-2 mb-2 border-b border-zinc-800/80">
-                      <span className="text-[11px] uppercase font-semibold text-zinc-400">
+                    <div className="flex items-center justify-between pb-2 mb-2 border-b border-[var(--border-line)]">
+                      <span className="text-[11px] uppercase font-bold text-[var(--text-muted)] font-mono">
                         {dayName}
                       </span>
                       <span
-                        className={`text-xs font-mono font-semibold px-1.5 py-0.5 rounded ${
-                          isToday ? 'bg-indigo-600 text-white' : 'text-zinc-300'
+                        className={`text-xs font-mono font-bold px-1.5 py-0.5 rounded ${
+                          isToday ? 'bg-[var(--accent-red)] text-white' : 'text-[var(--text-ink)]'
                         }`}
                       >
                         {dayNum}
@@ -675,13 +682,13 @@ export const ContentPlannerPage: React.FC = () => {
                           key={item.id}
                           onClick={() => openEditModal(item)}
                           data-testid={`event-${item.id}`}
-                          className={`p-2 rounded-md border text-[11px] transition-all cursor-pointer ${
+                          className={`p-2 rounded-xl border text-[11px] transition-all cursor-pointer ${
                             item.item_type === 'published'
-                              ? 'bg-rose-950/30 border-rose-800/50 hover:border-rose-600'
-                              : 'bg-zinc-900 border-zinc-800 hover:border-zinc-700'
+                              ? 'bg-[var(--accent-pale-red)] border border-[var(--accent-red)]/40 hover:border-[var(--accent-red)]'
+                              : 'bg-[var(--paper-neutral-tint)] border border-[var(--border-line)] hover:border-[var(--text-muted)]'
                           }`}
                         >
-                          <div className="flex items-center justify-between text-[10px] text-zinc-500 font-mono">
+                          <div className="flex items-center justify-between text-[10px] text-[var(--text-muted)] font-mono">
                             <span>
                               {new Date(item.date).toLocaleTimeString('en-US', {
                                 hour: '2-digit',
@@ -689,20 +696,20 @@ export const ContentPlannerPage: React.FC = () => {
                               })}
                             </span>
                             <span
-                              className={`px-1 py-0.2 rounded text-[9px] ${
+                              className={`px-1.5 py-0.5 rounded-full font-bold text-[9px] ${
                                 item.item_type === 'published'
-                                  ? 'bg-rose-900/60 text-rose-300'
-                                  : STAGE_CONFIG[item.stage]?.badgeBg || 'bg-zinc-800 text-zinc-400'
+                                  ? 'bg-[var(--accent-red)] text-white'
+                                  : STAGE_CONFIG[item.stage]?.badgeBg || 'bg-[var(--paper-neutral-tint)] text-[var(--text-muted)]'
                               }`}
                             >
                               {item.item_type === 'published' ? 'Published' : item.stage}
                             </span>
                           </div>
-                          <div className="font-medium text-zinc-200 mt-1 line-clamp-2 leading-tight">
+                          <div className="font-bold text-[var(--text-ink)] mt-1 line-clamp-2 leading-tight">
                             {item.title}
                           </div>
                           {item.item_type === 'published' && item.view_count != null && (
-                            <div className="text-[10px] text-zinc-400 font-mono mt-1">
+                            <div className="text-[10px] text-[var(--text-muted)] font-mono mt-1">
                               {item.view_count.toLocaleString()} views
                             </div>
                           )}
@@ -715,7 +722,7 @@ export const ContentPlannerPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => openCreateModal(d.dateStr)}
-                    className="w-full mt-2 py-1 text-[11px] text-zinc-500 hover:text-zinc-200 border border-dashed border-zinc-800/80 hover:border-zinc-700 rounded transition-colors flex items-center justify-center gap-1 cursor-pointer"
+                    className="w-full mt-2 py-1 text-[11px] text-[var(--text-muted)] hover:text-[var(--text-ink)] border border-dashed border-[var(--border-line)] hover:border-[var(--text-muted)] rounded-lg transition-colors flex items-center justify-center gap-1 cursor-pointer font-medium"
                   >
                     <Plus className="w-3 h-3" />
                     <span>Plan</span>
@@ -729,7 +736,7 @@ export const ContentPlannerPage: React.FC = () => {
         /* MONTH VIEW */
         <div className="space-y-2" data-testid="month-view">
           {/* Weekday Labels Header */}
-          <div className="grid grid-cols-7 gap-2 text-center text-xs font-semibold uppercase text-zinc-500 py-1 font-mono">
+          <div className="grid grid-cols-7 gap-2 text-center text-xs font-bold uppercase text-[var(--text-muted)] py-1 font-mono tracking-wider">
             <span>Sun</span>
             <span>Mon</span>
             <span>Tue</span>
@@ -748,26 +755,26 @@ export const ContentPlannerPage: React.FC = () => {
               return (
                 <div
                   key={d.dateStr}
-                  className={`min-h-[110px] p-2 rounded-lg bg-[#141418] border flex flex-col justify-between transition-colors ${
+                  className={`min-h-[110px] p-2 rounded-xl border flex flex-col justify-between transition-colors ${
                     !d.isCurrentMonth
-                      ? 'opacity-40 border-zinc-900 bg-[#0E0E12]'
+                      ? 'opacity-40 bg-[var(--paper-secondary-tint)] border-[var(--border-line)]'
                       : isToday
-                      ? 'border-indigo-500/50 bg-[#16161F]'
-                      : 'border-white/[0.06] hover:border-zinc-800'
+                      ? 'border-2 border-[var(--accent-red)] bg-[var(--accent-pale-red)]/20'
+                      : 'cf-card'
                   }`}
                 >
                   <div>
                     {/* Date Number Header */}
                     <div className="flex items-center justify-between text-xs mb-1">
                       <span
-                        className={`font-mono text-[11px] font-semibold px-1 rounded ${
-                          isToday ? 'bg-indigo-600 text-white' : 'text-zinc-400'
+                        className={`font-mono text-[11px] font-bold px-1.5 py-0.5 rounded ${
+                          isToday ? 'bg-[var(--accent-red)] text-white' : 'text-[var(--text-ink)]'
                         }`}
                       >
                         {d.date.getDate()}
                       </span>
                       {dayItems.length > 0 && (
-                        <span className="text-[10px] text-zinc-500 font-mono">
+                        <span className="text-[10px] text-[var(--text-muted)] font-mono font-semibold">
                           {dayItems.length} {dayItems.length === 1 ? 'item' : 'items'}
                         </span>
                       )}
@@ -780,26 +787,26 @@ export const ContentPlannerPage: React.FC = () => {
                           key={item.id}
                           onClick={() => openEditModal(item)}
                           data-testid={`event-${item.id}`}
-                          className={`px-1.5 py-0.5 rounded text-[11px] truncate font-medium cursor-pointer transition-colors flex items-center justify-between gap-1 ${
+                          className={`px-1.5 py-0.5 rounded-md text-[11px] truncate font-medium cursor-pointer transition-colors flex items-center justify-between gap-1 ${
                             item.item_type === 'published'
-                              ? 'bg-rose-950/40 text-rose-300 border border-rose-800/40 hover:bg-rose-900/50'
-                              : 'bg-zinc-900 text-zinc-200 border border-zinc-800 hover:bg-zinc-800'
+                              ? 'bg-[var(--accent-pale-red)] text-[var(--accent-text-red)] border border-[var(--accent-red)]/40 hover:opacity-90'
+                              : 'bg-[var(--paper-neutral-tint)] text-[var(--text-ink)] border border-[var(--border-line)] hover:border-[var(--text-muted)]'
                           }`}
                           title={`${item.title} (${item.stage})`}
                         >
                           <span className="truncate">{item.title}</span>
                           {item.item_type === 'published' ? (
-                            <Video className="w-2.5 h-2.5 shrink-0 text-rose-400" />
+                            <Video className="w-2.5 h-2.5 shrink-0 text-[var(--accent-red)]" />
                           ) : (
                             <span
                               className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                                 item.stage === 'Ready'
-                                  ? 'bg-emerald-400'
+                                  ? 'bg-emerald-500'
                                   : item.stage === 'Editing'
-                                  ? 'bg-indigo-400'
+                                  ? 'bg-[var(--text-ink)]'
                                   : item.stage === 'Scripting'
-                                  ? 'bg-amber-400'
-                                  : 'bg-zinc-500'
+                                  ? 'bg-[var(--accent-red)]'
+                                  : 'bg-[var(--text-muted)]'
                               }`}
                             />
                           )}
@@ -807,7 +814,7 @@ export const ContentPlannerPage: React.FC = () => {
                       ))}
 
                       {dayItems.length > 3 && (
-                        <div className="text-[10px] text-zinc-500 font-mono text-center">
+                        <div className="text-[10px] text-[var(--text-muted)] font-mono text-center">
                           +{dayItems.length - 3} more
                         </div>
                       )}
@@ -818,7 +825,7 @@ export const ContentPlannerPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => openCreateModal(d.dateStr)}
-                    className="opacity-0 hover:opacity-100 focus:opacity-100 text-[10px] text-zinc-500 hover:text-zinc-200 transition-opacity flex items-center justify-center gap-0.5 py-0.5 cursor-pointer"
+                    className="opacity-0 hover:opacity-100 focus:opacity-100 text-[10px] text-[var(--text-muted)] hover:text-[var(--text-ink)] transition-opacity flex items-center justify-center gap-0.5 py-0.5 cursor-pointer font-medium"
                     title={`Schedule item on ${d.dateStr}`}
                   >
                     <Plus className="w-2.5 h-2.5" />
@@ -834,19 +841,19 @@ export const ContentPlannerPage: React.FC = () => {
       {/* Empty State Banner if no items at all */}
       {!loading && items.length === 0 && (
         <div
-          className="py-12 text-center text-zinc-400 space-y-3 border border-dashed border-zinc-800 rounded-lg p-6"
+          className="cf-card py-12 text-center text-[var(--text-muted)] space-y-3 border border-dashed border-[var(--border-line)] p-6"
           data-testid="calendar-empty"
         >
-          <CalendarIcon className="w-10 h-10 mx-auto text-zinc-600" />
-          <h3 className="text-sm font-semibold text-zinc-200">No Content Planned Yet</h3>
-          <p className="text-xs text-zinc-500 max-w-md mx-auto">
+          <CalendarIcon className="w-10 h-10 mx-auto text-[var(--accent-red)]" />
+          <h3 className="text-base font-bold text-[var(--text-ink)]">No Content Planned Yet</h3>
+          <p className="text-xs text-[var(--text-muted)] max-w-md mx-auto leading-relaxed">
             Schedule upcoming video releases, organize scriptwriting deadlines, or connect your YouTube channel to
             synchronize confirmed upload history.
           </p>
           <button
             type="button"
             onClick={() => openCreateModal()}
-            className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-medium transition-colors cursor-pointer"
+            className="cf-btn-primary mt-2 inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Plan First Video</span>
@@ -860,19 +867,19 @@ export const ContentPlannerPage: React.FC = () => {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4"
           data-testid="plan-modal"
         >
-          <div className="bg-[#141418] border border-zinc-800 rounded-xl w-full max-w-lg overflow-hidden shadow-2xl">
+          <div className="cf-card w-full max-w-lg overflow-hidden shadow-2xl p-0">
             {/* Modal Header */}
-            <div className="p-4 border-b border-zinc-800 flex items-center justify-between">
+            <div className="p-4 border-b border-[var(--border-line)] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <CalendarIcon className="w-4 h-4 text-zinc-300" />
-                <h3 className="text-sm font-semibold text-zinc-100">
+                <CalendarIcon className="w-4 h-4 text-[var(--accent-red)]" />
+                <h3 className="text-sm font-bold text-[var(--text-ink)]">
                   {editingItem ? 'Edit Planned Content' : 'Plan New Content Item'}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="text-zinc-500 hover:text-zinc-300 cursor-pointer"
+                className="text-[var(--text-muted)] hover:text-[var(--text-ink)] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -882,7 +889,7 @@ export const ContentPlannerPage: React.FC = () => {
             <form onSubmit={handleSaveItem} className="p-5 space-y-4 text-xs">
               {formError && (
                 <div
-                  className="p-3 rounded-md bg-rose-950/50 border border-rose-800/80 text-rose-200 text-xs"
+                  className="p-3 rounded-xl bg-[var(--accent-pale-red)] border border-[var(--accent-red)]/30 text-[var(--accent-text-red)] text-xs font-semibold"
                   data-testid="form-error-banner"
                 >
                   {formError}
@@ -891,7 +898,7 @@ export const ContentPlannerPage: React.FC = () => {
 
               {/* Title */}
               <div className="space-y-1">
-                <label className="text-zinc-300 font-medium">Video Title / Concept *</label>
+                <label className="text-[var(--text-ink)] font-semibold text-xs">Video Title / Concept *</label>
                 <input
                   type="text"
                   value={formTitle}
@@ -899,19 +906,19 @@ export const ContentPlannerPage: React.FC = () => {
                   placeholder="e.g., Scaling SQLite to 10k QPS"
                   required
                   data-testid="input-plan-title"
-                  className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-md text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-600"
+                  className="cf-input w-full text-xs"
                 />
               </div>
 
               {/* Grid: Stage & Content Type */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-zinc-300 font-medium">Production Stage</label>
+                  <label className="text-[var(--text-ink)] font-semibold text-xs">Production Stage</label>
                   <select
                     value={formStage}
                     onChange={(e) => setFormStage(e.target.value)}
                     data-testid="select-plan-stage"
-                    className="w-full px-2.5 py-1.5 bg-zinc-900 border border-zinc-800 rounded-md text-zinc-200 focus:outline-none cursor-pointer"
+                    className="cf-input w-full text-xs cursor-pointer font-medium"
                   >
                     <option value="Idea">Idea / Backlog</option>
                     <option value="Scripting">Scripting & Research</option>
@@ -921,12 +928,12 @@ export const ContentPlannerPage: React.FC = () => {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-zinc-300 font-medium">Format</label>
+                  <label className="text-[var(--text-ink)] font-semibold text-xs">Format</label>
                   <select
                     value={formContentType}
                     onChange={(e) => setFormContentType(e.target.value)}
                     data-testid="select-plan-format"
-                    className="w-full px-2.5 py-1.5 bg-zinc-900 border border-zinc-800 rounded-md text-zinc-200 focus:outline-none cursor-pointer"
+                    className="cf-input w-full text-xs cursor-pointer font-medium"
                   >
                     <option value="Long-form">Long-form Video</option>
                     <option value="Short">Short</option>
@@ -939,58 +946,58 @@ export const ContentPlannerPage: React.FC = () => {
               {/* Grid: Scheduled Date & Time */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-zinc-300 font-medium">Scheduled Date *</label>
+                  <label className="text-[var(--text-ink)] font-semibold text-xs">Scheduled Date *</label>
                   <input
                     type="date"
                     value={formDate}
                     onChange={(e) => setFormDate(e.target.value)}
                     required
                     data-testid="input-plan-date"
-                    className="w-full px-2.5 py-1.5 bg-zinc-900 border border-zinc-800 rounded-md text-zinc-200 focus:outline-none cursor-pointer font-mono text-xs"
+                    className="cf-input w-full text-xs cursor-pointer font-mono"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-zinc-300 font-medium">Scheduled Time</label>
+                  <label className="text-[var(--text-ink)] font-semibold text-xs">Scheduled Time</label>
                   <input
                     type="time"
                     value={formTime}
                     onChange={(e) => setFormTime(e.target.value)}
                     data-testid="input-plan-time"
-                    className="w-full px-2.5 py-1.5 bg-zinc-900 border border-zinc-800 rounded-md text-zinc-200 focus:outline-none cursor-pointer font-mono text-xs"
+                    className="cf-input w-full text-xs cursor-pointer font-mono"
                   />
                 </div>
               </div>
 
               {/* Description / Outline */}
               <div className="space-y-1">
-                <label className="text-zinc-300 font-medium">Description / Outline</label>
+                <label className="text-[var(--text-ink)] font-semibold text-xs">Description / Outline</label>
                 <textarea
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
                   placeholder="Script outline, key hooks, references..."
                   rows={2}
-                  className="w-full px-3 py-1.5 bg-zinc-900 border border-zinc-800 rounded-md text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-zinc-600 resize-none text-xs"
+                  className="cf-input w-full text-xs resize-none !h-auto py-2"
                 />
               </div>
 
               {/* Internal Notes */}
               <div className="space-y-1">
-                <label className="text-zinc-300 font-medium">Production Notes / B-roll</label>
+                <label className="text-[var(--text-ink)] font-semibold text-xs">Production Notes / B-roll</label>
                 <input
                   type="text"
                   value={formNotes}
                   onChange={(e) => setFormNotes(e.target.value)}
                   placeholder="e.g., Needs voiceover re-recording, sponsor read at 03:20"
-                  className="w-full px-3 py-1.5 bg-zinc-900 border border-zinc-800 rounded-md text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-zinc-600 text-xs"
+                  className="cf-input w-full text-xs"
                 />
               </div>
 
               {/* Optional Linked YouTube Video ID */}
               <div className="space-y-1">
-                <label className="text-zinc-300 font-medium flex items-center justify-between">
+                <label className="text-[var(--text-ink)] font-semibold text-xs flex items-center justify-between">
                   <span>Linked YouTube Video ID (Optional)</span>
-                  <span className="text-[10px] text-zinc-500 font-normal">Connects to published video</span>
+                  <span className="text-[10px] text-[var(--text-muted)] font-normal">Connects to published video</span>
                 </label>
                 <input
                   type="text"
@@ -998,19 +1005,19 @@ export const ContentPlannerPage: React.FC = () => {
                   onChange={(e) => setFormVideoId(e.target.value)}
                   placeholder="e.g., zgMR_yjr7mU"
                   data-testid="input-plan-videoid"
-                  className="w-full px-3 py-1.5 bg-zinc-900 border border-zinc-800 rounded-md text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-zinc-600 font-mono text-xs"
+                  className="cf-input w-full font-mono text-xs"
                 />
               </div>
 
               {/* Modal Actions */}
-              <div className="flex items-center justify-between pt-3 border-t border-zinc-800/80">
+              <div className="flex items-center justify-between pt-4 border-t border-[var(--border-line)]">
                 {editingItem ? (
                   <button
                     type="button"
                     onClick={handleDeleteItem}
                     disabled={saving}
                     data-testid="delete-plan-btn"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-800/60 text-xs font-medium transition-colors cursor-pointer disabled:opacity-50"
+                    className="cf-btn-secondary !h-9 text-[var(--accent-text-red)] border border-[var(--accent-red)]/40 hover:bg-[var(--accent-pale-red)] text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Delete</span>
@@ -1024,7 +1031,7 @@ export const ContentPlannerPage: React.FC = () => {
                     type="button"
                     onClick={() => setIsModalOpen(false)}
                     disabled={saving}
-                    className="px-3 py-1.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-medium transition-colors cursor-pointer"
+                    className="cf-btn-secondary !h-9 px-3 text-xs font-semibold cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -1032,9 +1039,9 @@ export const ContentPlannerPage: React.FC = () => {
                     type="submit"
                     disabled={saving}
                     data-testid="save-plan-btn"
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition-colors cursor-pointer disabled:opacity-50"
+                    className="cf-btn-primary !h-9 px-4 text-xs font-semibold cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
                   >
-                    {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                    {saving && <Loader2 className="w-3.5 h-3.5 animate-spin text-white" />}
                     <span>{editingItem ? 'Save Changes' : 'Create Item'}</span>
                   </button>
                 </div>

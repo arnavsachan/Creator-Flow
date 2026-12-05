@@ -15,77 +15,82 @@ export const SettingsPage: React.FC = () => {
 
   return (
     <div className="max-w-[1000px] mx-auto space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-line)]">
         <div>
-          <h2 className="text-lg font-semibold text-zinc-100 tracking-tight">
+          <span className="text-[11px] font-mono uppercase tracking-[0.09em] text-[var(--accent-text-red)] font-semibold block mb-0.5">
+            PREFERENCES
+          </span>
+          <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-ink)] tracking-tight">
             System Preferences & Integrations
-          </h2>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          </h1>
+          <p className="text-xs text-[var(--text-muted)] mt-1 max-w-2xl leading-relaxed">
             Configure backend telemetry endpoints, YouTube Data API tokens, and AI model parameters.
           </p>
         </div>
         <button
           onClick={handleSave}
           type="button"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-zinc-100 hover:bg-zinc-200 text-zinc-950 text-xs font-medium transition-colors cursor-pointer"
+          className="cf-btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold cursor-pointer shadow-sm"
         >
-          {saved ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Save className="w-3.5 h-3.5" />}
+          {saved ? <Check className="w-3.5 h-3.5 text-white" /> : <Save className="w-3.5 h-3.5" />}
           <span>{saved ? 'Saved' : 'Save Preferences'}</span>
         </button>
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-5">
         {/* Backend Endpoint Config */}
-        <div className="p-5 rounded-lg bg-[#141418] border border-white/[0.06] space-y-4">
-          <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-zinc-400">
-            <Server className="w-4 h-4 text-zinc-500" />
+        <div className="cf-card p-5 space-y-4">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--text-ink)] font-mono">
+            <Server className="w-4 h-4 text-[var(--accent-red)]" />
             <span>Telemetry & Backend Ingestion API</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div className="space-y-1.5">
-              <label className="text-zinc-400 font-medium">Backend Base URL</label>
+              <label className="text-[var(--text-ink)] font-semibold text-xs">Backend Base URL</label>
               <input
                 type="text"
                 value={apiUrl}
                 onChange={(e) => setApiUrl(e.target.value)}
-                className="w-full bg-[#09090B] border border-zinc-800 rounded-md px-3 py-2 text-xs font-mono text-zinc-200 focus:outline-none focus:border-zinc-700"
+                className="cf-input w-full font-mono text-xs"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-zinc-400 font-medium">Daily API Quota Limit (Units)</label>
+              <label className="text-[var(--text-ink)] font-semibold text-xs">Daily API Quota Limit (Units)</label>
               <input
                 type="text"
                 value={quotaLimit}
                 onChange={(e) => setQuotaLimit(e.target.value)}
-                className="w-full bg-[#09090B] border border-zinc-800 rounded-md px-3 py-2 text-xs font-mono text-zinc-200 focus:outline-none focus:border-zinc-700"
+                className="cf-input w-full font-mono text-xs"
               />
             </div>
           </div>
         </div>
 
         {/* Environment Mode */}
-        <div className="p-5 rounded-lg bg-[#141418] border border-white/[0.06] space-y-4">
-          <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-zinc-400">
-            <Sliders className="w-4 h-4 text-zinc-500" />
+        <div className="cf-card p-5 space-y-4">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--text-ink)] font-mono">
+            <Sliders className="w-4 h-4 text-[var(--accent-red)]" />
             <span>Developer Sandbox & Mock Data State</span>
           </div>
 
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="text-xs">
-              <div className="font-medium text-zinc-200">Current Data State Mode</div>
-              <div className="text-zinc-500 mt-0.5">Toggle between synthetic demo sandbox and live API streaming.</div>
+              <div className="font-bold text-[var(--text-ink)]">Current Data State Mode</div>
+              <div className="text-[var(--text-muted)] mt-0.5">Toggle between synthetic demo sandbox and live API streaming.</div>
             </div>
 
-            <div className="flex items-center bg-[#09090B] border border-zinc-800 rounded-md p-0.5 text-xs">
+            <div className="flex items-center bg-[var(--paper-neutral-tint)] border border-[var(--border-line)] rounded-xl p-0.5 text-xs">
               {(['DEMO', 'LIVE', 'STALE', 'UNAVAILABLE'] as const).map((st) => (
                 <button
                   key={st}
                   onClick={() => setDataState(st)}
                   type="button"
-                  className={`px-2.5 py-1 rounded text-[11px] font-mono transition-colors cursor-pointer ${
-                    dataState === st ? 'bg-zinc-800 text-zinc-100 font-medium' : 'text-zinc-500 hover:text-zinc-300'
+                  className={`px-3 py-1.5 rounded-lg text-[11px] font-mono transition-all cursor-pointer ${
+                    dataState === st
+                      ? 'bg-[var(--accent-pale-red)] text-[var(--accent-text-red)] border border-[var(--accent-red)] font-bold shadow-xs'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text-ink)]'
                   }`}
                 >
                   {st}
@@ -96,15 +101,17 @@ export const SettingsPage: React.FC = () => {
         </div>
 
         {/* Security / Tokens */}
-        <div className="p-5 rounded-lg bg-[#141418] border border-white/[0.06] space-y-4">
-          <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-zinc-400">
-            <Key className="w-4 h-4 text-zinc-500" />
+        <div className="cf-card p-5 space-y-4">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--text-ink)] font-mono">
+            <Key className="w-4 h-4 text-[var(--accent-red)]" />
             <span>YouTube Data API v3 OAuth Credentials</span>
           </div>
 
-          <div className="p-3 rounded-md bg-[#09090B] border border-zinc-800 text-xs text-zinc-400 font-mono flex items-center justify-between">
-            <span>OAuth 2.0 Web Application Client</span>
-            <span className="text-[10px] text-emerald-400">Configured in backend/.env</span>
+          <div className="p-3.5 rounded-xl bg-[var(--paper-neutral-tint)] border border-[var(--border-line)] text-xs text-[var(--text-secondary-ink)] font-mono flex items-center justify-between">
+            <span className="font-semibold">OAuth 2.0 Web Application Client</span>
+            <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/30">
+              Configured in backend/.env
+            </span>
           </div>
         </div>
       </div>

@@ -374,4 +374,89 @@ describe('AnalyticsPage Tests', () => {
     expect(screen.getByText(/Discovery vectors unavailable: API disabled in Google Cloud/i)).toBeInTheDocument();
     expect(screen.getByText(/Daily performance unavailable: API disabled in Google Cloud/i)).toBeInTheDocument();
   });
+
+  it('switches date-range period (7d, 28d, 90d) and refetches analytics telemetry with requested days', async () => {
+    mockGetConnectionStatus.mockResolvedValue({
+      connected: false,
+      channel: null,
+    });
+
+    mockGetChannelAnalytics.mockResolvedValue({
+      channelId: 'demo-channel-1',
+      title: 'Tech Pulse',
+      dataState: 'DEMO',
+      isLive: false,
+      totalViews: 894000,
+      totalSubscribers: 14200,
+      totalVideos: 124,
+      trafficSources: [],
+      retentionChart: [],
+      scopeLimitationNotice: null,
+    });
+
+    render(
+      <AppModeProvider>
+        <AnalyticsPage />
+      </AppModeProvider>
+    );
+
+    await waitFor(() => {
+      expect(mockGetChannelAnalytics).toHaveBeenCalledWith('demo-channel-1', 28);
+    });
+
+    // Click 7d button
+    const btn7d = screen.getByRole('button', { name: '7d' });
+    btn7d.click();
+
+    await waitFor(() => {
+      expect(mockGetChannelAnalytics).toHaveBeenCalledWith('demo-channel-1', 7);
+    });
+
+    // Click 90d button
+    const btn90d = screen.getByRole('button', { name: '90d' });
+    btn90d.click();
+
+    await waitFor(() => {
+      expect(mockGetChannelAnalytics).toHaveBeenCalledWith('demo-channel-1', 90);
+    });
+  });
+
+  it('triggers refresh and telemetry refetch when page-level Sync button is clicked', async () => {
+    mockGetConnectionStatus.mockResolvedValue({
+      connected: false,
+      channel: null,
+    });
+
+    mockGetChannelAnalytics.mockResolvedValue({
+      channelId: 'demo-channel-1',
+      title: 'Tech Pulse',
+      dataState: 'DEMO',
+      isLive: false,
+      totalViews: 894000,
+      totalSubscribers: 14200,
+      totalVideos: 124,
+      trafficSources: [],
+      retentionChart: [],
+      scopeLimitationNotice: null,
+    });
+
+    render(
+      <AppModeProvider>
+        <AnalyticsPage />
+      </AppModeProvider>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId('analytics-sync-button')).toBeInTheDocument();
+    });
+
+    const initialCallCount = mockGetChannelAnalytics.mock.calls.length;
+
+    const syncBtn = screen.getByTestId('analytics-sync-button');
+    syncBtn.click();
+
+    await waitFor(() => {
+      expect(mockGetChannelAnalytics.mock.calls.length).toBeGreaterThan(initialCallCount);
+    });
+  });
 });

@@ -158,7 +158,7 @@ export const VideoIdeasPage: React.FC = () => {
       const message =
         err?.response?.data?.detail ||
         err?.message ||
-        'Failed to generate ideas with Gemini. Please verify configuration and retry.';
+        'Failed to generate ideas. Please verify configuration and retry.';
       setIdeasError(message);
     } finally {
       setIsGeneratingIdeas(false);
@@ -193,7 +193,7 @@ export const VideoIdeasPage: React.FC = () => {
       const message =
         err?.response?.data?.detail ||
         err?.message ||
-        'Failed to generate SEO kit with Gemini. Please retry.';
+        'Failed to generate SEO kit. Please retry.';
       setSeoError(message);
     } finally {
       setIsGeneratingSeo(false);
@@ -293,35 +293,32 @@ export const VideoIdeasPage: React.FC = () => {
   return (
     <div className="max-w-[1400px] mx-auto space-y-6">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-line)]">
         <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-lg font-semibold text-zinc-100 tracking-tight flex items-center gap-2">
-              <Lightbulb className="w-5 h-5 text-amber-400" />
+          <div className="flex items-center gap-2.5">
+            <h2 className="text-xl font-bold font-sora text-[var(--text-ink)] tracking-tight flex items-center gap-2">
+              <Lightbulb className="w-5 h-5 text-[var(--accent-red)]" />
               <span>Video Ideas & SEO Opportunity Lab</span>
             </h2>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-zinc-800 text-zinc-300 border border-zinc-700">
-              Gemini 3.8 Flash
-            </span>
           </div>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <p className="text-xs text-[var(--text-muted)] mt-1">
             Algorithmic topic discovery, AI keyword suggestions, and SEO metadata kit.
           </p>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex items-center gap-1.5 p-1 bg-[#141418] border border-white/[0.06] rounded-lg">
+        <div className="cf-card p-1 flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => setActiveTab('ideas')}
             className={cn(
-              'px-3 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer',
+              'px-3 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer',
               activeTab === 'ideas'
-                ? 'bg-zinc-800 text-zinc-100 shadow-xs'
-                : 'text-zinc-400 hover:text-zinc-200'
+                ? 'cf-btn-primary'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-ink)]'
             )}
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <Sparkles className="w-3.5 h-3.5" />
             <span>Idea Generator</span>
           </button>
 
@@ -329,13 +326,13 @@ export const VideoIdeasPage: React.FC = () => {
             type="button"
             onClick={() => setActiveTab('seo')}
             className={cn(
-              'px-3 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer',
+              'px-3 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer',
               activeTab === 'seo'
-                ? 'bg-zinc-800 text-zinc-100 shadow-xs'
-                : 'text-zinc-400 hover:text-zinc-200'
+                ? 'cf-btn-primary'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-ink)]'
             )}
           >
-            <Wand2 className="w-3.5 h-3.5 text-indigo-400" />
+            <Wand2 className="w-3.5 h-3.5" />
             <span>SEO Assistant</span>
           </button>
 
@@ -343,13 +340,13 @@ export const VideoIdeasPage: React.FC = () => {
             type="button"
             onClick={() => setActiveTab('saved')}
             className={cn(
-              'px-3 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer',
+              'px-3 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer',
               activeTab === 'saved'
-                ? 'bg-zinc-800 text-zinc-100 shadow-xs'
-                : 'text-zinc-400 hover:text-zinc-200'
+                ? 'cf-btn-primary'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-ink)]'
             )}
           >
-            <FolderOpen className="w-3.5 h-3.5 text-emerald-400" />
+            <FolderOpen className="w-3.5 h-3.5" />
             <span>Saved Ideas ({savedIdeas.length})</span>
           </button>
         </div>
@@ -359,9 +356,9 @@ export const VideoIdeasPage: React.FC = () => {
       {savedSuccessMessage && (
         <div
           role="status"
-          className="p-3 bg-emerald-950/50 border border-emerald-800/80 rounded-lg flex items-center gap-2 text-xs text-emerald-300"
+          className="cf-card p-3 border-[var(--border-line)] bg-[var(--surface-card)] rounded-xl flex items-center gap-2 text-xs text-[var(--text-ink)] font-mono font-medium"
         >
-          <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+          <Check className="w-4 h-4 text-[var(--accent-red)] shrink-0" />
           <span>{savedSuccessMessage}</span>
         </div>
       )}
@@ -374,19 +371,19 @@ export const VideoIdeasPage: React.FC = () => {
           {/* Query & Parameter Form */}
           <form
             onSubmit={handleGenerateIdeas}
-            className="p-5 rounded-lg bg-[#141418] border border-white/[0.06] space-y-4 shadow-sm"
+            className="cf-card p-5 space-y-4"
           >
             <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3">
               <div className="relative flex-1">
-                <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   id={topicId}
                   type="text"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
-                  placeholder="Enter a creator niche or seed topic (e.g. SQLite for AI Agents, Next.js 15, Rust Microservices)..."
+                  placeholder="Enter a creator niche or seed topic..."
                   disabled={isGeneratingIdeas}
-                  className="bg-zinc-900 border border-zinc-800 rounded-md pl-9 pr-3 py-2 text-xs text-zinc-100 w-full focus:outline-none focus:border-zinc-600 placeholder:text-zinc-500 font-sans"
+                  className="cf-input pl-9 pr-3 py-2 text-xs w-full font-sans"
                 />
               </div>
 
@@ -395,33 +392,31 @@ export const VideoIdeasPage: React.FC = () => {
                   type="button"
                   onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
                   className={cn(
-                    'px-3 py-2 rounded-md border text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer',
-                    showAdvancedFilters
-                      ? 'bg-zinc-800 border-zinc-700 text-zinc-200'
-                      : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+                    'cf-btn-secondary px-3 py-2 text-xs font-bold flex items-center gap-1.5',
+                    showAdvancedFilters && 'cf-selected'
                   )}
                   aria-expanded={showAdvancedFilters}
                 >
-                  <SlidersHorizontal className="w-3.5 h-3.5" />
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--accent-red)]" />
                   <span>Filters</span>
                   {(niche.trim() || targetAudience.trim() || tone.trim() || contentGoals.trim()) && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                    <span className="w-2 h-2 rounded-full bg-[var(--accent-red)]" />
                   )}
                 </button>
 
                 <button
                   type="submit"
                   disabled={isGeneratingIdeas}
-                  className="px-4 py-2 rounded-md bg-zinc-100 hover:bg-zinc-200 disabled:opacity-50 text-zinc-950 text-xs font-medium transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed"
+                  className="cf-btn-primary px-4 py-2 text-xs font-bold shrink-0 flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isGeneratingIdeas ? (
                     <>
-                      <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                      <RefreshCw className="w-3.5 h-3.5 animate-spin text-white" />
                       <span>Generating Ideas...</span>
                     </>
                   ) : (
                     <>
-                      <Sparkles className="w-3.5 h-3.5" />
+                      <Sparkles className="w-3.5 h-3.5 text-white" />
                       <span>Generate Concepts</span>
                     </>
                   )}
@@ -430,8 +425,8 @@ export const VideoIdeasPage: React.FC = () => {
             </div>
 
             {/* Quick Inspiration Pills */}
-            <div className="flex items-center gap-2 flex-wrap pt-1 text-[11px] text-zinc-400">
-              <span className="text-zinc-500">Seed suggestions:</span>
+            <div className="flex items-center gap-2 flex-wrap pt-1 text-[11px] text-[var(--text-muted)]">
+              <span className="font-mono font-medium">Seed suggestions:</span>
               {[
                 'SQLite for AI Agents',
                 'Local LLM Benchmark',
@@ -444,7 +439,7 @@ export const VideoIdeasPage: React.FC = () => {
                   onClick={() => {
                     setTopic(seed);
                   }}
-                  className="px-2 py-0.5 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 transition-colors cursor-pointer"
+                  className="cf-btn-secondary px-2.5 py-1 text-[11px] font-mono"
                 >
                   {seed}
                 </button>
@@ -453,9 +448,9 @@ export const VideoIdeasPage: React.FC = () => {
 
             {/* Collapsible Advanced Parameters */}
             {showAdvancedFilters && (
-              <div className="pt-4 border-t border-zinc-800/70 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div className="pt-4 border-t border-[var(--border-line)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                 <div>
-                  <label htmlFor={nicheId} className="block text-[11px] font-medium text-zinc-400 mb-1">
+                  <label htmlFor={nicheId} className="block text-[11px] font-bold text-[var(--text-secondary-ink)] mb-1">
                     Channel / Niche
                   </label>
                   <input
@@ -464,12 +459,12 @@ export const VideoIdeasPage: React.FC = () => {
                     value={niche}
                     onChange={(e) => setNiche(e.target.value)}
                     placeholder="e.g. Cooking, Fitness, Tech (Optional)"
-                    className="w-full px-2.5 py-1.5 bg-zinc-900 border border-zinc-800 rounded text-zinc-200 focus:outline-none focus:border-zinc-600"
+                    className="cf-input w-full px-2.5 py-1.5 text-xs"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor={audienceId} className="block text-[11px] font-medium text-zinc-400 mb-1">
+                  <label htmlFor={audienceId} className="block text-[11px] font-bold text-[var(--text-secondary-ink)] mb-1">
                     Target Audience
                   </label>
                   <input
@@ -478,19 +473,19 @@ export const VideoIdeasPage: React.FC = () => {
                     value={targetAudience}
                     onChange={(e) => setTargetAudience(e.target.value)}
                     placeholder="e.g. Home Cooks, Beginners (Optional - auto-inferred)"
-                    className="w-full px-2.5 py-1.5 bg-zinc-900 border border-zinc-800 rounded text-zinc-200 focus:outline-none focus:border-zinc-600"
+                    className="cf-input w-full px-2.5 py-1.5 text-xs"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor={formatId} className="block text-[11px] font-medium text-zinc-400 mb-1">
+                  <label htmlFor={formatId} className="block text-[11px] font-bold text-[var(--text-secondary-ink)] mb-1">
                     Content Format
                   </label>
                   <select
                     id={formatId}
                     value={contentFormat}
                     onChange={(e) => setContentFormat(e.target.value as ContentFormat)}
-                    className="w-full px-2.5 py-1.5 bg-zinc-900 border border-zinc-800 rounded text-zinc-200 focus:outline-none focus:border-zinc-600"
+                    className="cf-input w-full px-2.5 py-1.5 text-xs cursor-pointer"
                   >
                     <option value="long_form">Long-form Video (8m - 15m)</option>
                     <option value="shorts">YouTube Shorts (&lt;60s)</option>
@@ -498,13 +493,13 @@ export const VideoIdeasPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-medium text-zinc-400 mb-1">
+                  <label className="block text-[11px] font-bold text-[var(--text-secondary-ink)] mb-1">
                     Platform
                   </label>
                   <select
                     value={platform}
                     onChange={(e) => setPlatform(e.target.value)}
-                    className="w-full px-2.5 py-1.5 bg-zinc-900 border border-zinc-800 rounded text-zinc-200 focus:outline-none focus:border-zinc-600"
+                    className="cf-input w-full px-2.5 py-1.5 text-xs cursor-pointer"
                   >
                     <option value="YouTube">YouTube</option>
                     <option value="Shorts">YouTube Shorts</option>
@@ -513,14 +508,14 @@ export const VideoIdeasPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor={toneId} className="block text-[11px] font-medium text-zinc-400 mb-1">
+                  <label htmlFor={toneId} className="block text-[11px] font-bold text-[var(--text-secondary-ink)] mb-1">
                     Delivery Tone
                   </label>
                   <select
                     id={toneId}
                     value={tone}
                     onChange={(e) => setTone(e.target.value)}
-                    className="w-full px-2.5 py-1.5 bg-zinc-900 border border-zinc-800 rounded text-zinc-200 focus:outline-none focus:border-zinc-600"
+                    className="cf-input w-full px-2.5 py-1.5 text-xs cursor-pointer"
                   >
                     <option value="">Auto (Natural for topic)</option>
                     <option value="Conversational & Insightful">Conversational & Insightful</option>
@@ -532,7 +527,7 @@ export const VideoIdeasPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor={goalsId} className="block text-[11px] font-medium text-zinc-400 mb-1">
+                  <label htmlFor={goalsId} className="block text-[11px] font-bold text-[var(--text-secondary-ink)] mb-1">
                     Content Goals
                   </label>
                   <input
@@ -541,12 +536,12 @@ export const VideoIdeasPage: React.FC = () => {
                     value={contentGoals}
                     onChange={(e) => setContentGoals(e.target.value)}
                     placeholder="e.g. Audience Growth, Entertainment, Tutorials (Optional)"
-                    className="w-full px-2.5 py-1.5 bg-zinc-900 border border-zinc-800 rounded text-zinc-200 focus:outline-none focus:border-zinc-600"
+                    className="cf-input w-full px-2.5 py-1.5 text-xs"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor={languageId} className="block text-[11px] font-medium text-zinc-400 mb-1">
+                  <label htmlFor={languageId} className="block text-[11px] font-bold text-[var(--text-secondary-ink)] mb-1">
                     Language
                   </label>
                   <input
@@ -554,7 +549,7 @@ export const VideoIdeasPage: React.FC = () => {
                     type="text"
                     value={language}
                     onChange={(e) => setLanguage(e.target.value)}
-                    className="w-full px-2.5 py-1.5 bg-zinc-900 border border-zinc-800 rounded text-zinc-200 focus:outline-none focus:border-zinc-600"
+                    className="cf-input w-full px-2.5 py-1.5 text-xs"
                   />
                 </div>
               </div>
@@ -577,14 +572,14 @@ export const VideoIdeasPage: React.FC = () => {
               {[1, 2, 3, 4].map((n) => (
                 <div
                   key={n}
-                  className="p-5 rounded-lg bg-[#141418] border border-white/[0.06] animate-pulse space-y-3"
+                  className="cf-card p-5 animate-pulse space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="h-5 w-28 bg-zinc-800 rounded" />
-                    <div className="h-4 w-48 bg-zinc-800 rounded" />
+                    <div className="h-5 w-28 bg-[var(--surface-paper)] rounded-full" />
+                    <div className="h-4 w-48 bg-[var(--surface-paper)] rounded-full" />
                   </div>
-                  <div className="h-6 w-3/4 bg-zinc-800 rounded" />
-                  <div className="h-12 w-full bg-zinc-900 rounded" />
+                  <div className="h-6 w-3/4 bg-[var(--surface-paper)] rounded-lg" />
+                  <div className="h-12 w-full bg-[var(--surface-paper)] rounded-lg" />
                 </div>
               ))}
             </div>
@@ -593,12 +588,12 @@ export const VideoIdeasPage: React.FC = () => {
           {/* Generated Ideas List */}
           {!isGeneratingIdeas && generatedIdeas.length > 0 && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between text-xs text-zinc-400 px-1">
+              <div className="flex items-center justify-between text-xs text-[var(--text-muted)] px-1">
                 <span>
-                  Showing {generatedIdeas.length} concepts for{' '}
-                  <strong className="text-zinc-200">"{topic}"</strong>
+                  Showing <span className="font-mono font-bold text-[var(--text-ink)]">{generatedIdeas.length}</span> concepts for{' '}
+                  <strong className="text-[var(--text-ink)] font-sora">"{topic}"</strong>
                 </span>
-                <span className="text-zinc-500 font-mono text-[11px]">
+                <span className="text-[var(--text-muted)] font-mono text-[11px]">
                   Estimated Heuristic Appeal Scores
                 </span>
               </div>
@@ -612,77 +607,77 @@ export const VideoIdeasPage: React.FC = () => {
                   return (
                     <div
                       key={idx}
-                      className="p-5 rounded-lg bg-[#141418] border border-white/[0.06] hover:border-zinc-700/80 transition-all space-y-3.5 group shadow-xs"
+                      className="cf-card p-5 space-y-3.5 group hover:-translate-y-0.5 transition-all"
                     >
                       {/* Top Metric Row */}
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span
-                            className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold"
+                            className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--surface-paper)] text-[var(--accent-text)] border border-[var(--border-line)] font-bold"
                             title="Heuristic score based on topic appeal, title curiosity, and clear audience intent. This is an AI estimate, not a guaranteed YouTube ranking."
                           >
                             EST. APPEAL {idea.estimatedScore}/100
                           </span>
-                          <span className="text-xs text-zinc-400 font-medium">
+                          <span className="text-xs text-[var(--text-secondary-ink)] font-medium">
                             {idea.angle}
                           </span>
-                          <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-zinc-800/80 text-zinc-400 border border-zinc-700/60">
+                          <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded-full bg-[var(--surface-paper)] text-[var(--text-muted)] border border-[var(--border-line)]">
                             {idea.contentFormat === 'shorts' ? 'Shorts' : 'Long-form'}
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-2 text-[11px] text-zinc-400">
-                          <span className="text-zinc-500">Audience:</span>
-                          <span className="text-zinc-300 font-medium">{idea.targetAudience}</span>
+                        <div className="flex items-center gap-2 text-[11px] text-[var(--text-muted)]">
+                          <span>Audience:</span>
+                          <span className="text-[var(--text-ink)] font-bold">{idea.targetAudience}</span>
                         </div>
                       </div>
 
                       {/* Video Title */}
-                      <div className="text-base font-semibold text-zinc-100 group-hover:text-white leading-snug">
+                      <div className="text-base font-bold font-sora text-[var(--text-ink)] group-hover:text-[var(--accent-red)] leading-snug transition-colors">
                         {idea.title}
                       </div>
 
                       {/* Concept Summary */}
-                      <p className="text-xs text-zinc-300 leading-relaxed bg-zinc-900/60 p-3 rounded border border-zinc-800/70">
+                      <p className="text-xs text-[var(--text-secondary-ink)] leading-relaxed bg-[var(--surface-paper)] p-3 rounded-xl border border-[var(--border-line)]">
                         {idea.summary}
                       </p>
 
                       {/* Hook & Keywords Row */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                         {/* Hook */}
-                        <div className="p-2.5 rounded bg-zinc-900/40 border border-zinc-800/60 space-y-1">
+                        <div className="p-3 rounded-xl bg-[var(--surface-paper)] border border-[var(--border-line)] space-y-1">
                           <div className="flex items-center justify-between text-[11px]">
-                            <span className="text-amber-400 font-medium">5-Second Spoken Hook</span>
+                            <span className="text-[var(--accent-text)] font-bold font-mono">5-Second Spoken Hook</span>
                             <button
                               type="button"
                               onClick={() => handleCopy(idea.hook, `hook-${idx}`)}
-                              className="text-zinc-400 hover:text-zinc-200 flex items-center gap-1 cursor-pointer"
+                              className="text-[var(--text-muted)] hover:text-[var(--text-ink)] flex items-center gap-1 cursor-pointer font-mono"
                             >
                               {copiedId === `hook-${idx}` ? (
-                                <Check className="w-3 h-3 text-emerald-400" />
+                                <Check className="w-3 h-3 text-[var(--accent-red)]" />
                               ) : (
                                 <Copy className="w-3 h-3" />
                               )}
-                              <span className="text-[10px]">Copy</span>
+                              <span className="text-[10px] font-bold">Copy</span>
                             </button>
                           </div>
-                          <p className="text-zinc-200 italic font-mono text-[11px]">"{idea.hook}"</p>
+                          <p className="text-[var(--text-ink)] italic font-mono text-[11px]">"{idea.hook}"</p>
                         </div>
 
                         {/* AI Keywords */}
-                        <div className="p-2.5 rounded bg-zinc-900/40 border border-zinc-800/60 space-y-1.5">
-                          <div className="text-[11px] text-zinc-400 flex items-center justify-between">
-                            <span className="text-indigo-400 font-medium">AI Keyword Suggestions</span>
-                            <span className="text-zinc-500 text-[10px] font-mono">Creative suggestions</span>
+                        <div className="p-3 rounded-xl bg-[var(--surface-paper)] border border-[var(--border-line)] space-y-1.5">
+                          <div className="text-[11px] text-[var(--text-muted)] flex items-center justify-between">
+                            <span className="text-[var(--text-ink)] font-bold font-mono">AI Keyword Suggestions</span>
+                            <span className="text-[var(--text-muted)] text-[10px] font-mono">Creative suggestions</span>
                           </div>
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="px-1.5 py-0.5 rounded bg-indigo-950/60 border border-indigo-800/60 text-indigo-300 text-[10px] font-medium">
+                            <span className="px-1.5 py-0.5 rounded-md bg-[var(--accent-pale)] border border-[var(--accent-red)]/40 text-[var(--accent-text)] text-[10px] font-mono font-bold">
                               Primary: {idea.primaryKeyword}
                             </span>
                             {idea.relatedKeywords.map((kw, kidx) => (
                               <span
                                 key={kidx}
-                                className="px-1.5 py-0.5 rounded bg-zinc-800/80 border border-zinc-700/60 text-zinc-300 text-[10px]"
+                                className="px-1.5 py-0.5 rounded-md bg-[var(--surface-card)] border border-[var(--border-line)] text-[var(--text-secondary-ink)] text-[10px] font-mono font-medium"
                               >
                                 {kw}
                               </span>
@@ -692,8 +687,8 @@ export const VideoIdeasPage: React.FC = () => {
                       </div>
 
                       {/* Bottom Action Footer */}
-                      <div className="pt-3 border-t border-zinc-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                        <span className="text-zinc-500 font-mono text-[11px]">
+                      <div className="pt-3 border-t border-[var(--border-line)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                        <span className="text-[var(--text-muted)] font-mono text-[11px]">
                           CTA: "{idea.callToAction}"
                         </span>
 
@@ -707,11 +702,11 @@ export const VideoIdeasPage: React.FC = () => {
                                 copyKey
                               )
                             }
-                            className="px-2.5 py-1.5 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer"
+                            className="cf-btn-secondary px-2.5 py-1.5 text-xs font-semibold flex items-center gap-1.5"
                           >
                             {isCopied ? (
                               <>
-                                <Check className="w-3.5 h-3.5 text-emerald-400" />
+                                <Check className="w-3.5 h-3.5 text-[var(--accent-red)]" />
                                 <span>Copied</span>
                               </>
                             ) : (
@@ -727,9 +722,9 @@ export const VideoIdeasPage: React.FC = () => {
                             type="button"
                             onClick={() => handleSaveIdea(idea)}
                             disabled={isSavingThis}
-                            className="px-2.5 py-1.5 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                            className="cf-btn-secondary px-2.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 disabled:opacity-50"
                           >
-                            <Bookmark className="w-3.5 h-3.5 text-amber-400" />
+                            <Bookmark className="w-3.5 h-3.5 text-[var(--accent-red)]" />
                             <span>{isSavingThis ? 'Saving...' : 'Save Idea'}</span>
                           </button>
 
@@ -737,9 +732,9 @@ export const VideoIdeasPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleSendToSeoTab(idea)}
-                            className="px-2.5 py-1.5 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-indigo-300 hover:text-indigo-200 flex items-center gap-1.5 transition-colors cursor-pointer"
+                            className="cf-btn-secondary px-2.5 py-1.5 text-xs font-semibold flex items-center gap-1.5"
                           >
-                            <Wand2 className="w-3.5 h-3.5" />
+                            <Wand2 className="w-3.5 h-3.5 text-[var(--accent-red)]" />
                             <span>Optimize SEO</span>
                           </button>
 
@@ -756,10 +751,10 @@ export const VideoIdeasPage: React.FC = () => {
                                 targetAudience: idea.targetAudience,
                               })
                             }
-                            className="px-3 py-1.5 rounded bg-zinc-100 hover:bg-zinc-200 text-zinc-950 font-medium inline-flex items-center gap-1 cursor-pointer transition-colors"
+                            className="cf-btn-primary px-3 py-1.5 text-xs font-bold inline-flex items-center gap-1.5"
                           >
                             <span>Draft in Script Studio</span>
-                            <ArrowUpRight className="w-3.5 h-3.5" />
+                            <ArrowUpRight className="w-3.5 h-3.5 text-white" />
                           </button>
                         </div>
                       </div>
@@ -769,7 +764,7 @@ export const VideoIdeasPage: React.FC = () => {
               </div>
 
               {ideasDisclaimer && (
-                <p className="text-[11px] text-zinc-500 font-mono text-center pt-2">
+                <p className="text-[11px] text-[var(--text-muted)] font-mono text-center pt-2">
                   * {ideasDisclaimer}
                 </p>
               )}
@@ -778,14 +773,14 @@ export const VideoIdeasPage: React.FC = () => {
 
           {/* Empty State before first generation */}
           {!isGeneratingIdeas && generatedIdeas.length === 0 && (
-            <div className="p-12 rounded-lg bg-[#141418] border border-white/[0.06] text-center space-y-3">
-              <div className="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 mx-auto flex items-center justify-center text-zinc-400">
-                <Sparkles className="w-5 h-5 text-amber-400" />
+            <div className="cf-card p-12 text-center space-y-3">
+              <div className="w-10 h-10 rounded-full bg-[var(--surface-paper)] border border-[var(--border-line)] mx-auto flex items-center justify-center text-[var(--accent-red)]">
+                <Sparkles className="w-5 h-5" />
               </div>
-              <h3 className="text-sm font-semibold text-zinc-100">Ready to discover your next breakout video?</h3>
-              <p className="text-xs text-zinc-400 max-w-md mx-auto leading-relaxed">
+              <h3 className="text-sm font-bold font-sora text-[var(--text-ink)]">Ready to discover your next breakout video?</h3>
+              <p className="text-xs text-[var(--text-muted)] max-w-md mx-auto leading-relaxed">
                 Enter your niche or seed topic above and click <strong>Generate Concepts</strong>.
-                Gemini will craft multi-angle ideas with hooks, keyword suggestions, and estimated appeal heuristics.
+                The assistant will craft multi-angle ideas with hooks, keyword suggestions, and estimated appeal heuristics.
               </p>
             </div>
           )}
@@ -800,23 +795,23 @@ export const VideoIdeasPage: React.FC = () => {
           {/* SEO Input Form */}
           <form
             onSubmit={handleGenerateSeo}
-            className="p-5 rounded-lg bg-[#141418] border border-white/[0.06] space-y-4 shadow-sm"
+            className="cf-card p-5 space-y-4"
           >
-            <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border-line)]">
               <div className="flex items-center gap-2">
-                <Wand2 className="w-4 h-4 text-indigo-400" />
-                <h3 className="text-xs font-semibold text-zinc-200 uppercase tracking-wider">
+                <Wand2 className="w-4 h-4 text-[var(--accent-red)]" />
+                <h3 className="text-xs font-bold text-[var(--text-ink)] uppercase font-mono tracking-wider">
                   Generate Complete YouTube SEO Kit
                 </h3>
               </div>
-              <span className="text-[11px] text-zinc-500 font-mono">
+              <span className="text-[11px] text-[var(--text-muted)] font-mono">
                 Optimizes Title, Description, Tags, and Thumbnail Text
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               <div className="space-y-1">
-                <label htmlFor={seoTitleId} className="block font-medium text-zinc-300">
+                <label htmlFor={seoTitleId} className="block font-bold text-[var(--text-secondary-ink)]">
                   Video Title or Working Headline *
                 </label>
                 <input
@@ -826,12 +821,12 @@ export const VideoIdeasPage: React.FC = () => {
                   onChange={(e) => setSeoTitle(e.target.value)}
                   placeholder="e.g. Why SQLite is the Best Database for Local AI"
                   disabled={isGeneratingSeo}
-                  className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  className="cf-input w-full px-3 py-2 text-xs"
                 />
               </div>
 
               <div className="space-y-1">
-                <label htmlFor={seoTopicId} className="block font-medium text-zinc-300">
+                <label htmlFor={seoTopicId} className="block font-bold text-[var(--text-secondary-ink)]">
                   Topic / Seed Keyword
                 </label>
                 <input
@@ -841,29 +836,29 @@ export const VideoIdeasPage: React.FC = () => {
                   onChange={(e) => setSeoTopic(e.target.value)}
                   placeholder="e.g. SQLite AI Agents, Local RAG"
                   disabled={isGeneratingSeo}
-                  className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  className="cf-input w-full px-3 py-2 text-xs"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="block font-medium text-zinc-300">Target Audience Persona</label>
+                <label className="block font-bold text-[var(--text-secondary-ink)]">Target Audience Persona</label>
                 <input
                   type="text"
                   value={seoAudience}
                   onChange={(e) => setSeoAudience(e.target.value)}
                   placeholder="e.g. Senior Software Engineers"
                   disabled={isGeneratingSeo}
-                  className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  className="cf-input w-full px-3 py-2 text-xs"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="block font-medium text-zinc-300">Content Format</label>
+                <label className="block font-bold text-[var(--text-secondary-ink)]">Content Format</label>
                 <select
                   value={seoFormat}
                   onChange={(e) => setSeoFormat(e.target.value)}
                   disabled={isGeneratingSeo}
-                  className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  className="cf-input w-full px-3 py-2 text-xs cursor-pointer"
                 >
                   <option value="long_form">Long-form Video</option>
                   <option value="shorts">YouTube Shorts</option>
@@ -875,16 +870,16 @@ export const VideoIdeasPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isGeneratingSeo}
-                className="px-4 py-2 rounded-md bg-zinc-100 hover:bg-zinc-200 disabled:opacity-50 text-zinc-950 text-xs font-medium transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed"
+                className="cf-btn-primary px-4 py-2 text-xs font-bold shrink-0 flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isGeneratingSeo ? (
                   <>
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin text-white" />
                     <span>Generating SEO Kit...</span>
                   </>
                 ) : (
                   <>
-                    <Wand2 className="w-3.5 h-3.5" />
+                    <Wand2 className="w-3.5 h-3.5 text-white" />
                     <span>Generate SEO Kit</span>
                   </>
                 )}
@@ -904,9 +899,9 @@ export const VideoIdeasPage: React.FC = () => {
 
           {/* Loading Indicator */}
           {isGeneratingSeo && (
-            <div className="p-8 rounded-lg bg-[#141418] border border-white/[0.06] text-center space-y-3">
-              <RefreshCw className="w-6 h-6 text-indigo-400 animate-spin mx-auto" />
-              <p className="text-xs text-zinc-300">Analyzing keyword search intent and structuring video metadata...</p>
+            <div className="cf-card p-8 text-center space-y-3">
+              <RefreshCw className="w-6 h-6 text-[var(--accent-red)] animate-spin mx-auto" />
+              <p className="text-xs text-[var(--text-muted)] font-mono">Analyzing keyword search intent and structuring video metadata...</p>
             </div>
           )}
 
@@ -914,16 +909,16 @@ export const VideoIdeasPage: React.FC = () => {
           {!isGeneratingSeo && seoResult && (
             <div className="space-y-6">
               {/* Score Header */}
-              <div className="p-4 rounded-lg bg-[#141418] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="cf-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="px-3 py-1.5 rounded-md bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 font-mono font-bold text-sm">
+                  <div className="px-3 py-1.5 rounded-full bg-[var(--surface-paper)] border border-[var(--border-line)] text-[var(--accent-text)] font-mono font-bold text-sm">
                     SEO HEURISTIC SCORE: {seoResult.estimatedSeoScore}/100
                   </div>
                   <div>
-                    <div className="text-xs font-medium text-zinc-200">
+                    <div className="text-xs font-bold font-sora text-[var(--text-ink)]">
                       Algorithmic Metadata Optimization
                     </div>
-                    <div className="text-[11px] text-zinc-400">{seoResult.scoreExplanation}</div>
+                    <div className="text-[11px] text-[var(--text-muted)] font-mono">{seoResult.scoreExplanation}</div>
                   </div>
                 </div>
 
@@ -935,10 +930,10 @@ export const VideoIdeasPage: React.FC = () => {
                       'seo-all'
                     )
                   }
-                  className="px-3 py-1.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
+                  className="cf-btn-secondary px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 shrink-0"
                 >
                   {copiedId === 'seo-all' ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-[var(--accent-red)]" />
                   ) : (
                     <Copy className="w-3.5 h-3.5" />
                   )}
@@ -947,39 +942,39 @@ export const VideoIdeasPage: React.FC = () => {
               </div>
 
               {/* Title Variations */}
-              <div className="p-5 rounded-lg bg-[#141418] border border-white/[0.06] space-y-3">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-semibold text-zinc-200 uppercase tracking-wider flex items-center gap-2">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <div className="cf-card p-5 space-y-3">
+                <div className="flex items-center justify-between border-b border-[var(--border-line)] pb-2.5">
+                  <h4 className="text-xs font-bold font-mono text-[var(--text-ink)] uppercase tracking-wider flex items-center gap-2">
+                    <Sparkles className="w-3.5 h-3.5 text-[var(--accent-red)]" />
                     <span>Title Variations & Psychological Angles</span>
                   </h4>
-                  <span className="text-[11px] text-zinc-500 font-mono">Click to copy title</span>
+                  <span className="text-[11px] text-[var(--text-muted)] font-mono">Click to copy title</span>
                 </div>
 
                 <div className="space-y-2">
                   {seoResult.titleVariations.map((tv, idx) => (
                     <div
                       key={idx}
-                      className="p-3 rounded bg-zinc-900 border border-zinc-800/80 hover:border-zinc-700 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                      className="cf-card p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:border-[var(--accent-red)] transition-colors"
                     >
                       <div className="space-y-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 border border-zinc-700 uppercase">
+                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-[var(--surface-paper)] text-[var(--text-muted)] border border-[var(--border-line)] uppercase font-semibold">
                             {tv.style}
                           </span>
-                          <span className="text-xs font-medium text-zinc-100 truncate">{tv.title}</span>
+                          <span className="text-xs font-bold font-sora text-[var(--text-ink)] truncate">{tv.title}</span>
                         </div>
-                        <p className="text-[11px] text-zinc-400">{tv.rationale}</p>
+                        <p className="text-[11px] text-[var(--text-muted)]">{tv.rationale}</p>
                       </div>
 
                       <div className="flex items-center gap-2 shrink-0">
                         <button
                           type="button"
                           onClick={() => handleCopy(tv.title, `tv-${idx}`)}
-                          className="px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-medium flex items-center gap-1 cursor-pointer"
+                          className="cf-btn-secondary px-2.5 py-1 text-xs font-semibold flex items-center gap-1"
                         >
                           {copiedId === `tv-${idx}` ? (
-                            <Check className="w-3 h-3 text-emerald-400" />
+                            <Check className="w-3 h-3 text-[var(--accent-red)]" />
                           ) : (
                             <Copy className="w-3 h-3" />
                           )}
@@ -996,10 +991,10 @@ export const VideoIdeasPage: React.FC = () => {
                               format: seoFormat,
                             });
                           }}
-                          className="px-2.5 py-1 rounded bg-zinc-100 hover:bg-zinc-200 text-zinc-950 text-xs font-medium flex items-center gap-1 cursor-pointer"
+                          className="cf-btn-primary px-2.5 py-1 text-xs font-bold flex items-center gap-1"
                         >
                           <span>Draft</span>
-                          <ArrowUpRight className="w-3 h-3" />
+                          <ArrowUpRight className="w-3 h-3 text-white" />
                         </button>
                       </div>
                     </div>
@@ -1008,13 +1003,13 @@ export const VideoIdeasPage: React.FC = () => {
               </div>
 
               {/* Thumbnail Text Suggestions */}
-              <div className="p-5 rounded-lg bg-[#141418] border border-white/[0.06] space-y-3">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-semibold text-zinc-200 uppercase tracking-wider flex items-center gap-2">
-                    <Tag className="w-3.5 h-3.5 text-emerald-400" />
+              <div className="cf-card p-5 space-y-3">
+                <div className="flex items-center justify-between border-b border-[var(--border-line)] pb-2.5">
+                  <h4 className="text-xs font-bold font-mono text-[var(--text-ink)] uppercase tracking-wider flex items-center gap-2">
+                    <Tag className="w-3.5 h-3.5 text-[var(--accent-red)]" />
                     <span>Thumbnail Text Hooks (2-4 Words Max)</span>
                   </h4>
-                  <span className="text-[11px] text-zinc-500 font-mono">
+                  <span className="text-[11px] text-[var(--text-muted)] font-mono">
                     High contrast on-screen text cues
                   </span>
                 </div>
@@ -1023,17 +1018,17 @@ export const VideoIdeasPage: React.FC = () => {
                   {seoResult.thumbnailTextSuggestions.map((thumbText, idx) => (
                     <div
                       key={idx}
-                      className="px-3 py-1.5 rounded bg-zinc-900 border border-zinc-700 text-zinc-100 font-mono font-bold text-xs flex items-center gap-2"
+                      className="px-3 py-1.5 rounded-full bg-[var(--surface-paper)] border border-[var(--border-line)] text-[var(--text-ink)] font-mono font-bold text-xs flex items-center gap-2"
                     >
                       <span>"{thumbText}"</span>
                       <button
                         type="button"
                         onClick={() => handleCopy(thumbText, `thumb-${idx}`)}
-                        className="text-zinc-400 hover:text-white cursor-pointer"
+                        className="text-[var(--text-muted)] hover:text-[var(--text-ink)] cursor-pointer"
                         title="Copy text"
                       >
                         {copiedId === `thumb-${idx}` ? (
-                          <Check className="w-3 h-3 text-emerald-400" />
+                          <Check className="w-3 h-3 text-[var(--accent-red)]" />
                         ) : (
                           <Copy className="w-3 h-3" />
                         )}
@@ -1046,18 +1041,18 @@ export const VideoIdeasPage: React.FC = () => {
               {/* Description & Optimization Rationale */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* Description Textarea */}
-                <div className="lg:col-span-2 p-5 rounded-lg bg-[#141418] border border-white/[0.06] space-y-3">
-                  <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-semibold text-zinc-200 uppercase tracking-wider">
+                <div className="lg:col-span-2 cf-card p-5 space-y-3">
+                  <div className="flex items-center justify-between border-b border-[var(--border-line)] pb-2.5">
+                    <h4 className="text-xs font-bold font-mono text-[var(--text-ink)] uppercase tracking-wider">
                       Structured YouTube Description
                     </h4>
                     <button
                       type="button"
                       onClick={() => handleCopy(editableDescription, 'desc')}
-                      className="text-xs text-zinc-400 hover:text-white flex items-center gap-1 cursor-pointer"
+                      className="cf-btn-secondary text-xs px-2 py-1 flex items-center gap-1"
                     >
                       {copiedId === 'desc' ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <Check className="w-3.5 h-3.5 text-[var(--accent-red)]" />
                       ) : (
                         <Copy className="w-3.5 h-3.5" />
                       )}
@@ -1069,9 +1064,9 @@ export const VideoIdeasPage: React.FC = () => {
                     rows={12}
                     value={editableDescription}
                     onChange={(e) => setEditableDescription(e.target.value)}
-                    className="w-full p-3 bg-zinc-900 border border-zinc-800 rounded text-xs text-zinc-200 font-mono leading-relaxed focus:outline-none focus:border-zinc-600"
+                    className="cf-input w-full p-3 text-xs font-mono leading-relaxed resize-y"
                   />
-                  <p className="text-[11px] text-zinc-500">
+                  <p className="text-[11px] text-[var(--text-muted)] font-mono">
                     * YouTube displays the first 2 lines in search snippets. Place your primary hook and keywords at the top.
                   </p>
                 </div>
@@ -1079,16 +1074,16 @@ export const VideoIdeasPage: React.FC = () => {
                 {/* Keywords & Tags Breakdown */}
                 <div className="space-y-4">
                   {/* Tags */}
-                  <div className="p-4 rounded-lg bg-[#141418] border border-white/[0.06] space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-medium text-zinc-200">Recommended Tags</span>
+                  <div className="cf-card p-4 space-y-2">
+                    <div className="flex items-center justify-between border-b border-[var(--border-line)] pb-1.5">
+                      <span className="text-xs font-bold text-[var(--text-ink)] font-sora">Recommended Tags</span>
                       <button
                         type="button"
                         onClick={() => handleCopy(seoResult.tags.join(', '), 'tags')}
-                        className="text-[11px] text-zinc-400 hover:text-white flex items-center gap-1 cursor-pointer"
+                        className="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-ink)] font-mono font-medium flex items-center gap-1 cursor-pointer"
                       >
                         {copiedId === 'tags' ? (
-                          <Check className="w-3 h-3 text-emerald-400" />
+                          <Check className="w-3 h-3 text-[var(--accent-red)]" />
                         ) : (
                           <Copy className="w-3 h-3" />
                         )}
@@ -1099,7 +1094,7 @@ export const VideoIdeasPage: React.FC = () => {
                       {seoResult.tags.map((t, idx) => (
                         <span
                           key={idx}
-                          className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-[11px] text-zinc-300"
+                          className="px-2 py-0.5 rounded-full bg-[var(--surface-paper)] border border-[var(--border-line)] text-[11px] font-mono text-[var(--text-secondary-ink)]"
                         >
                           {t}
                         </span>
@@ -1108,16 +1103,16 @@ export const VideoIdeasPage: React.FC = () => {
                   </div>
 
                   {/* Hashtags */}
-                  <div className="p-4 rounded-lg bg-[#141418] border border-white/[0.06] space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-medium text-zinc-200">Hashtags</span>
+                  <div className="cf-card p-4 space-y-2">
+                    <div className="flex items-center justify-between border-b border-[var(--border-line)] pb-1.5">
+                      <span className="text-xs font-bold text-[var(--text-ink)] font-sora">Hashtags</span>
                       <button
                         type="button"
                         onClick={() => handleCopy(seoResult.hashtags.join(' '), 'hashtags')}
-                        className="text-[11px] text-zinc-400 hover:text-white flex items-center gap-1 cursor-pointer"
+                        className="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-ink)] font-mono font-medium flex items-center gap-1 cursor-pointer"
                       >
                         {copiedId === 'hashtags' ? (
-                          <Check className="w-3 h-3 text-emerald-400" />
+                          <Check className="w-3 h-3 text-[var(--accent-red)]" />
                         ) : (
                           <Copy className="w-3 h-3" />
                         )}
@@ -1128,7 +1123,7 @@ export const VideoIdeasPage: React.FC = () => {
                       {seoResult.hashtags.map((h, idx) => (
                         <span
                           key={idx}
-                          className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-[11px] text-indigo-400 font-mono"
+                          className="px-2 py-0.5 rounded-full bg-[var(--accent-pale)] border border-[var(--accent-red)]/30 text-[11px] text-[var(--accent-text)] font-mono font-bold"
                         >
                           {h}
                         </span>
@@ -1137,9 +1132,9 @@ export const VideoIdeasPage: React.FC = () => {
                   </div>
 
                   {/* Optimization Rationale */}
-                  <div className="p-4 rounded-lg bg-[#141418] border border-white/[0.06] space-y-1.5">
-                    <span className="text-xs font-medium text-zinc-200">Strategy Rationale</span>
-                    <p className="text-[11px] text-zinc-400 leading-relaxed">
+                  <div className="cf-card p-4 space-y-1.5">
+                    <span className="text-xs font-bold text-[var(--text-ink)] font-sora">Strategy Rationale</span>
+                    <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
                       {seoResult.optimizationRationale}
                     </p>
                   </div>
@@ -1147,7 +1142,7 @@ export const VideoIdeasPage: React.FC = () => {
               </div>
 
               {seoResult.disclaimer && (
-                <p className="text-[11px] text-zinc-500 font-mono text-center">
+                <p className="text-[11px] text-[var(--text-muted)] font-mono text-center">
                   * {seoResult.disclaimer}
                 </p>
               )}
@@ -1162,16 +1157,14 @@ export const VideoIdeasPage: React.FC = () => {
       {activeTab === 'saved' && (
         <div className="space-y-6">
           {/* Controls Bar */}
-          <div className="p-4 rounded-lg bg-[#141418] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="cf-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setSavedFilter('all')}
                 className={cn(
-                  'px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer',
-                  savedFilter === 'all'
-                    ? 'bg-zinc-800 text-zinc-100'
-                    : 'text-zinc-400 hover:text-zinc-200'
+                  'cf-btn-secondary px-3 py-1.5 text-xs font-bold',
+                  savedFilter === 'all' && 'cf-selected'
                 )}
               >
                 All Saved ({savedIdeas.length})
@@ -1180,25 +1173,23 @@ export const VideoIdeasPage: React.FC = () => {
                 type="button"
                 onClick={() => setSavedFilter('favorites')}
                 className={cn(
-                  'px-3 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-1 cursor-pointer',
-                  savedFilter === 'favorites'
-                    ? 'bg-zinc-800 text-amber-400'
-                    : 'text-zinc-400 hover:text-zinc-200'
+                  'cf-btn-secondary px-3 py-1.5 text-xs font-bold flex items-center gap-1',
+                  savedFilter === 'favorites' && 'cf-selected'
                 )}
               >
-                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                <Star className="w-3.5 h-3.5 fill-[var(--accent-red)] text-[var(--accent-red)]" />
                 <span>Favorites</span>
               </button>
             </div>
 
             <div className="relative w-full sm:w-64">
-              <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={savedSearchQuery}
                 onChange={(e) => setSavedSearchQuery(e.target.value)}
                 placeholder="Search saved ideas..."
-                className="w-full pl-8 pr-3 py-1.5 bg-zinc-900 border border-zinc-800 rounded text-xs text-zinc-200 focus:outline-none focus:border-zinc-700"
+                className="cf-input w-full pl-8 pr-3 py-1.5 text-xs font-sans"
               />
             </div>
           </div>
@@ -1217,7 +1208,7 @@ export const VideoIdeasPage: React.FC = () => {
           {isLoadingSaved && (
             <div className="space-y-3">
               {[1, 2, 3].map((n) => (
-                <div key={n} className="p-4 rounded-lg bg-[#141418] border border-white/[0.06] animate-pulse h-24" />
+                <div key={n} className="cf-card p-4 animate-pulse h-24" />
               ))}
             </div>
           )}
@@ -1228,48 +1219,48 @@ export const VideoIdeasPage: React.FC = () => {
               {savedIdeas.map((saved) => (
                 <div
                   key={saved.id}
-                  className="p-5 rounded-lg bg-[#141418] border border-white/[0.06] hover:border-zinc-700/80 transition-all space-y-3"
+                  className="cf-card p-5 hover:border-[var(--accent-red)] transition-all space-y-3"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => handleToggleFavorite(saved)}
-                        className="text-zinc-500 hover:text-amber-400 cursor-pointer"
+                        className="text-[var(--text-muted)] hover:text-[var(--accent-red)] cursor-pointer transition-colors"
                         title={saved.isFavorite ? 'Unfavorite' : 'Mark as favorite'}
                       >
                         <Star
                           className={cn(
                             'w-4 h-4',
-                            saved.isFavorite ? 'fill-amber-400 text-amber-400' : 'text-zinc-600'
+                            saved.isFavorite ? 'fill-[var(--accent-red)] text-[var(--accent-red)]' : 'text-[var(--text-muted)]'
                           )}
                         />
                       </button>
 
-                      <div className="text-sm font-semibold text-zinc-100">{saved.title}</div>
+                      <div className="text-sm font-bold font-sora text-[var(--text-ink)]">{saved.title}</div>
                     </div>
 
-                    <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
+                    <div className="flex items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
                       {saved.estimatedScore && (
-                        <span className="text-emerald-400">SCORE: {saved.estimatedScore}/100</span>
+                        <span className="text-[var(--accent-text)] font-bold">SCORE: {saved.estimatedScore}/100</span>
                       )}
-                      <span className="text-zinc-500">|</span>
+                      <span>|</span>
                       <span>{new Date(saved.createdAt).toLocaleDateString()}</span>
                     </div>
                   </div>
 
                   {saved.summary && (
-                    <p className="text-xs text-zinc-300 leading-relaxed">{saved.summary}</p>
+                    <p className="text-xs text-[var(--text-secondary-ink)] leading-relaxed">{saved.summary}</p>
                   )}
 
                   {saved.hook && (
-                    <div className="p-2 rounded bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-zinc-300">
+                    <div className="p-2.5 rounded-xl bg-[var(--surface-paper)] border border-[var(--border-line)] text-[11px] font-mono text-[var(--text-ink)]">
                       Hook: "{saved.hook}"
                     </div>
                   )}
 
-                  <div className="pt-2 border-t border-zinc-800/60 flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-2 text-zinc-500 text-[11px]">
+                  <div className="pt-2 border-t border-[var(--border-line)] flex items-center justify-between text-xs">
+                    <div className="flex items-center gap-2 text-[var(--text-muted)] font-mono text-[11px]">
                       <span>Format: {saved.contentFormat}</span>
                       {saved.primaryKeyword && <span>• Keyword: {saved.primaryKeyword}</span>}
                     </div>
@@ -1283,7 +1274,7 @@ export const VideoIdeasPage: React.FC = () => {
                           setSeoSummary(saved.summary || '');
                           setActiveTab('seo');
                         }}
-                        className="px-2.5 py-1 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-indigo-300 text-xs font-medium cursor-pointer"
+                        className="cf-btn-secondary px-2.5 py-1 text-xs font-semibold"
                       >
                         SEO Kit
                       </button>
@@ -1300,16 +1291,16 @@ export const VideoIdeasPage: React.FC = () => {
                             targetAudience: saved.targetAudience || undefined,
                           })
                         }
-                        className="px-2.5 py-1 rounded bg-zinc-100 hover:bg-zinc-200 text-zinc-950 text-xs font-medium flex items-center gap-1 cursor-pointer"
+                        className="cf-btn-primary px-2.5 py-1 text-xs font-bold flex items-center gap-1"
                       >
                         <span>Draft in Script Studio</span>
-                        <ArrowUpRight className="w-3 h-3" />
+                        <ArrowUpRight className="w-3 h-3 text-white" />
                       </button>
 
                       <button
                         type="button"
                         onClick={() => handleDeleteSavedIdea(saved.id)}
-                        className="p-1 rounded text-zinc-500 hover:text-rose-400 cursor-pointer transition-colors"
+                        className="cf-btn-secondary p-1.5 text-[var(--accent-text)] hover:bg-[var(--accent-pale)]"
                         title="Delete saved idea"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -1323,10 +1314,10 @@ export const VideoIdeasPage: React.FC = () => {
 
           {/* Empty Saved Ideas */}
           {!isLoadingSaved && savedIdeas.length === 0 && (
-            <div className="p-12 rounded-lg bg-[#141418] border border-white/[0.06] text-center space-y-3">
-              <FolderOpen className="w-8 h-8 text-zinc-600 mx-auto" />
-              <h3 className="text-sm font-semibold text-zinc-200">No saved ideas yet</h3>
-              <p className="text-xs text-zinc-400 max-w-sm mx-auto">
+            <div className="cf-card p-12 text-center space-y-3">
+              <FolderOpen className="w-8 h-8 text-[var(--text-muted)] mx-auto" />
+              <h3 className="text-sm font-bold font-sora text-[var(--text-ink)]">No saved ideas yet</h3>
+              <p className="text-xs text-[var(--text-muted)] max-w-sm mx-auto">
                 Generate concepts in the <strong>Idea Generator</strong> tab and click <strong>Save Idea</strong> to bookmark them for later filming.
               </p>
             </div>

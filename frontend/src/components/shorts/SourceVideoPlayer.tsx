@@ -19,27 +19,27 @@ export const SourceVideoPlayer: React.FC<SourceVideoPlayerProps> = ({
   const aspectRatio = job.width > 0 && job.height > 0 ? `${job.width} / ${job.height}` : '16 / 9';
 
   return (
-    <div className="p-4 rounded-lg bg-[#141418] border border-white/[0.06] space-y-3">
+    <div className="cf-card p-4 space-y-3">
       {/* File & Metadata Bar */}
-      <div className="flex items-center justify-between text-xs pb-2 border-b border-zinc-800 gap-2">
+      <div className="flex items-center justify-between text-xs pb-2 border-b border-[var(--border-line)] gap-2">
         <div
-          className="flex items-center gap-2 font-medium text-zinc-200 truncate min-w-0"
+          className="flex items-center gap-2 font-medium text-[var(--text-ink)] truncate min-w-0"
           title={job.originalFilename}
         >
-          <FileVideo className="w-4 h-4 text-emerald-400 shrink-0" />
-          <span className="truncate">{truncateFilename(job.originalFilename, 36)}</span>
+          <FileVideo className="w-4 h-4 text-[var(--accent-red)] shrink-0" />
+          <span className="truncate font-semibold">{truncateFilename(job.originalFilename, 36)}</span>
         </div>
-        <div className="flex items-center gap-3 text-[11px] font-mono text-zinc-400 shrink-0">
+        <div className="flex items-center gap-3 text-[11px] font-mono text-[var(--text-muted)] shrink-0">
           <span>{formatFileSize(job.sizeBytes)}</span>
           <span className="hidden sm:inline">
             {job.width}x{job.height}
           </span>
-          <span>{formatDuration(job.durationSeconds)}</span>
+          <span className="font-semibold text-[var(--text-secondary-ink)]">{formatDuration(job.durationSeconds)}</span>
         </div>
       </div>
 
       {/* Video Viewport Container: sized from job dimensions; portrait centered & capped at 60vh */}
-      <div className="w-full flex items-center justify-center bg-[#09090B] rounded-md border border-zinc-800 overflow-hidden">
+      <div className="w-full flex items-center justify-center bg-black/95 rounded-xl border border-[var(--border-line)] overflow-hidden">
         <div
           className={`relative flex items-center justify-center overflow-hidden ${
             isPortrait ? 'mx-auto' : 'w-full'

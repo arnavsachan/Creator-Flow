@@ -196,12 +196,12 @@ export const ChannelsPage: React.FC = () => {
   return (
     <div className="max-w-[1400px] mx-auto space-y-8">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--color-line)]">
         <div>
-          <h2 className="text-lg font-semibold text-zinc-100 tracking-tight">
+          <h2 className="text-xl font-heading font-bold text-[var(--color-ink)] tracking-tight">
             Connected Channels & OAuth Profiles
           </h2>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <p className="text-xs text-[var(--color-muted)] mt-1">
             Manage authenticated YouTube creator accounts, Google OAuth 2.0 privileges, and telemetry synchronization.
           </p>
         </div>
@@ -210,12 +210,12 @@ export const ChannelsPage: React.FC = () => {
             type="button"
             onClick={handleConnectClick}
             disabled={connecting}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-red-600 hover:bg-red-500 text-white text-xs font-medium transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+            className="cf-btn-primary !min-h-[40px] !h-10 text-xs px-4 flex items-center gap-2 font-semibold disabled:opacity-50"
           >
             {connecting ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
             ) : (
-              <Plus className="w-3.5 h-3.5" />
+              <Plus className="w-4 h-4" />
             )}
             <span>{connecting ? 'Redirecting to Google...' : 'Connect YouTube'}</span>
           </button>
@@ -225,27 +225,27 @@ export const ChannelsPage: React.FC = () => {
       {/* Notifications / Alert Banner */}
       {banner && (
         <div
-          className={`p-4 rounded-lg border flex items-start justify-between gap-3 ${
+          className={`p-4 rounded-xl border flex items-start justify-between gap-3 shadow-[var(--shadow-btn)] ${
             banner.type === 'success'
-              ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-200'
-              : 'bg-red-950/40 border-red-500/40 text-red-200'
+              ? 'bg-[var(--color-card)] border-[var(--color-line)] text-[var(--color-ink)]'
+              : 'bg-[var(--color-pale-red)] border-[var(--color-line)] text-[var(--color-ink)]'
           }`}
         >
           <div className="flex items-start gap-3">
             {banner.type === 'success' ? (
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-5 h-5 text-[var(--color-accent)] shrink-0 mt-0.5" />
             ) : (
-              <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+              <AlertCircle className="w-5 h-5 text-[var(--color-accent)] shrink-0 mt-0.5" />
             )}
             <div>
-              <div className="text-sm font-medium">{banner.title}</div>
-              <div className="text-xs opacity-90 mt-0.5">{banner.message}</div>
+              <div className="text-sm font-heading font-bold">{banner.title}</div>
+              <div className="text-xs text-[var(--color-muted)] mt-0.5">{banner.message}</div>
             </div>
           </div>
           <button
             type="button"
             onClick={() => setBanner(null)}
-            className="text-zinc-400 hover:text-zinc-200 transition-colors p-1 cursor-pointer"
+            className="text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-colors p-1 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -255,7 +255,7 @@ export const ChannelsPage: React.FC = () => {
       {/* Primary YouTube Channel Section */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
+          <h3 className="text-xs font-mono font-semibold text-[var(--color-muted)] uppercase tracking-[0.09em]">
             Live YouTube Channel (OAuth 2.0)
           </h3>
           {connectedChannel && (
@@ -265,7 +265,7 @@ export const ChannelsPage: React.FC = () => {
                   type="button"
                   onClick={handleConnectClick}
                   disabled={connecting}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-500 text-white text-xs font-medium transition-colors cursor-pointer disabled:opacity-50"
+                  className="cf-btn-primary !min-h-[36px] !h-9 text-xs px-3.5 flex items-center gap-1.5 font-semibold disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${connecting ? 'animate-spin' : ''}`} />
                   <span>{connecting ? 'Redirecting...' : 'Reconnect Channel'}</span>
@@ -275,7 +275,7 @@ export const ChannelsPage: React.FC = () => {
                   type="button"
                   onClick={handleSyncClick}
                   disabled={syncing}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-medium transition-colors cursor-pointer disabled:opacity-50"
+                  className="cf-btn-secondary !min-h-[36px] !h-9 text-xs px-3.5 flex items-center gap-1.5 font-semibold disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`} />
                   <span>{syncing ? 'Syncing...' : 'Sync Telemetry'}</span>
@@ -284,7 +284,7 @@ export const ChannelsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowDisconnectModal(true)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-red-950/60 hover:bg-red-900/60 border border-red-800/50 text-red-300 text-xs font-medium transition-colors cursor-pointer"
+                className="cf-btn-secondary !min-h-[36px] !h-9 text-xs px-3.5 flex items-center gap-1.5 font-semibold text-[var(--color-accent-text)]"
               >
                 <Unlink className="w-3.5 h-3.5" />
                 <span>Disconnect</span>
@@ -294,75 +294,75 @@ export const ChannelsPage: React.FC = () => {
         </div>
 
         {loading ? (
-          <div className="p-8 rounded-lg bg-[#141418] border border-white/[0.06] flex items-center justify-center gap-3 text-zinc-400 text-xs">
-            <Loader2 className="w-4 h-4 animate-spin text-zinc-300" />
+          <div className="cf-card p-12 flex items-center justify-center gap-3 text-[var(--color-muted)] text-xs font-mono">
+            <Loader2 className="w-4 h-4 animate-spin text-[var(--color-accent)]" />
             <span>Verifying YouTube connection status...</span>
           </div>
         ) : connectedChannel ? (
           <div
             onClick={() => setSelectedChannelId(connectedChannel.channelId)}
-            className={`p-6 rounded-lg bg-[#141418] border transition-all cursor-pointer space-y-5 ${
+            className={`cf-card p-6 cursor-pointer space-y-5 transition-all ${
               selectedChannelId === connectedChannel.channelId
-                ? 'border-emerald-500/80 bg-zinc-900/80 ring-1 ring-emerald-500/50'
-                : 'border-white/[0.08] hover:border-zinc-600'
+                ? 'ring-2 ring-[var(--color-accent)] border-[var(--color-accent)] shadow-[var(--shadow-card)]'
+                : 'hover:border-[var(--color-accent)]'
             }`}
           >
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex items-start justify-between gap-4 flex-wrap">
               <div className="flex items-center gap-4">
                 {connectedChannel.thumbnailUrl ? (
                   <img
                     src={connectedChannel.thumbnailUrl}
                     alt={connectedChannel.title}
-                    className="w-14 h-14 rounded-full border border-zinc-700 object-cover"
+                    className="w-14 h-14 rounded-full border border-[var(--color-line)] object-cover shadow-[var(--shadow-btn)]"
                   />
                 ) : (
-                  <div className="w-14 h-14 rounded-full bg-red-950/50 border border-red-700/50 flex items-center justify-center text-red-400">
+                  <div className="w-14 h-14 rounded-full bg-[var(--color-pale-red)] border border-[var(--color-line)] flex items-center justify-center text-[var(--color-accent)]">
                     <Tv className="w-7 h-7" />
                   </div>
                 )}
                 <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-base font-semibold text-zinc-100">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-base font-heading font-bold text-[var(--color-ink)]">
                       {connectedChannel.title}
                     </span>
                     {connectedChannel.status === 'expired' ? (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-950 text-amber-400 border border-amber-800/80">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--color-pale-red)] text-[var(--color-accent-text)] border border-[var(--color-line)]">
                         EXPIRED
                       </span>
                     ) : (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-950 text-emerald-400 border border-emerald-800/80">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--color-pale-red)] text-[var(--color-accent-text)] border border-[var(--color-line)]">
                         LIVE
                       </span>
                     )}
                     {selectedChannelId === connectedChannel.channelId && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-200 border border-zinc-700">
+                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[var(--color-accent)] text-white border border-[var(--color-line)]">
                         CURRENTLY ACTIVE
                       </span>
                     )}
                   </div>
-                  <div className="text-xs text-zinc-400 font-mono mt-0.5">
+                  <div className="text-xs text-[var(--color-muted)] font-mono mt-0.5">
                     {connectedChannel.customUrl || connectedChannel.channelId}
                   </div>
                 </div>
               </div>
 
               <div className="text-right text-xs">
-                <span className="text-zinc-500 block">External Channel ID</span>
-                <span className="text-zinc-300 font-mono text-[11px]">{connectedChannel.channelId}</span>
+                <span className="text-[var(--color-muted)] block font-mono text-[10px] uppercase">External Channel ID</span>
+                <span className="text-[var(--color-ink)] font-mono text-[11px] font-semibold">{connectedChannel.channelId}</span>
               </div>
             </div>
 
             {connectedChannel.status === 'expired' && (
-              <div className="p-3.5 rounded-md bg-amber-950/40 border border-amber-800/60 flex items-center justify-between gap-3 text-xs text-amber-200">
+              <div className="p-4 rounded-xl bg-[var(--color-pale-red)] border border-[var(--color-line)] flex items-center justify-between gap-3 text-xs text-[var(--color-ink)]">
                 <div className="flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
+                  <AlertCircle className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
                   <span>YouTube OAuth authorization has expired or was revoked. Reconnect your account to restore live metrics.</span>
                 </div>
                 <button
                   type="button"
                   onClick={handleConnectClick}
                   disabled={connecting}
-                  className="px-3 py-1 rounded bg-amber-600 hover:bg-amber-500 text-white font-medium shrink-0 cursor-pointer disabled:opacity-50"
+                  className="cf-btn-primary !min-h-[32px] !h-8 text-xs px-3 shrink-0 disabled:opacity-50"
                 >
                   {connecting ? 'Redirecting...' : 'Reconnect Now'}
                 </button>
@@ -370,32 +370,32 @@ export const ChannelsPage: React.FC = () => {
             )}
 
             {/* Metrics Grid */}
-            <div className="pt-4 border-t border-zinc-800 grid grid-cols-3 gap-4">
-              <div className="p-3 rounded bg-zinc-900/50 border border-white/[0.03]">
-                <div className="text-xs text-zinc-500">Subscribers</div>
-                <div className="text-base font-semibold text-zinc-100 font-mono mt-0.5">
+            <div className="pt-4 border-t border-dashed border-[var(--color-line)] grid grid-cols-3 gap-4">
+              <div className="p-3.5 rounded-xl bg-[var(--color-neutral-tint)] border border-[var(--color-line)]">
+                <div className="text-xs font-mono text-[var(--color-muted)] uppercase tracking-wider">Subscribers</div>
+                <div className="text-base font-mono font-bold text-[var(--color-ink)] tabular-nums mt-0.5">
                   {connectedChannel.subscriberCount.toLocaleString('en-US')}
                 </div>
-                <div className="text-[10px] text-zinc-500 font-sans mt-0.5">Public count</div>
+                <div className="text-[10px] text-[var(--color-muted)] font-sans mt-0.5">Public count</div>
               </div>
-              <div className="p-3 rounded bg-zinc-900/50 border border-white/[0.03]">
-                <div className="text-xs text-zinc-500">Total Uploads</div>
-                <div className="text-base font-semibold text-zinc-100 font-mono mt-0.5">
+              <div className="p-3.5 rounded-xl bg-[var(--color-neutral-tint)] border border-[var(--color-line)]">
+                <div className="text-xs font-mono text-[var(--color-muted)] uppercase tracking-wider">Total Uploads</div>
+                <div className="text-base font-mono font-bold text-[var(--color-ink)] tabular-nums mt-0.5">
                   {connectedChannel.videoCount.toLocaleString('en-US')}
                 </div>
-                <div className="text-[10px] text-zinc-500 font-sans mt-0.5">Public videos</div>
+                <div className="text-[10px] text-[var(--color-muted)] font-sans mt-0.5">Public videos</div>
               </div>
-              <div className="p-3 rounded bg-zinc-900/50 border border-white/[0.03]">
-                <div className="text-xs text-zinc-500">Total Views</div>
-                <div className="text-base font-semibold text-zinc-100 font-mono mt-0.5">
+              <div className="p-3.5 rounded-xl bg-[var(--color-neutral-tint)] border border-[var(--color-line)]">
+                <div className="text-xs font-mono text-[var(--color-muted)] uppercase tracking-wider">Total Views</div>
+                <div className="text-base font-mono font-bold text-[var(--color-ink)] tabular-nums mt-0.5">
                   {connectedChannel.viewCount.toLocaleString('en-US')}
                 </div>
-                <div className="text-[10px] text-zinc-500 font-sans mt-0.5">YouTube Data API v3</div>
+                <div className="text-[10px] text-[var(--color-muted)] font-sans mt-0.5">YouTube Data API v3</div>
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-zinc-500 pt-1">
-              <span>Status: <strong className={connectedChannel.status === 'expired' ? 'text-amber-400 font-medium' : 'text-emerald-400 font-medium'}>
+            <div className="flex items-center justify-between text-[11px] font-mono text-[var(--color-muted)] pt-1 flex-wrap gap-2">
+              <span>Status: <strong className={connectedChannel.status === 'expired' ? 'text-[var(--color-accent-text)] font-semibold' : 'text-[var(--color-accent-text)] font-semibold'}>
                 {connectedChannel.status === 'expired' ? 'Authorization Expired — Reconnect Required' : 'OAuth 2.0 Authenticated'}
               </strong></span>
               <span>
@@ -408,15 +408,15 @@ export const ChannelsPage: React.FC = () => {
             </div>
           </div>
         ) : (
-          <div className="p-8 rounded-lg bg-[#141418] border border-dashed border-zinc-700/80 text-center space-y-4">
-            <div className="w-12 h-12 rounded-full bg-red-950/40 border border-red-800/40 mx-auto flex items-center justify-center text-red-400">
-              <Tv className="w-6 h-6" />
+          <div className="cf-card p-10 border-dashed text-center space-y-4">
+            <div className="w-14 h-14 rounded-full bg-[var(--color-pale-red)] border border-[var(--color-line)] mx-auto flex items-center justify-center text-[var(--color-accent)] shadow-[var(--shadow-btn)]">
+              <Tv className="w-7 h-7" />
             </div>
             <div className="max-w-md mx-auto space-y-1">
-              <div className="text-sm font-semibold text-zinc-200">
+              <div className="text-sm font-heading font-bold text-[var(--color-ink)]">
                 No YouTube Channel Connected
               </div>
-              <p className="text-xs text-zinc-400">
+              <p className="text-xs text-[var(--color-muted)]">
                 Connect your YouTube creator account using Google OAuth 2.0 to access live telemetry, views, and audience analytics.
               </p>
             </div>
@@ -424,12 +424,12 @@ export const ChannelsPage: React.FC = () => {
               type="button"
               onClick={handleConnectClick}
               disabled={connecting}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-red-600 hover:bg-red-500 text-white text-xs font-medium transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+              className="cf-btn-primary !min-h-[44px] !h-11 text-xs px-5 inline-flex items-center gap-2 font-semibold disabled:opacity-50"
             >
               {connecting ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="w-4 h-4" />
               )}
               <span>{connecting ? 'Redirecting to Google...' : 'Connect Channel with Google'}</span>
             </button>
@@ -439,12 +439,12 @@ export const ChannelsPage: React.FC = () => {
 
       {/* Sandbox / Demo Channels Section */}
       {connectedChannel ? (
-        <div className="pt-4 border-t border-zinc-800/80">
+        <div className="pt-4 border-t border-[var(--color-line)]">
           <div className="flex items-center justify-between">
             <button
               type="button"
               onClick={() => setShowSandboxProfiles((prev) => !prev)}
-              className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors flex items-center gap-1.5 cursor-pointer font-mono"
+              className="text-xs text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-colors flex items-center gap-1.5 cursor-pointer font-mono font-semibold"
               data-testid="toggle-sandbox-profiles"
             >
               <span>
@@ -454,7 +454,7 @@ export const ChannelsPage: React.FC = () => {
               </span>
             </button>
             {showSandboxProfiles && (
-              <span className="text-[10px] text-amber-500/90 font-mono px-2 py-0.5 rounded bg-amber-950/40 border border-amber-800/40">
+              <span className="text-[10px] text-[var(--color-muted)] font-mono px-2.5 py-0.5 rounded-full bg-[var(--color-neutral-tint)] border border-[var(--color-line)] font-bold">
                 Simulated Sandbox Only
               </span>
             )}
@@ -462,7 +462,7 @@ export const ChannelsPage: React.FC = () => {
 
           {showSandboxProfiles && (
             <div className="mt-4 space-y-3" data-testid="sandbox-profiles-section">
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs text-[var(--color-muted)]">
                 These are simulated creator profiles for offline development and testing. Selecting one will temporarily switch the active workspace to simulated telemetry.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -472,46 +472,46 @@ export const ChannelsPage: React.FC = () => {
                     <div
                       key={ch.id}
                       onClick={() => setSelectedChannelId(ch.id)}
-                      className={`p-5 rounded-lg bg-[#141418] border transition-all cursor-pointer flex flex-col justify-between space-y-4 ${
+                      className={`cf-card p-5 cursor-pointer flex flex-col justify-between space-y-4 transition-all ${
                         isSelected
-                          ? 'border-zinc-500/80 bg-zinc-900/60 ring-1 ring-zinc-500/50'
-                          : 'border-white/[0.06] hover:border-zinc-700/80'
+                          ? 'ring-2 ring-[var(--color-accent)] border-[var(--color-accent)] shadow-[var(--shadow-card)]'
+                          : 'hover:border-[var(--color-accent)]'
                       }`}
                     >
                       <div className="flex items-start justify-between">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center text-zinc-300">
-                            <Tv className="w-5 h-5 text-zinc-300" />
+                          <div className="w-10 h-10 rounded-full bg-[var(--color-neutral-tint)] border border-[var(--color-line)] flex items-center justify-center text-[var(--color-ink)]">
+                            <Tv className="w-5 h-5" />
                           </div>
                           <div>
-                            <div className="text-sm font-semibold text-zinc-100 flex items-center gap-1.5">
+                            <div className="text-sm font-heading font-bold text-[var(--color-ink)] flex items-center gap-1.5">
                               {ch.name}
-                              <CheckCircle2 className="w-3.5 h-3.5 text-zinc-400" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[var(--color-accent)]" />
                             </div>
-                            <div className="text-xs text-zinc-500 font-mono">{ch.handle}</div>
+                            <div className="text-xs text-[var(--color-muted)] font-mono">{ch.handle}</div>
                           </div>
                         </div>
                         {isSelected && (
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-200 border border-zinc-700">
+                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[var(--color-accent)] text-white border border-[var(--color-line)]">
                             ACTIVE
                           </span>
                         )}
                       </div>
 
-                      <div className="pt-2 border-t border-zinc-800/80 grid grid-cols-2 gap-2 text-xs font-mono">
+                      <div className="pt-2 border-t border-dashed border-[var(--color-line)] grid grid-cols-2 gap-2 text-xs font-mono">
                         <div>
-                          <span className="text-zinc-500">Subscribers</span>
-                          <div className="text-zinc-200 font-medium">{ch.subs}</div>
+                          <span className="text-[var(--color-muted)] uppercase text-[10px]">Subscribers</span>
+                          <div className="text-[var(--color-ink)] font-bold">{ch.subs}</div>
                         </div>
                         <div>
-                          <span className="text-zinc-500">Uploads</span>
-                          <div className="text-zinc-200 font-medium">{ch.videos}</div>
+                          <span className="text-[var(--color-muted)] uppercase text-[10px]">Uploads</span>
+                          <div className="text-[var(--color-ink)] font-bold">{ch.videos}</div>
                         </div>
                       </div>
 
-                      <div className="text-[11px] text-zinc-400 flex items-center justify-between">
-                        <span className="text-amber-500/90">{ch.status}</span>
-                        <span className="text-zinc-600 font-mono text-[10px]">{ch.id}</span>
+                      <div className="text-[11px] font-mono text-[var(--color-muted)] flex items-center justify-between">
+                        <span>{ch.status}</span>
+                        <span className="text-[10px]">{ch.id}</span>
                       </div>
                     </div>
                   );
@@ -521,16 +521,16 @@ export const ChannelsPage: React.FC = () => {
           )}
         </div>
       ) : (
-        <div className="space-y-3 pt-4 border-t border-zinc-800/80" data-testid="sandbox-profiles-section">
+        <div className="space-y-3 pt-4 border-t border-[var(--color-line)]" data-testid="sandbox-profiles-section">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
+            <h3 className="text-xs font-mono font-semibold text-[var(--color-muted)] uppercase tracking-[0.09em]">
               Sample Demonstration Channels (Sandbox Testing)
             </h3>
-            <span className="text-[10px] text-amber-500/90 font-mono px-2 py-0.5 rounded bg-amber-950/40 border border-amber-800/40">
+            <span className="text-[10px] text-[var(--color-muted)] font-mono px-2.5 py-0.5 rounded-full bg-[var(--color-neutral-tint)] border border-[var(--color-line)] font-bold">
               Simulated Data Only
             </span>
           </div>
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-[var(--color-muted)]">
             No live YouTube channel connected. You can test workspace features using the simulated sample profiles below:
           </p>
 
@@ -541,46 +541,46 @@ export const ChannelsPage: React.FC = () => {
                 <div
                   key={ch.id}
                   onClick={() => setSelectedChannelId(ch.id)}
-                  className={`p-5 rounded-lg bg-[#141418] border transition-all cursor-pointer flex flex-col justify-between space-y-4 ${
+                  className={`cf-card p-5 cursor-pointer flex flex-col justify-between space-y-4 transition-all ${
                     isSelected
-                      ? 'border-zinc-500/80 bg-zinc-900/60 ring-1 ring-zinc-500/50'
-                      : 'border-white/[0.06] hover:border-zinc-700/80'
+                      ? 'ring-2 ring-[var(--color-accent)] border-[var(--color-accent)] shadow-[var(--shadow-card)]'
+                      : 'hover:border-[var(--color-accent)]'
                   }`}
                 >
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center text-zinc-300">
-                        <Tv className="w-5 h-5 text-zinc-300" />
+                      <div className="w-10 h-10 rounded-full bg-[var(--color-neutral-tint)] border border-[var(--color-line)] flex items-center justify-center text-[var(--color-ink)]">
+                        <Tv className="w-5 h-5" />
                       </div>
                       <div>
-                        <div className="text-sm font-semibold text-zinc-100 flex items-center gap-1.5">
+                        <div className="text-sm font-heading font-bold text-[var(--color-ink)] flex items-center gap-1.5">
                           {ch.name}
-                          <CheckCircle2 className="w-3.5 h-3.5 text-zinc-400" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[var(--color-accent)]" />
                         </div>
-                        <div className="text-xs text-zinc-500 font-mono">{ch.handle}</div>
+                        <div className="text-xs text-[var(--color-muted)] font-mono">{ch.handle}</div>
                       </div>
                     </div>
                     {isSelected && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-200 border border-zinc-700">
+                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[var(--color-accent)] text-white border border-[var(--color-line)]">
                         ACTIVE
                       </span>
                     )}
                   </div>
 
-                  <div className="pt-2 border-t border-zinc-800/80 grid grid-cols-2 gap-2 text-xs font-mono">
+                  <div className="pt-2 border-t border-dashed border-[var(--color-line)] grid grid-cols-2 gap-2 text-xs font-mono">
                     <div>
-                      <span className="text-zinc-500">Subscribers</span>
-                      <div className="text-zinc-200 font-medium">{ch.subs}</div>
+                      <span className="text-[var(--color-muted)] uppercase text-[10px]">Subscribers</span>
+                      <div className="text-[var(--color-ink)] font-bold">{ch.subs}</div>
                     </div>
                     <div>
-                      <span className="text-zinc-500">Uploads</span>
-                      <div className="text-zinc-200 font-medium">{ch.videos}</div>
+                      <span className="text-[var(--color-muted)] uppercase text-[10px]">Uploads</span>
+                      <div className="text-[var(--color-ink)] font-bold">{ch.videos}</div>
                     </div>
                   </div>
 
-                  <div className="text-[11px] text-zinc-400 flex items-center justify-between">
-                    <span className="text-amber-500/90">{ch.status}</span>
-                    <span className="text-zinc-600 font-mono text-[10px]">{ch.id}</span>
+                  <div className="text-[11px] font-mono text-[var(--color-muted)] flex items-center justify-between">
+                    <span>{ch.status}</span>
+                    <span className="text-[10px]">{ch.id}</span>
                   </div>
                 </div>
               );
@@ -591,23 +591,23 @@ export const ChannelsPage: React.FC = () => {
 
       {/* Disconnect Confirmation Modal */}
       {showDisconnectModal && connectedChannel && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="bg-[#18181b] border border-zinc-700 rounded-lg max-w-md w-full p-6 space-y-4 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+          <div className="cf-card max-w-md w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-full bg-red-950/60 border border-red-800/60 flex items-center justify-center text-red-400 shrink-0">
+              <div className="w-10 h-10 rounded-full bg-[var(--color-pale-red)] border border-[var(--color-line)] flex items-center justify-center text-[var(--color-accent)] shrink-0">
                 <Unlink className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-sm font-semibold text-zinc-100">
+                <h4 className="text-sm font-heading font-bold text-[var(--color-ink)]">
                   Disconnect YouTube Channel?
                 </h4>
-                <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
-                  Disconnecting <strong className="text-zinc-200">{connectedChannel.title}</strong> will revoke OAuth access tokens with Google and remove stored credentials from the server.
+                <p className="text-xs text-[var(--color-muted)] mt-1 leading-relaxed">
+                  Disconnecting <strong className="text-[var(--color-ink)]">{connectedChannel.title}</strong> will revoke OAuth access tokens with Google and remove stored credentials from the server.
                 </p>
               </div>
             </div>
 
-            <div className="p-3 rounded bg-zinc-900 border border-white/[0.04] text-[11px] text-zinc-400 space-y-1">
+            <div className="p-3.5 rounded-xl bg-[var(--color-neutral-tint)] border border-[var(--color-line)] text-[11px] text-[var(--color-muted)] space-y-1 font-mono">
               <div>• Credentials will be immediately revoked with Google.</div>
               <div>• Stored OAuth tokens are permanently deleted.</div>
               <div>• Permitted historical channel metrics will remain preserved.</div>
@@ -618,7 +618,7 @@ export const ChannelsPage: React.FC = () => {
                 type="button"
                 onClick={() => setShowDisconnectModal(false)}
                 disabled={disconnecting}
-                className="px-3 py-1.5 rounded text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="cf-btn-secondary !min-h-[36px] !h-9 text-xs px-4"
               >
                 Cancel
               </button>
@@ -626,7 +626,7 @@ export const ChannelsPage: React.FC = () => {
                 type="button"
                 onClick={handleDisconnectConfirm}
                 disabled={disconnecting}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-red-600 hover:bg-red-500 text-white text-xs font-medium transition-colors cursor-pointer disabled:opacity-50"
+                className="cf-btn-primary !min-h-[36px] !h-9 text-xs px-4 inline-flex items-center gap-1.5 disabled:opacity-50"
               >
                 {disconnecting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>{disconnecting ? 'Disconnecting...' : 'Confirm Disconnect'}</span>

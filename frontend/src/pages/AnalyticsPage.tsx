@@ -8,7 +8,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { AlertCircle, CheckCircle2, Download, ExternalLink, Eye, Filter, Loader2, Sparkles, Tv, Users, Video } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Download, ExternalLink, Eye, Filter, Loader2, RefreshCw, Sparkles, Tv, Users, Video } from 'lucide-react';
 import { useAppMode } from '../context/AppModeContext';
 import { getChannelAnalytics, startOAuth } from '../services/youtubeService';
 import { dashboardSync } from '../services/dashboardSync';
@@ -16,7 +16,7 @@ import { ErrorState } from '../components/states/ErrorState';
 import type { AnalyticsTelemetryResponse } from '../types/youtube';
 
 export const AnalyticsPage: React.FC = () => {
-  const { selectedChannelId } = useAppMode();
+  const { selectedChannelId, connectedChannel, syncTelemetry } = useAppMode();
   const [selectedPeriod, setSelectedPeriod] = useState('28d');
   const [data, setData] = useState<AnalyticsTelemetryResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -114,60 +114,88 @@ export const AnalyticsPage: React.FC = () => {
   return (
     <div className="max-w-[1400px] mx-auto space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--color-line)]">
         <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-lg font-semibold text-zinc-100 tracking-tight">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h2 className="text-xl font-heading font-bold text-[var(--color-ink)] tracking-tight">
               Channel Telemetry & Deep Analytics
             </h2>
             {data?.isLive ? (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-950 text-emerald-400 border border-emerald-800/80">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--color-pale-red)] text-[var(--color-accent-text)] border border-[var(--color-line)]">
                 LIVE TELEMETRY
               </span>
             ) : (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-950 text-amber-400 border border-amber-800/80">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--color-neutral-tint)] text-[var(--color-muted)] border border-[var(--color-line)]">
                 DEMO / SAMPLE DATA
               </span>
             )}
             {data?.analyticsVerified && data?.isLive && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-indigo-950 text-indigo-400 border border-indigo-800/80 flex items-center gap-1">
-                <CheckCircle2 className="w-3 h-3 text-indigo-400" />
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--color-card)] text-[var(--color-ink)] border border-[var(--color-line)] flex items-center gap-1">
+                <CheckCircle2 className="w-3 h-3 text-[var(--color-accent)]" />
                 <span>ANALYTICS API VERIFIED</span>
               </span>
             )}
           </div>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <p className="text-xs text-[var(--color-muted)] mt-1">
             {data?.title
               ? `Channel metrics and traffic telemetry for ${data.title}`
               : 'Traffic discovery vectors, retention curves, and device distribution metrics.'}
             {data?.isLive && (
-              <span className="text-zinc-500 block text-[11px] mt-0.5 font-mono">
-                Verified channel metrics shown • Lookback window ({selectedPeriod}) applied.
+              <span className="text-[var(--color-muted)] block text-[11px] mt-0.5 font-mono">
+                Verified channel metrics shown • Lookback window ({selectedPeriod}) applied
+                {dashboardSync.getLastSyncedAt() ? ` • Synced ${dashboardSync.getLastSyncedAt()}` : ''}.
               </span>
             )}
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex items-center bg-[#141418] border border-zinc-800 rounded-md p-0.5 text-xs">
+          {/* Working Date Range Selector */}
+          <div className="flex items-center bg-[var(--color-neutral-tint)] border border-[var(--color-line)] rounded-full p-1 text-xs font-mono">
             {['7d', '28d', '90d'].map((p) => (
               <button
                 key={p}
                 onClick={() => setSelectedPeriod(p)}
                 type="button"
-                className={`px-2.5 py-1 rounded text-xs transition-colors cursor-pointer ${
-                  selectedPeriod === p ? 'bg-zinc-800 text-zinc-100 font-medium' : 'text-zinc-500 hover:text-zinc-300'
+                className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                  selectedPeriod === p ? 'bg-[var(--color-accent)] text-white shadow-sm' : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]'
                 }`}
               >
                 {p}
               </button>
             ))}
           </div>
+
+          {/* Page-level Sync Button */}
+          <button
+            type="button"
+            onClick={async () => {
+              if (connectedChannel) {
+                try {
+                  await syncTelemetry();
+                } catch (err) {
+                  console.warn('[AnalyticsPage] sync error:', err);
+                }
+              } else {
+                dashboardSync.triggerSync();
+              }
+              setRefreshKey((k) => k + 1);
+            }}
+            disabled={loading}
+            data-testid="analytics-sync-button"
+            className="cf-btn-secondary !min-h-[36px] !h-9 text-xs px-3.5 flex items-center gap-1.5 font-semibold"
+            title="Sync analytics telemetry"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+            <span>Sync</span>
+          </button>
+
+          {/* Page-level Export CSV Button */}
           <button
             type="button"
             onClick={handleExportCsv}
             disabled={!data || loading}
             data-testid="export-csv-button"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer disabled:opacity-50"
+            className="cf-btn-secondary !min-h-[36px] !h-9 text-xs px-3.5 flex items-center gap-1.5 font-semibold"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export CSV</span>
@@ -176,9 +204,9 @@ export const AnalyticsPage: React.FC = () => {
       </div>
 
       {loading ? (
-        <div className="p-12 rounded-lg bg-[#141418] border border-white/[0.06] flex items-center justify-center gap-3 text-zinc-400 text-xs">
-          <Loader2 className="w-4 h-4 animate-spin text-zinc-300" />
-          <span>Loading channel analytics...</span>
+        <div className="cf-card p-12 flex items-center justify-center gap-3 text-[var(--color-muted)] text-xs">
+          <Loader2 className="w-4 h-4 animate-spin text-[var(--color-accent)]" />
+          <span className="font-mono">Loading channel analytics...</span>
         </div>
       ) : apiError && !data ? (
         <div className="py-12" data-testid="analytics-error">
@@ -189,10 +217,10 @@ export const AnalyticsPage: React.FC = () => {
           />
         </div>
       ) : !data ? (
-        <div className="py-16 text-center text-zinc-400 space-y-2 border border-dashed border-zinc-800 rounded-lg" data-testid="analytics-empty">
-          <Tv className="w-8 h-8 mx-auto text-zinc-500" />
-          <h3 className="text-sm font-semibold text-zinc-200">No Analytics Telemetry</h3>
-          <p className="text-xs text-zinc-400 max-w-sm mx-auto">
+        <div className="cf-card py-16 text-center text-[var(--color-muted)] space-y-3" data-testid="analytics-empty">
+          <Tv className="w-8 h-8 mx-auto text-[var(--color-muted)]" />
+          <h3 className="text-sm font-heading font-bold text-[var(--color-ink)]">No Analytics Telemetry</h3>
+          <p className="text-xs text-[var(--color-muted)] max-w-sm mx-auto">
             No analytics data found for this channel. Connect or sync your YouTube channel to load live metrics.
           </p>
         </div>
@@ -200,41 +228,41 @@ export const AnalyticsPage: React.FC = () => {
         <>
           {/* Summary KPIs Row */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 rounded-lg bg-[#141418] border border-white/[0.06] space-y-1">
-              <div className="flex items-center justify-between text-xs text-zinc-400 uppercase font-medium">
+            <div className="cf-card p-5 space-y-1">
+              <div className="flex items-center justify-between text-xs font-mono font-semibold uppercase tracking-[0.09em] text-[var(--color-muted)]">
                 <span>Lifetime Views</span>
-                <Eye className="w-4 h-4 text-zinc-500" />
+                <Eye className="w-4 h-4 text-[var(--color-muted)]" />
               </div>
-              <div className="text-2xl font-semibold text-zinc-50 font-mono">
+              <div className="text-2xl font-mono font-bold text-[var(--color-ink)] tabular-nums">
                 {data?.totalViews !== undefined ? data.totalViews.toLocaleString('en-US') : '—'}
               </div>
-              <p className="text-[11px] text-zinc-400 font-sans">
+              <p className="text-[11px] text-[var(--color-muted)] font-sans">
                 {data?.isLive ? 'Verified via YouTube Data API v3' : 'Sample demo channel telemetry'}
               </p>
             </div>
 
-            <div className="p-4 rounded-lg bg-[#141418] border border-white/[0.06] space-y-1">
-              <div className="flex items-center justify-between text-xs text-zinc-400 uppercase font-medium">
+            <div className="cf-card p-5 space-y-1">
+              <div className="flex items-center justify-between text-xs font-mono font-semibold uppercase tracking-[0.09em] text-[var(--color-muted)]">
                 <span>Total Subscribers</span>
-                <Users className="w-4 h-4 text-zinc-500" />
+                <Users className="w-4 h-4 text-[var(--color-muted)]" />
               </div>
-              <div className="text-2xl font-semibold text-zinc-50 font-mono">
+              <div className="text-2xl font-mono font-bold text-[var(--color-ink)] tabular-nums">
                 {data?.totalSubscribers !== undefined ? data.totalSubscribers.toLocaleString('en-US') : '—'}
               </div>
-              <p className="text-[11px] text-zinc-400 font-sans">
+              <p className="text-[11px] text-[var(--color-muted)] font-sans">
                 {data?.isLive ? 'Current public subscriber count' : 'Simulated audience scale'}
               </p>
             </div>
 
-            <div className="p-4 rounded-lg bg-[#141418] border border-white/[0.06] space-y-1">
-              <div className="flex items-center justify-between text-xs text-zinc-400 uppercase font-medium">
+            <div className="cf-card p-5 space-y-1">
+              <div className="flex items-center justify-between text-xs font-mono font-semibold uppercase tracking-[0.09em] text-[var(--color-muted)]">
                 <span>Public Uploads</span>
-                <Video className="w-4 h-4 text-zinc-500" />
+                <Video className="w-4 h-4 text-[var(--color-muted)]" />
               </div>
-              <div className="text-2xl font-semibold text-zinc-50 font-mono">
+              <div className="text-2xl font-mono font-bold text-[var(--color-ink)] tabular-nums">
                 {data?.totalVideos !== undefined ? data.totalVideos.toLocaleString('en-US') : '—'}
               </div>
-              <p className="text-[11px] text-zinc-400 font-sans">
+              <p className="text-[11px] text-[var(--color-muted)] font-sans">
                 {data?.isLive ? 'Published videos on channel' : 'Simulated content count'}
               </p>
             </div>
@@ -243,16 +271,16 @@ export const AnalyticsPage: React.FC = () => {
           {/* Google Cloud API Disabled Notice Banner */}
           {data?.analyticsError === 'SERVICE_DISABLED' && (
             <div
-              className="p-4 rounded-lg bg-amber-950/40 border border-amber-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-amber-200"
+              className="p-4 rounded-xl bg-[var(--color-pale-red)] border border-[var(--color-line)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[var(--color-ink)] shadow-[var(--shadow-btn)]"
               data-testid="api-disabled-banner"
             >
               <div className="flex items-start gap-3">
-                <AlertCircle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                <AlertCircle className="w-5 h-5 text-[var(--color-accent)] shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <div className="text-xs font-semibold text-amber-100">
+                  <div className="text-xs font-heading font-bold text-[var(--color-ink)]">
                     Google Cloud Action Required: YouTube Analytics API Disabled
                   </div>
-                  <p className="text-xs text-amber-300 leading-relaxed">
+                  <p className="text-xs text-[var(--color-muted)] leading-relaxed">
                     OAuth scope authorization succeeded, but the <strong>YouTube Analytics API</strong> is not enabled in your Google Cloud Project.
                     Enable it in the Google Cloud Console to activate live reports.
                   </p>
@@ -262,7 +290,7 @@ export const AnalyticsPage: React.FC = () => {
                 href="https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shrink-0 px-3.5 py-1.5 rounded-md bg-amber-600 hover:bg-amber-500 text-white text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5"
+                className="shrink-0 cf-btn-primary !min-h-[36px] !h-9 text-xs px-3.5 flex items-center gap-1.5"
               >
                 <span>Enable in Google Cloud</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -273,18 +301,18 @@ export const AnalyticsPage: React.FC = () => {
           {/* Optional Scope Upgrade Banner for Live Channels without Analytics Scope */}
           {data?.isLive && !data?.hasAnalyticsScope && (
             <div
-              className="p-4 rounded-lg bg-indigo-950/40 border border-indigo-800/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-zinc-300"
+              className="p-4 rounded-xl bg-[var(--color-pale-red)] border border-[var(--color-line)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[var(--color-ink)] shadow-[var(--shadow-btn)]"
               data-testid="authorize-analytics-banner"
             >
               <div className="flex items-start gap-3">
-                <Sparkles className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />
+                <Sparkles className="w-5 h-5 text-[var(--color-accent)] shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <div className="text-xs font-semibold text-zinc-100">
+                  <div className="text-xs font-heading font-bold text-[var(--color-ink)]">
                     Unlock YouTube Analytics Reporting
                   </div>
-                  <p className="text-xs text-zinc-400 leading-relaxed">
+                  <p className="text-xs text-[var(--color-muted)] leading-relaxed">
                     Granular discovery vectors, daily view trajectories, and watch-time analytics require the{' '}
-                    <code className="text-indigo-300 font-mono text-[11px]">yt-analytics.readonly</code> OAuth scope.
+                    <code className="text-[var(--color-accent-text)] font-mono text-[11px]">yt-analytics.readonly</code> OAuth scope.
                     Authorize analytics to unlock verified reports.
                   </p>
                 </div>
@@ -294,7 +322,7 @@ export const AnalyticsPage: React.FC = () => {
                 onClick={handleAuthorizeAnalytics}
                 disabled={authorizing}
                 data-testid="authorize-analytics-button"
-                className="shrink-0 px-3.5 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
+                className="shrink-0 cf-btn-primary !min-h-[36px] !h-9 text-xs px-3.5 flex items-center gap-1.5 disabled:opacity-50"
               >
                 {authorizing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
                 <span>{authorizing ? 'Connecting...' : 'Authorize Analytics'}</span>
@@ -304,13 +332,13 @@ export const AnalyticsPage: React.FC = () => {
 
           {/* Scope Limitation Notice */}
           {data?.scopeLimitationNotice && (
-            <div className="p-4 rounded-lg bg-zinc-900/60 border border-zinc-800 flex items-start gap-3 text-zinc-300">
-              <AlertCircle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+            <div className="p-4 rounded-xl bg-[var(--color-neutral-tint)] border border-[var(--color-line)] flex items-start gap-3 text-[var(--color-ink)]">
+              <AlertCircle className="w-5 h-5 text-[var(--color-accent)] shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <div className="text-xs font-semibold text-zinc-200">
+                <div className="text-xs font-heading font-bold text-[var(--color-ink)]">
                   Granular Traffic Vectors & Retention API Limitation
                 </div>
-                <p className="text-xs text-zinc-400 leading-relaxed">
+                <p className="text-xs text-[var(--color-muted)] leading-relaxed">
                   {data.scopeLimitationNotice}
                 </p>
               </div>
@@ -318,69 +346,71 @@ export const AnalyticsPage: React.FC = () => {
           )}
 
           {/* Traffic Sources & Retention Curve Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             {/* Traffic Sources Table (6 cols) */}
-            <div className="lg:col-span-6 p-5 rounded-lg bg-[#141418] border border-white/[0.06] space-y-4">
+            <div className="lg:col-span-6 cf-card p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+                  <div className="text-xs font-mono font-semibold uppercase tracking-[0.09em] text-[var(--color-muted)]">
                     Discovery Vectors
                   </div>
-                  <div className="text-xs text-zinc-500">Breakdown of inbound traffic algorithms ({selectedPeriod})</div>
+                  <div className="text-xs text-[var(--color-muted)]">Breakdown of inbound traffic algorithms ({selectedPeriod})</div>
                 </div>
-                <Filter className="w-4 h-4 text-zinc-500" />
+                <Filter className="w-4 h-4 text-[var(--color-muted)]" />
               </div>
 
               {data?.trafficSources && data.trafficSources.length > 0 ? (
-                <table className="w-full text-xs text-left">
-                  <thead>
-                    <tr className="border-b border-zinc-800 text-zinc-500 font-mono text-[10px] uppercase">
-                      <th className="pb-2">Source</th>
-                      <th className="pb-2 text-right">Views</th>
-                      <th className="pb-2 text-right">Share</th>
-                      <th className="pb-2 text-right">Trend</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-zinc-800/40 font-mono">
-                    {data.trafficSources.map((item) => (
-                      <tr key={item.source} className="hover:bg-zinc-900/30 transition-colors">
-                        <td className="py-2.5 text-zinc-200 font-sans font-medium">{item.source}</td>
-                        <td className="py-2.5 text-right text-zinc-300 tabular-nums">{item.views.toLocaleString()}</td>
-                        <td className="py-2.5 text-right text-zinc-400 tabular-nums">{item.percentage}</td>
-                        <td className="py-2.5 text-right text-emerald-400 tabular-nums">{item.change || '—'}</td>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs text-left">
+                    <thead>
+                      <tr className="border-b border-[var(--color-line)] text-[var(--color-muted)] font-mono text-[10px] uppercase font-semibold">
+                        <th className="pb-2.5">Source</th>
+                        <th className="pb-2.5 text-right">Views</th>
+                        <th className="pb-2.5 text-right">Share</th>
+                        <th className="pb-2.5 text-right">Trend</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody className="divide-y divide-dashed divide-[var(--color-line)]/50 font-mono">
+                      {data.trafficSources.map((item) => (
+                        <tr key={item.source} className="hover:bg-[var(--color-neutral-tint)]/60 transition-colors">
+                          <td className="py-3 text-[var(--color-ink)] font-sans font-semibold">{item.source}</td>
+                          <td className="py-3 text-right text-[var(--color-ink)] tabular-nums">{item.views.toLocaleString()}</td>
+                          <td className="py-3 text-right text-[var(--color-muted)] tabular-nums">{item.percentage}</td>
+                          <td className="py-3 text-right text-[var(--color-accent-text)] tabular-nums font-bold">{item.change || '—'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               ) : data?.analyticsVerified ? (
-                <div className="py-12 text-center text-xs text-zinc-500 space-y-2">
-                  <Tv className="w-6 h-6 mx-auto text-zinc-600" />
+                <div className="py-12 text-center text-xs text-[var(--color-muted)] space-y-2">
+                  <Tv className="w-6 h-6 mx-auto text-[var(--color-muted)]" />
                   <p>0 traffic source records returned for this period.</p>
-                  <span className="text-[10px] text-zinc-600 font-mono block">
+                  <span className="text-[10px] text-[var(--color-muted)] font-mono block">
                     Data may be below Google's privacy aggregation thresholds.
                   </span>
                 </div>
               ) : data?.analyticsError === 'SERVICE_DISABLED' ? (
-                <div className="py-12 text-center text-xs text-amber-400/90 space-y-2">
-                  <AlertCircle className="w-6 h-6 mx-auto text-amber-400" />
+                <div className="py-12 text-center text-xs text-[var(--color-accent-text)] space-y-2">
+                  <AlertCircle className="w-6 h-6 mx-auto text-[var(--color-accent)]" />
                   <p>Discovery vectors unavailable: API disabled in Google Cloud.</p>
-                  <span className="text-[10px] text-zinc-500 font-mono block">
+                  <span className="text-[10px] text-[var(--color-muted)] font-mono block">
                     Enable the YouTube Analytics API in Google Cloud Console.
                   </span>
                 </div>
               ) : data?.hasAnalyticsScope ? (
-                <div className="py-12 text-center text-xs text-zinc-500 space-y-2">
-                  <Tv className="w-6 h-6 mx-auto text-zinc-600" />
+                <div className="py-12 text-center text-xs text-[var(--color-muted)] space-y-2">
+                  <Tv className="w-6 h-6 mx-auto text-[var(--color-muted)]" />
                   <p>Traffic source data temporarily unavailable from upstream service.</p>
-                  <span className="text-[10px] text-zinc-600 font-mono block">
+                  <span className="text-[10px] text-[var(--color-muted)] font-mono block">
                     Retry or check API quota status.
                   </span>
                 </div>
               ) : (
-                <div className="py-12 text-center text-xs text-zinc-500 space-y-2">
-                  <Tv className="w-6 h-6 mx-auto text-zinc-600" />
+                <div className="py-12 text-center text-xs text-[var(--color-muted)] space-y-2">
+                  <Tv className="w-6 h-6 mx-auto text-[var(--color-muted)]" />
                   <p>Inbound traffic vectors require YouTube Analytics Reporting API permissions.</p>
-                  <span className="text-[10px] text-zinc-600 font-mono block">
+                  <span className="text-[10px] text-[var(--color-muted)] font-mono block">
                     Unavailable under standard youtube.readonly Data scope (subject to Google's privacy thresholds)
                   </span>
                 </div>
@@ -388,12 +418,12 @@ export const AnalyticsPage: React.FC = () => {
             </div>
 
             {/* Retention Curve / Daily Performance Chart (6 cols) */}
-            <div className="lg:col-span-6 p-5 rounded-lg bg-[#141418] border border-white/[0.06] space-y-4">
+            <div className="lg:col-span-6 cf-card p-6 space-y-4">
               <div>
-                <div className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+                <div className="text-xs font-mono font-semibold uppercase tracking-[0.09em] text-[var(--color-muted)]">
                   {data?.timeSeries && data.timeSeries.length > 0 ? 'Daily Views Performance' : 'Audience Retention Decay Curve'}
                 </div>
-                <div className="text-xs text-zinc-500">
+                <div className="text-xs text-[var(--color-muted)]">
                   {data?.timeSeries && data.timeSeries.length > 0
                     ? `Verified daily views over the last ${selectedPeriod}`
                     : 'Long-form retention benchmark vs Shorts'}
@@ -404,23 +434,23 @@ export const AnalyticsPage: React.FC = () => {
                 <div className="h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={data.timeSeries} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#27272A" vertical={false} />
-                      <XAxis dataKey="date" stroke="#71717A" fontSize={10} tickLine={false} tickFormatter={(d) => d.slice(5)} />
-                      <YAxis stroke="#71717A" fontSize={11} tickLine={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--color-line)" strokeOpacity={0.15} vertical={false} />
+                      <XAxis dataKey="date" stroke="var(--color-muted)" fontSize={10} tickLine={false} tickFormatter={(d) => d.slice(5)} />
+                      <YAxis stroke="var(--color-muted)" fontSize={11} tickLine={false} />
                       <Tooltip
                         content={({ active, payload, label }) => {
                           if (active && payload && payload.length) {
                             return (
-                              <div className="bg-[#141418] border border-zinc-800 p-2 rounded text-xs space-y-1">
-                                <div className="text-zinc-400 font-mono">{label}</div>
-                                <div className="text-indigo-400 font-mono">Views: {payload[0]?.value?.toLocaleString()}</div>
+                              <div className="cf-card p-2.5 rounded-xl shadow-xl text-xs space-y-1">
+                                <div className="text-[var(--color-muted)] font-mono">{label}</div>
+                                <div className="text-[var(--color-accent-text)] font-mono font-bold">Views: {payload[0]?.value?.toLocaleString()}</div>
                               </div>
                             );
                           }
                           return null;
                         }}
                       />
-                      <Bar dataKey="views" fill="#6366F1" radius={[3, 3, 0, 0]} />
+                      <Bar dataKey="views" fill="var(--color-accent)" radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -428,49 +458,49 @@ export const AnalyticsPage: React.FC = () => {
                 <div className="h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={data.retentionChart} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#27272A" vertical={false} />
-                      <XAxis dataKey="timestamp" stroke="#71717A" fontSize={11} tickLine={false} />
-                      <YAxis stroke="#71717A" fontSize={11} tickLine={false} tickFormatter={(v) => `${v}%`} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--color-line)" strokeOpacity={0.15} vertical={false} />
+                      <XAxis dataKey="timestamp" stroke="var(--color-muted)" fontSize={11} tickLine={false} />
+                      <YAxis stroke="var(--color-muted)" fontSize={11} tickLine={false} tickFormatter={(v) => `${v}%`} />
                       <Tooltip
                         content={({ active, payload, label }) => {
                           if (active && payload && payload.length) {
                             return (
-                              <div className="bg-[#141418] border border-zinc-800 p-2 rounded text-xs space-y-1">
-                                <div className="text-zinc-400 font-mono">{label}</div>
-                                <div className="text-indigo-400 font-mono">Long-form: {payload[0]?.value}%</div>
-                                <div className="text-sky-400 font-mono">Shorts: {payload[1]?.value}%</div>
+                              <div className="cf-card p-2.5 rounded-xl shadow-xl text-xs space-y-1">
+                                <div className="text-[var(--color-muted)] font-mono">{label}</div>
+                                <div className="text-[var(--color-accent-text)] font-mono font-bold">Long-form: {payload[0]?.value}%</div>
+                                <div className="text-[var(--color-ink)] font-mono">Shorts: {payload[1]?.value}%</div>
                               </div>
                             );
                           }
                           return null;
                         }}
                       />
-                      <Bar dataKey="longForm" fill="#6366F1" radius={[3, 3, 0, 0]} />
-                      <Bar dataKey="shortForm" fill="#38BDF8" radius={[3, 3, 0, 0]} />
+                      <Bar dataKey="longForm" fill="var(--color-accent)" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="shortForm" fill="var(--color-ink)" radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
               ) : data?.analyticsVerified ? (
-                <div className="py-12 text-center text-xs text-zinc-500 space-y-2">
-                  <div className="w-6 h-6 mx-auto text-zinc-600 font-mono font-bold">%</div>
+                <div className="py-12 text-center text-xs text-[var(--color-muted)] space-y-2">
+                  <div className="w-6 h-6 mx-auto text-[var(--color-muted)] font-mono font-bold">%</div>
                   <p>0 daily performance records returned for this period.</p>
-                  <span className="text-[10px] text-zinc-600 font-mono block">
+                  <span className="text-[10px] text-[var(--color-muted)] font-mono block">
                     No time-series analytics recorded for this channel during the requested period.
                   </span>
                 </div>
               ) : data?.analyticsError === 'SERVICE_DISABLED' ? (
-                <div className="py-12 text-center text-xs text-amber-400/90 space-y-2">
-                  <AlertCircle className="w-6 h-6 mx-auto text-amber-400" />
+                <div className="py-12 text-center text-xs text-[var(--color-accent-text)] space-y-2">
+                  <AlertCircle className="w-6 h-6 mx-auto text-[var(--color-accent)]" />
                   <p>Daily performance unavailable: API disabled in Google Cloud.</p>
-                  <span className="text-[10px] text-zinc-500 font-mono block">
+                  <span className="text-[10px] text-[var(--color-muted)] font-mono block">
                     Enable the YouTube Analytics API in Google Cloud Console.
                   </span>
                 </div>
               ) : (
-                <div className="py-12 text-center text-xs text-zinc-500 space-y-2">
-                  <div className="w-6 h-6 mx-auto text-zinc-600 font-mono font-bold">%</div>
+                <div className="py-12 text-center text-xs text-[var(--color-muted)] space-y-2">
+                  <div className="w-6 h-6 mx-auto text-[var(--color-muted)] font-mono font-bold">%</div>
                   <p>Daily performance metrics require YouTube Analytics Reporting API permissions.</p>
-                  <span className="text-[10px] text-zinc-600 font-mono block">
+                  <span className="text-[10px] text-[var(--color-muted)] font-mono block">
                     Unavailable under standard youtube.readonly Data scope (subject to Google's privacy thresholds)
                   </span>
                 </div>

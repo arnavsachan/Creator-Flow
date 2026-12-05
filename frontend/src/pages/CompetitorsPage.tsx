@@ -71,7 +71,7 @@ export const CompetitorAvatar: React.FC<CompetitorAvatarProps> = ({
         alt={title}
         referrerPolicy="no-referrer"
         onError={() => setHasError(true)}
-        className={`${sizeClasses} rounded-full border border-zinc-700 object-cover shrink-0 ${className}`}
+        className={`${sizeClasses} rounded-full border border-[var(--border-line)] object-cover shrink-0 ${className}`}
         data-testid={testId ? `${testId}-img` : undefined}
       />
     );
@@ -79,11 +79,11 @@ export const CompetitorAvatar: React.FC<CompetitorAvatarProps> = ({
 
   return (
     <div
-      className={`${sizeClasses} rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center font-bold text-zinc-300 shrink-0 select-none ${className}`}
+      className={`${sizeClasses} rounded-full bg-[var(--paper-neutral-tint)] border border-[var(--border-line)] flex items-center justify-center font-bold text-[var(--text-ink)] shrink-0 select-none ${className}`}
       data-testid={testId ? `${testId}-fallback` : undefined}
       aria-label={`${title} avatar`}
     >
-      {initial ? initial : <Tv className="w-4 h-4 text-zinc-400" />}
+      {initial ? initial : <Tv className="w-4 h-4 text-[var(--accent-red)]" />}
     </div>
   );
 };
@@ -123,11 +123,11 @@ export const VideoThumbnail: React.FC<VideoThumbnailProps> = ({
 
   return (
     <div
-      className={`w-full h-full flex items-center justify-center text-zinc-600 ${className}`}
+      className={`w-full h-full flex items-center justify-center text-[var(--text-muted)] bg-[var(--paper-neutral-tint)] ${className}`}
       data-testid={testId ? `${testId}-fallback` : undefined}
       aria-label={`${title} thumbnail placeholder`}
     >
-      <Film className="w-6 h-6" />
+      <Film className="w-6 h-6 text-[var(--accent-red)]" />
     </div>
   );
 };
@@ -376,25 +376,30 @@ export const CompetitorsPage: React.FC = () => {
   return (
     <div className="max-w-[1400px] mx-auto space-y-6">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-line)]">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h2 className="text-lg font-semibold text-zinc-100 tracking-tight flex items-center gap-2">
-              <Target className="w-5 h-5 text-indigo-400" />
+            <span className="text-[11px] font-mono uppercase tracking-[0.09em] text-[var(--accent-text-red)] font-semibold block mb-0.5">
+              COMPETITOR INTEL
+            </span>
+          </div>
+          <div className="flex items-center gap-3 flex-wrap">
+            <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-ink)] tracking-tight flex items-center gap-2">
+              <Target className="w-6 h-6 text-[var(--accent-red)]" />
               <span>Competitor Intelligence & Peer Benchmarking</span>
-            </h2>
+            </h1>
 
             {isLive ? (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-950 text-emerald-400 border border-emerald-800/80">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
                 LIVE TELEMETRY
               </span>
             ) : (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-950 text-amber-400 border border-amber-800/80">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--accent-pale-red)] text-[var(--accent-text-red)] border border-[var(--accent-red)]/30">
                 SAMPLE / DEMO MODE
               </span>
             )}
           </div>
-          <p className="text-xs text-zinc-400 mt-1">
+          <p className="text-xs text-[var(--text-muted)] mt-1 max-w-2xl leading-relaxed">
             Search public YouTube channels, track peer uploads, and compare public statistics using official YouTube Data API v3 endpoints.
           </p>
         </div>
@@ -405,7 +410,7 @@ export const CompetitorsPage: React.FC = () => {
             type="button"
             onClick={() => setRefreshKey((k) => k + 1)}
             disabled={loading || isSearching}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer disabled:opacity-50"
+            className="cf-btn-secondary !h-9 !py-0 px-3 text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             title="Refresh competitor data"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -417,13 +422,13 @@ export const CompetitorsPage: React.FC = () => {
       {/* Quota Notice Banner */}
       {isQuotaError && (
         <div
-          className="p-4 rounded-lg bg-rose-950/40 border border-rose-800/80 flex items-start gap-3 text-rose-200"
+          className="p-4 rounded-xl bg-[var(--accent-pale-red)] border border-[var(--accent-red)]/40 flex items-start gap-3 text-[var(--accent-text-red)]"
           data-testid="quota-error-banner"
         >
-          <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+          <AlertTriangle className="w-5 h-5 text-[var(--accent-red)] shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <div className="text-xs font-semibold text-rose-100">YouTube Data API Quota Limit Exceeded</div>
-            <p className="text-xs text-rose-300/90 leading-relaxed">
+            <div className="text-xs font-bold text-[var(--accent-text-red)]">YouTube Data API Quota Limit Exceeded</div>
+            <p className="text-xs text-[var(--accent-text-red)]/90 leading-relaxed font-medium">
               Google Cloud YouTube Data API rate limit or daily quota (10,000 units/day) has been reached. Please retry after quota resets.
             </p>
           </div>
@@ -431,15 +436,15 @@ export const CompetitorsPage: React.FC = () => {
       )}
 
       {/* Search & Channel Discovery Box */}
-      <div className="bg-[#141418] p-4 rounded-lg border border-white/[0.06] space-y-3">
+      <div className="cf-card p-5 space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Search className="w-4 h-4 text-zinc-400" />
-            <h3 className="text-xs font-semibold text-zinc-200 uppercase tracking-wider">
+            <Search className="w-4 h-4 text-[var(--accent-red)]" />
+            <h3 className="text-xs font-bold text-[var(--text-ink)] uppercase tracking-wider font-mono">
               Search & Track Competitor Channels
             </h3>
           </div>
-          <span className="text-[11px] text-zinc-500 font-mono">
+          <span className="text-[11px] text-[var(--text-muted)] font-mono">
             Supports channel names, handles (@mkbhd), or youtube.com URLs
           </span>
         </div>
@@ -451,9 +456,9 @@ export const CompetitorsPage: React.FC = () => {
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search by channel name, @handle, or YouTube URL..."
             data-testid="competitor-search-input"
-            className="w-full pl-9 pr-9 py-2 bg-zinc-900 border border-zinc-800 rounded-md text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-indigo-500 transition-colors"
+            className="cf-input pl-10 pr-10 text-xs w-full"
           />
-          <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           {searchInput && (
             <button
               type="button"
@@ -461,7 +466,7 @@ export const CompetitorsPage: React.FC = () => {
                 setSearchInput('');
                 setSearchResults([]);
               }}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 cursor-pointer"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-ink)] cursor-pointer"
               title="Clear search"
             >
               <X className="w-3.5 h-3.5" />
@@ -471,24 +476,24 @@ export const CompetitorsPage: React.FC = () => {
 
         {/* Search Loading Indicator */}
         {isSearching && (
-          <div className="flex items-center gap-2 text-xs text-zinc-400 py-2">
-            <Loader2 className="w-3.5 h-3.5 animate-spin text-indigo-400" />
+          <div className="flex items-center gap-2 text-xs text-[var(--text-muted)] py-2">
+            <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--accent-red)]" />
             <span>Searching public YouTube channels via Data API v3...</span>
           </div>
         )}
 
         {/* Search Error Notice */}
         {searchError && (
-          <div className="p-3 rounded bg-amber-950/40 border border-amber-800/60 flex items-center gap-2 text-xs text-amber-300">
-            <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
+          <div className="p-3 rounded-xl bg-[var(--accent-pale-red)] border border-[var(--accent-red)]/30 flex items-center gap-2 text-xs text-[var(--accent-text-red)] font-medium">
+            <AlertCircle className="w-4 h-4 text-[var(--accent-red)] shrink-0" />
             <span>{searchError}</span>
           </div>
         )}
 
         {/* Search Results Grid */}
         {searchResults.length > 0 && (
-          <div className="pt-2 space-y-2 border-t border-zinc-800" data-testid="search-results-list">
-            <div className="text-[11px] text-zinc-400 font-medium">
+          <div className="pt-3 space-y-3 border-t border-[var(--border-line)]" data-testid="search-results-list">
+            <div className="text-[11px] text-[var(--text-muted)] font-mono font-bold uppercase tracking-wider">
               Search Results ({searchResults.length})
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -500,7 +505,7 @@ export const CompetitorsPage: React.FC = () => {
                   <div
                     key={ch.channelId}
                     data-testid={`search-result-${ch.channelId}`}
-                    className="p-3 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-all flex flex-col justify-between gap-3"
+                    className="p-3.5 rounded-xl bg-[var(--paper-neutral-tint)] border border-[var(--border-line)] hover:border-[var(--text-muted)] transition-all flex flex-col justify-between gap-3"
                   >
                     <div className="flex items-start gap-3">
                       <CompetitorAvatar
@@ -510,22 +515,22 @@ export const CompetitorsPage: React.FC = () => {
                         testId={`search-avatar-${ch.channelId}`}
                       />
                       <div className="min-w-0 flex-1">
-                        <div className="text-xs font-semibold text-zinc-100 truncate">{ch.title}</div>
+                        <div className="text-xs font-bold text-[var(--text-ink)] truncate">{ch.title}</div>
                         {ch.customUrl && (
-                          <div className="text-[11px] font-mono text-indigo-400 truncate">{ch.customUrl}</div>
+                          <div className="text-[11px] font-mono text-[var(--accent-text-red)] truncate">{ch.customUrl}</div>
                         )}
-                        <p className="text-[11px] text-zinc-400 line-clamp-1 mt-0.5">
+                        <p className="text-[11px] text-[var(--text-secondary-ink)] line-clamp-1 mt-0.5">
                           {ch.description || 'Public YouTube Creator Channel'}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-2 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-400">
+                    <div className="flex items-center justify-between pt-2 border-t border-[var(--border-line)] text-[11px] font-mono text-[var(--text-muted)]">
                       <div>
                         {ch.hiddenSubscriberCount || ch.subscriberCount === null || ch.subscriberCount === undefined ? (
-                          <span className="text-zinc-500">Subs Hidden</span>
+                          <span className="text-[var(--text-muted)]">Subs Hidden</span>
                         ) : (
-                          <span>{ch.subscriberCount.toLocaleString('en-US')} subs</span>
+                          <span className="font-semibold text-[var(--text-ink)]">{ch.subscriberCount.toLocaleString('en-US')} subs</span>
                         )}
                       </div>
                       <div>
@@ -538,10 +543,10 @@ export const CompetitorsPage: React.FC = () => {
                       disabled={isAlreadyTracked || isSaving}
                       onClick={() => handleAddCompetitor(ch)}
                       data-testid={`add-competitor-btn-${ch.channelId}`}
-                      className={`w-full py-1.5 px-3 rounded text-xs font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
+                      className={`w-full py-2 px-3 rounded-full text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                         isAlreadyTracked
-                          ? 'bg-zinc-800/80 text-zinc-400 border border-zinc-700/60 cursor-default'
-                          : 'bg-indigo-600 hover:bg-indigo-500 text-white'
+                          ? 'bg-[var(--paper-secondary-tint)] text-[var(--text-muted)] border border-[var(--border-line)] cursor-default'
+                          : 'cf-btn-primary !h-auto'
                       }`}
                     >
                       {isSaving ? (
@@ -551,7 +556,7 @@ export const CompetitorsPage: React.FC = () => {
                         </>
                       ) : isAlreadyTracked ? (
                         <>
-                          <Check className="w-3 h-3 text-emerald-400" />
+                          <Check className="w-3 h-3 text-emerald-500" />
                           <span>Tracked</span>
                         </>
                       ) : (
@@ -572,10 +577,10 @@ export const CompetitorsPage: React.FC = () => {
       {/* Main Content Area */}
       {loading ? (
         <div
-          className="p-16 rounded-lg bg-[#141418] border border-white/[0.06] flex flex-col items-center justify-center gap-3 text-zinc-400 text-xs"
+          className="cf-card p-16 flex flex-col items-center justify-center gap-3 text-[var(--text-muted)] text-xs"
           data-testid="competitors-loading"
         >
-          <Loader2 className="w-6 h-6 animate-spin text-zinc-300" />
+          <Loader2 className="w-6 h-6 animate-spin text-[var(--accent-red)]" />
           <span>Loading tracked competitors...</span>
         </div>
       ) : apiError && competitors.length === 0 ? (
@@ -588,12 +593,12 @@ export const CompetitorsPage: React.FC = () => {
         </div>
       ) : competitors.length === 0 ? (
         <div
-          className="py-16 text-center text-zinc-400 space-y-3 border border-dashed border-zinc-800 rounded-lg p-6 bg-[#141418]"
+          className="cf-card py-16 text-center text-[var(--text-muted)] space-y-3 border border-dashed border-[var(--border-line)] p-6"
           data-testid="competitors-empty"
         >
-          <Target className="w-10 h-10 mx-auto text-zinc-600" />
-          <h3 className="text-sm font-semibold text-zinc-200">No Tracked Competitors Yet</h3>
-          <p className="text-xs text-zinc-500 max-w-md mx-auto">
+          <Target className="w-10 h-10 mx-auto text-[var(--accent-red)]" />
+          <h3 className="text-base font-bold text-[var(--text-ink)]">No Tracked Competitors Yet</h3>
+          <p className="text-xs text-[var(--text-muted)] max-w-md mx-auto leading-relaxed">
             Use the search box above to find and track your first peer or competitor channel. Once added, you can compare channel metrics and inspect recent uploads.
           </p>
         </div>
@@ -601,12 +606,12 @@ export const CompetitorsPage: React.FC = () => {
         <div className="space-y-6">
           {/* Tracked Competitors Grid */}
           <div className="space-y-3">
-            <div className="flex items-center justify-between text-xs text-zinc-400">
-              <span className="font-semibold text-zinc-200 uppercase tracking-wider flex items-center gap-1.5">
-                <Users className="w-4 h-4 text-zinc-400" />
+            <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+              <span className="font-bold text-[var(--text-ink)] uppercase tracking-wider font-mono flex items-center gap-1.5">
+                <Users className="w-4 h-4 text-[var(--accent-red)]" />
                 <span>Tracked Competitors ({competitors.length})</span>
               </span>
-              <span className="text-[11px] text-zinc-500 font-mono">
+              <span className="text-[11px] text-[var(--text-muted)] font-mono">
                 Click a competitor to compare metrics or view latest uploads
               </span>
             </div>
@@ -620,10 +625,10 @@ export const CompetitorsPage: React.FC = () => {
                   <div
                     key={comp.id}
                     data-testid={`competitor-card-${comp.id}`}
-                    className={`p-4 rounded-lg bg-[#141418] border transition-all flex flex-col justify-between gap-3 ${
+                    className={`cf-card p-4 transition-all flex flex-col justify-between gap-3 ${
                       isSelected
-                        ? 'border-indigo-500/80 shadow-md shadow-indigo-950/20'
-                        : 'border-white/[0.06] hover:border-zinc-700/80'
+                        ? 'border-2 border-[var(--accent-red)] bg-[var(--accent-pale-red)] text-[var(--text-ink)]'
+                        : ''
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -635,11 +640,11 @@ export const CompetitorsPage: React.FC = () => {
                           testId={`competitor-avatar-${comp.id}`}
                         />
                         <div className="min-w-0">
-                          <h4 className="text-xs font-semibold text-zinc-100 truncate" title={comp.title}>
+                          <h4 className="text-xs font-bold text-[var(--text-ink)] truncate" title={comp.title}>
                             {comp.title}
                           </h4>
                           {comp.customUrl && (
-                            <span className="text-[11px] font-mono text-indigo-400 truncate block">
+                            <span className="text-[11px] font-mono text-[var(--accent-text-red)] truncate block">
                               {comp.customUrl}
                             </span>
                           )}
@@ -651,7 +656,7 @@ export const CompetitorsPage: React.FC = () => {
                         onClick={() => handleDeleteCompetitor(comp.id)}
                         disabled={deletingId === comp.id}
                         data-testid={`delete-competitor-${comp.id}`}
-                        className="text-zinc-500 hover:text-rose-400 p-1 transition-colors cursor-pointer"
+                        className="text-[var(--text-muted)] hover:text-[var(--accent-text-red)] p-1 transition-colors cursor-pointer"
                         title="Remove competitor"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -659,32 +664,32 @@ export const CompetitorsPage: React.FC = () => {
                     </div>
 
                     {comp.description && (
-                      <p className="text-[11px] text-zinc-400 line-clamp-2 leading-relaxed">
+                      <p className="text-[11px] text-[var(--text-secondary-ink)] line-clamp-2 leading-relaxed">
                         {comp.description}
                       </p>
                     )}
 
                     {/* Stats Row */}
-                    <div className="grid grid-cols-3 gap-2 pt-2 border-t border-zinc-800/80 text-center font-mono text-[11px]">
-                      <div className="bg-zinc-900/60 p-1.5 rounded border border-zinc-800/60">
-                        <div className="text-[10px] text-zinc-500 uppercase">Subs</div>
-                        <div className="text-zinc-200 font-medium">
+                    <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[var(--border-line)] text-center font-mono text-[11px]">
+                      <div className="bg-[var(--card-bg)] p-2 rounded-xl border border-[var(--border-line)]">
+                        <div className="text-[10px] text-[var(--text-muted)] uppercase font-semibold">Subs</div>
+                        <div className="text-[var(--text-ink)] font-bold">
                           {comp.hiddenSubscriberCount || comp.subscriberCount === null || comp.subscriberCount === undefined
                             ? 'Hidden'
                             : comp.subscriberCount.toLocaleString('en-US')}
                         </div>
                       </div>
-                      <div className="bg-zinc-900/60 p-1.5 rounded border border-zinc-800/60">
-                        <div className="text-[10px] text-zinc-500 uppercase">Views</div>
-                        <div className="text-zinc-200 font-medium truncate" title={comp.viewCount.toLocaleString('en-US')}>
+                      <div className="bg-[var(--card-bg)] p-2 rounded-xl border border-[var(--border-line)]">
+                        <div className="text-[10px] text-[var(--text-muted)] uppercase font-semibold">Views</div>
+                        <div className="text-[var(--text-ink)] font-bold truncate" title={comp.viewCount.toLocaleString('en-US')}>
                           {comp.viewCount >= 1000000
                             ? `${(comp.viewCount / 1000000).toFixed(1)}M`
                             : comp.viewCount.toLocaleString('en-US')}
                         </div>
                       </div>
-                      <div className="bg-zinc-900/60 p-1.5 rounded border border-zinc-800/60">
-                        <div className="text-[10px] text-zinc-500 uppercase">Videos</div>
-                        <div className="text-zinc-200 font-medium">{comp.videoCount.toLocaleString('en-US')}</div>
+                      <div className="bg-[var(--card-bg)] p-2 rounded-xl border border-[var(--border-line)]">
+                        <div className="text-[10px] text-[var(--text-muted)] uppercase font-semibold">Videos</div>
+                        <div className="text-[var(--text-ink)] font-bold">{comp.videoCount.toLocaleString('en-US')}</div>
                       </div>
                     </div>
 
@@ -697,10 +702,10 @@ export const CompetitorsPage: React.FC = () => {
                           setActiveUploadsComp(null);
                         }}
                         data-testid={`compare-btn-${comp.id}`}
-                        className={`flex-1 py-1.5 px-2.5 rounded text-xs font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
+                        className={`flex-1 py-1.5 px-2.5 rounded-full text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                           isSelected && !activeUploadsComp
-                            ? 'bg-indigo-600 text-white'
-                            : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800'
+                            ? 'cf-btn-primary !h-auto'
+                            : 'cf-btn-secondary !h-auto'
                         }`}
                       >
                         <ArrowUpDown className="w-3.5 h-3.5" />
@@ -713,10 +718,10 @@ export const CompetitorsPage: React.FC = () => {
                           setActiveUploadsComp(isViewingUploads ? null : comp);
                         }}
                         data-testid={`uploads-btn-${comp.id}`}
-                        className={`flex-1 py-1.5 px-2.5 rounded text-xs font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
+                        className={`flex-1 py-1.5 px-2.5 rounded-full text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                           isViewingUploads
-                            ? 'bg-zinc-800 text-white border border-zinc-700'
-                            : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800'
+                            ? 'cf-btn-primary !h-auto'
+                            : 'cf-btn-secondary !h-auto'
                         }`}
                       >
                         <Film className="w-3.5 h-3.5" />
@@ -731,18 +736,18 @@ export const CompetitorsPage: React.FC = () => {
 
           {/* Uploads Drawer / View (when activeUploadsComp is open) */}
           {activeUploadsComp && (
-            <div className="p-5 rounded-lg bg-[#141418] border border-white/[0.06] space-y-4" data-testid="competitor-uploads-section">
-              <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
+            <div className="cf-card p-5 space-y-4" data-testid="competitor-uploads-section">
+              <div className="flex items-center justify-between pb-3 border-b border-[var(--border-line)]">
                 <div className="flex items-center gap-2">
-                  <Film className="w-4 h-4 text-indigo-400" />
-                  <h3 className="text-xs font-semibold text-zinc-100 uppercase tracking-wider">
+                  <Film className="w-4 h-4 text-[var(--accent-red)]" />
+                  <h3 className="text-xs font-bold text-[var(--text-ink)] uppercase tracking-wider font-mono">
                     Recent Uploads: {activeUploadsComp.title}
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveUploadsComp(null)}
-                  className="text-zinc-500 hover:text-zinc-300 text-xs flex items-center gap-1 cursor-pointer"
+                  className="text-[var(--accent-text-red)] hover:underline text-xs font-semibold flex items-center gap-1 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                   <span>Close Uploads</span>
@@ -750,8 +755,8 @@ export const CompetitorsPage: React.FC = () => {
               </div>
 
               {loadingUploads ? (
-                <div className="py-8 flex items-center justify-center gap-2 text-xs text-zinc-400">
-                  <Loader2 className="w-4 h-4 animate-spin text-zinc-300" />
+                <div className="py-8 flex items-center justify-center gap-2 text-xs text-[var(--text-muted)]">
+                  <Loader2 className="w-4 h-4 animate-spin text-[var(--accent-red)]" />
                   <span>Fetching latest uploads from YouTube Data API...</span>
                 </div>
               ) : uploadsData?.videos && uploadsData.videos.length > 0 ? (
@@ -759,17 +764,17 @@ export const CompetitorsPage: React.FC = () => {
                   {uploadsData.videos.map((vid) => (
                     <div
                       key={vid.videoId}
-                      className="rounded-md bg-zinc-900/80 border border-zinc-800 overflow-hidden flex flex-col justify-between"
+                      className="rounded-xl bg-[var(--paper-neutral-tint)] border border-[var(--border-line)] overflow-hidden flex flex-col justify-between"
                     >
-                      <div className="relative aspect-video w-full bg-zinc-950 overflow-hidden">
+                      <div className="relative aspect-video w-full bg-black overflow-hidden">
                         <VideoThumbnail
                           url={vid.thumbnailUrl}
                           title={vid.title}
                           testId={`video-thumb-${vid.videoId}`}
                         />
                         {vid.duration && (
-                          <div className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/80 text-zinc-100 font-mono text-[10px] font-medium flex items-center gap-1">
-                            <Clock className="w-2.5 h-2.5 text-zinc-400" />
+                          <div className="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded-md bg-black/80 text-white font-mono text-[10px] font-bold flex items-center gap-1">
+                            <Clock className="w-2.5 h-2.5 text-zinc-300" />
                             <span>{vid.duration}</span>
                           </div>
                         )}
@@ -778,35 +783,35 @@ export const CompetitorsPage: React.FC = () => {
                       <div className="p-3 space-y-2 flex-1 flex flex-col justify-between">
                         <div className="space-y-1">
                           <div className="flex items-start justify-between gap-1.5">
-                            <h5 className="text-xs font-semibold text-zinc-100 line-clamp-2 leading-snug" title={vid.title}>
+                            <h5 className="text-xs font-bold text-[var(--text-ink)] line-clamp-2 leading-snug" title={vid.title}>
                               {vid.title}
                             </h5>
                             <a
                               href={vid.youtubeUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-zinc-500 hover:text-zinc-300 shrink-0 p-0.5"
+                              className="text-[var(--text-muted)] hover:text-[var(--accent-text-red)] shrink-0 p-0.5"
                               title="Watch on YouTube"
                             >
-                              <ExternalLink className="w-3 h-3" />
+                              <ExternalLink className="w-3.5 h-3.5" />
                             </a>
                           </div>
-                          <div className="text-[10px] text-zinc-500 font-mono">
+                          <div className="text-[10px] text-[var(--text-muted)] font-mono">
                             {vid.relativePublished}
                           </div>
                         </div>
 
-                        <div className="pt-2 border-t border-zinc-800/80 flex items-center justify-between text-[11px] font-mono text-zinc-400">
+                        <div className="pt-2 border-t border-[var(--border-line)] flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
                           <div className="flex items-center gap-1" title="Views">
-                            <Eye className="w-3 h-3 text-zinc-500" />
-                            <span>{vid.viewCount.toLocaleString('en-US')}</span>
+                            <Eye className="w-3 h-3 text-[var(--accent-red)]" />
+                            <span className="font-semibold text-[var(--text-ink)]">{vid.viewCount.toLocaleString('en-US')}</span>
                           </div>
                           <div className="flex items-center gap-1" title="Likes">
-                            <ThumbsUp className="w-3 h-3 text-zinc-500" />
+                            <ThumbsUp className="w-3 h-3 text-[var(--text-muted)]" />
                             <span>{vid.likeCount !== null && vid.likeCount !== undefined ? vid.likeCount.toLocaleString('en-US') : '—'}</span>
                           </div>
                           <div className="flex items-center gap-1" title="Comments">
-                            <MessageSquare className="w-3 h-3 text-zinc-500" />
+                            <MessageSquare className="w-3 h-3 text-[var(--text-muted)]" />
                             <span>{vid.commentCount !== null && vid.commentCount !== undefined ? vid.commentCount.toLocaleString('en-US') : '—'}</span>
                           </div>
                         </div>
@@ -815,7 +820,7 @@ export const CompetitorsPage: React.FC = () => {
                   ))}
                 </div>
               ) : (
-                <div className="py-8 text-center text-xs text-zinc-500">
+                <div className="py-8 text-center text-xs text-[var(--text-muted)]">
                   No public uploads found for this competitor.
                 </div>
               )}
@@ -824,22 +829,22 @@ export const CompetitorsPage: React.FC = () => {
 
           {/* Side-by-Side Comparison Section */}
           {selectedCompetitor && (
-            <div className="p-5 rounded-lg bg-[#141418] border border-white/[0.06] space-y-5" data-testid="comparison-section">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-800">
+            <div className="cf-card p-5 space-y-5" data-testid="comparison-section">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--border-line)]">
                 <div className="flex items-center gap-2">
-                  <TrendingUp className="w-4 h-4 text-emerald-400" />
-                  <h3 className="text-xs font-semibold text-zinc-100 uppercase tracking-wider">
+                  <TrendingUp className="w-4 h-4 text-[var(--accent-red)]" />
+                  <h3 className="text-xs font-bold text-[var(--text-ink)] uppercase tracking-wider font-mono">
                     Head-to-Head Comparison: {comparisonData?.userChannelTitle || 'My Channel'} vs {selectedCompetitor.title}
                   </h3>
                 </div>
-                <div className="text-[11px] font-mono text-zinc-400">
+                <div className="text-[11px] font-mono text-[var(--text-muted)]">
                   Source: Public YouTube Data API v3
                 </div>
               </div>
 
               {loadingComparison ? (
-                <div className="py-8 flex items-center justify-center gap-2 text-xs text-zinc-400">
-                  <Loader2 className="w-4 h-4 animate-spin text-zinc-300" />
+                <div className="py-8 flex items-center justify-center gap-2 text-xs text-[var(--text-muted)]">
+                  <Loader2 className="w-4 h-4 animate-spin text-[var(--accent-red)]" />
                   <span>Calculating head-to-head metrics...</span>
                 </div>
               ) : comparisonData ? (
@@ -848,33 +853,33 @@ export const CompetitorsPage: React.FC = () => {
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr className="border-b border-zinc-800 text-[11px] text-zinc-400 font-mono">
+                        <tr className="border-b border-[var(--border-line)] text-[11px] text-[var(--text-muted)] font-mono uppercase tracking-wider">
                           <th className="py-2.5 px-3">Metric</th>
                           <th className="py-2.5 px-3">{comparisonData.userChannelTitle} (You)</th>
                           <th className="py-2.5 px-3">{comparisonData.competitorTitle} (Competitor)</th>
                           <th className="py-2.5 px-3">Variance</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-zinc-800/60 font-mono">
+                      <tbody className="divide-y divide-dashed divide-[var(--border-line)] font-mono">
                         {comparisonData.metrics.map((m) => {
                           const diff = m.diffPct;
                           const isPositive = diff !== null && diff !== undefined && diff > 0;
                           const isNegative = diff !== null && diff !== undefined && diff < 0;
 
                           return (
-                            <tr key={m.metricKey} className="hover:bg-zinc-900/40 transition-colors">
-                              <td className="py-3 px-3 font-sans font-medium text-zinc-200">
+                            <tr key={m.metricKey} className="hover:bg-[var(--accent-pale-red)]/30 transition-colors">
+                              <td className="py-3 px-3 font-sans font-semibold text-[var(--text-ink)]">
                                 <div>{m.label}</div>
                                 {m.note && (
-                                  <div className="text-[10px] text-zinc-500 font-mono">{m.note}</div>
+                                  <div className="text-[10px] text-[var(--text-muted)] font-mono font-normal">{m.note}</div>
                                 )}
                               </td>
-                              <td className="py-3 px-3 text-zinc-100 font-semibold">
+                              <td className="py-3 px-3 text-[var(--text-ink)] font-bold">
                                 {typeof m.userValue === 'number'
                                   ? m.userValue.toLocaleString('en-US')
                                   : m.userValue ?? '—'}
                               </td>
-                              <td className="py-3 px-3 text-zinc-300">
+                              <td className="py-3 px-3 text-[var(--text-secondary-ink)]">
                                 {typeof m.competitorValue === 'number'
                                   ? m.competitorValue.toLocaleString('en-US')
                                   : m.competitorValue ?? '—'}
@@ -882,18 +887,18 @@ export const CompetitorsPage: React.FC = () => {
                               <td className="py-3 px-3">
                                 {diff !== null && diff !== undefined ? (
                                   <span
-                                    className={`px-1.5 py-0.5 rounded text-[11px] font-semibold ${
+                                    className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
                                       isPositive
-                                        ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/80'
+                                        ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
                                         : isNegative
-                                        ? 'bg-rose-950 text-rose-400 border border-rose-800/80'
-                                        : 'bg-zinc-800 text-zinc-400'
+                                        ? 'bg-[var(--accent-pale-red)] text-[var(--accent-text-red)] border border-[var(--accent-red)]/30'
+                                        : 'bg-[var(--paper-neutral-tint)] text-[var(--text-muted)] border border-[var(--border-line)]'
                                     }`}
                                   >
                                     {isPositive ? `+${diff}%` : `${diff}%`}
                                   </span>
                                 ) : (
-                                  <span className="text-zinc-500">—</span>
+                                  <span className="text-[var(--text-muted)]">—</span>
                                 )}
                               </td>
                             </tr>
@@ -905,15 +910,15 @@ export const CompetitorsPage: React.FC = () => {
 
                   {/* Privacy Disclosure Notice */}
                   <div
-                    className="p-3.5 rounded-lg bg-zinc-900/90 border border-zinc-800 flex items-start gap-3 text-zinc-400"
+                    className="p-3.5 rounded-xl bg-[var(--paper-neutral-tint)] border border-[var(--border-line)] flex items-start gap-3 text-[var(--text-muted)]"
                     data-testid="data-disclosure-notice"
                   >
-                    <Info className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
+                    <Info className="w-4 h-4 text-[var(--accent-red)] shrink-0 mt-0.5" />
                     <div className="space-y-1 text-xs">
-                      <div className="font-semibold text-zinc-200">
+                      <div className="font-bold text-[var(--text-ink)]">
                         Public vs Private Telemetry Disclosure
                       </div>
-                      <p className="text-[11px] text-zinc-400 leading-relaxed">
+                      <p className="text-[11px] text-[var(--text-secondary-ink)] leading-relaxed">
                         {comparisonData.privateDataDisclosure}
                       </p>
                     </div>
